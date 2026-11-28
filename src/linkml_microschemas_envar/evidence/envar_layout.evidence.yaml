@@ -4,6 +4,47 @@
 
 table_orientation:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-longdatastructure
+      locator: LongDataStructure, definition
+      snippet: It is described by identifier, measure, attribute, variable descriptor and variable value
+        components.
+      match: full
+      explanation: 'DDI-CDI has a data structure for each layout: wide, long, dimensional and key-value.
+        A long structure has a variable descriptor component that says which variable a row holds.'
+      status: verified
+    - type: schema
+      document: ddi-cdi-widedatastructure
+      locator: WideDataStructure
+      source_slot: WideDataStructure
+      match: full
+      explanation: 'The wide structure: one row per unit, one column per variable.'
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Wide data structure
+      snippet: Structure of a one-row-per-unit dataset.
+      match: full
+      explanation: The distribution declares a wide structure; the alternative is a long structure.
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Long data structure
+      snippet: Each row contains an identifier, a code naming a variable, and the value of that variable
+        for the identified unit.
+      match: full
+      explanation: The long (entity-attribute-value) structure is a separate type, so the orientation
+        is recorded by the type chosen.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: Data Description Profile intro
+      snippet: The profile covers the description of wide
+      match: full
+      explanation: The profile covers wide, long and dimensional data sets.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -51,14 +92,6 @@ table_orientation:
         it.
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        File orientation is an instance-layer layout detail; CODATA's conceptual layer does
-        not describe physical table shape.
   - source: chel
     reason: implicit
     explanation: >-
@@ -73,6 +106,43 @@ table_orientation:
 
 value_column:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-measurecomponent
+      locator: MeasureComponent, definition
+      snippet: Role given to a represented variable in the context of a data structure to hold the observed/derived
+        values.
+      match: full
+      explanation: A measure component says which variable (column) holds the values. In a long structure
+        the values are in a variable value component.
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Variables in the data
+      snippet: Variable metadata should minimally specify the name of the variable as it appears in
+        the dataset.
+      match: partial
+      explanation: 'The variable name is the name as it appears in the data, which for a wide file is
+        the value column. Missing: the long-file case where the value column is a generic column.'
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Variable value component
+      snippet: Role given to a represented variable that carries the value of whichever logical variable
+        the row's descriptor identifies.
+      match: partial
+      explanation: 'In a long structure this component marks the value column. Missing: a single property
+        for the value column across wide and long files.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdif:PhysicalMapping / cdif:formats_InstanceVariable
+      snippet: Links this column / path back to the
+      match: partial
+      explanation: 'A physical mapping binds a column (by index) or path to the variable it realises.
+        Missing: binding by column name; CDIF uses a 0-based column index.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -129,14 +199,6 @@ value_column:
       explanation: "The output of the daymet container has the value in the column `tmax`."
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Binding a value to a physical column is instance-layer; CODATA's conceptual layer
-        does not name file columns.
   - source: chel
     reason: implicit
     explanation: >-
@@ -151,6 +213,33 @@ value_column:
 
 subject_column:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-identifiercomponent
+      locator: IdentifierComponent, definition
+      snippet: Role given to a represented variable in the context of a long or wide data structure
+        to identify the units associated to data points
+      match: full
+      explanation: An identifier component says which variable (column) identifies the unit a row is
+        about.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdif:role
+      snippet: Specifies the role this variable plays in a data structure.
+      match: full
+      explanation: The UnitIdentifier role marks the variable that names the unit a row describes, i.e.
+        the subject identifier column.
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Identifier component
+      snippet: Role given to a represented variable that provides identifying values for records.
+      match: full
+      explanation: The identifier component marks the subject or case identifier variable in wide and
+        long structures.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -192,14 +281,6 @@ subject_column:
         column of the input.
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The subject/cohort column binding is instance-layer layout, outside CODATA's conceptual
-        scope.
   - source: chel
     reason: implicit
     explanation: >-
@@ -214,6 +295,34 @@ subject_column:
 
 time_column:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-timerole
+      locator: TimeRole, attributes
+      source_slot: TimeRole.time
+      match: full
+      explanation: A component of a data structure can be given a time role (event, valid, reference
+        and so on) from a controlled vocabulary, which marks the variable (column) that holds the time.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdi:function
+      snippet: Immutable characteristic of the variable such as geographic designator, weight, temporal
+        designation, etc.
+      match: partial
+      explanation: 'A variable can be marked as a temporal designator. Missing: a dedicated property
+        naming the time column.'
+      status: verified
+    - type: documentation
+      document: cdif-ddidescriptiondatastructure
+      locator: Wide Data Structures
+      snippet: Typical Attribute Components are time stamps, geographical coordinates, statuses, or
+        other data related to the context of the measurement or observation.
+      match: partial
+      explanation: 'Time stamps are a typical attribute component. Missing: distinguishing the time
+        column from other attributes.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -254,13 +363,6 @@ time_column:
       explanation: "The output has one row per id and day, with the day in the column `date`."
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The time-column binding is instance-layer layout, outside CODATA's conceptual scope.
   - source: chel
     reason: different_granularity
     explanation: >-
@@ -277,6 +379,26 @@ time_column:
 
 value_uncertainty_column:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-attributecomponent
+      locator: AttributeComponent, definition
+      snippet: Role given to a represented variable in the context of a data structure to qualify observations
+        or provide other types of supplementary information.
+      match: partial
+      explanation: 'An attribute component marks a variable (column) that qualifies the observations,
+        which is what an uncertainty column does. Missing: nothing says that the attribute is an uncertainty.'
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Attribute component
+      snippet: Role given to a represented variable that qualifies observations or provides supplementary
+        information (e.g. uncertainty, quality flag, observation method).
+      match: full
+      explanation: An attribute component holding uncertainty, linked to the measure it qualifies, is
+        a per-value uncertainty column.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -329,17 +451,38 @@ value_uncertainty_column:
       `external_exposure` and the attribute tables have no column for the uncertainty of a
       value. Nothing close was found in the schema or the README.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A per-value uncertainty column binding is instance-layer layout, outside CODATA's
-        conceptual scope.
 
 null_semantics_column:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-attributecomponent
+      locator: AttributeComponent, definition
+      snippet: Role given to a represented variable in the context of a data structure to qualify observations
+        or provide other types of supplementary information.
+      match: partial
+      explanation: 'A column that qualifies each value can be marked as an attribute component. Missing:
+        nothing says it holds the kind of missing value; DDI-CDI puts missing-value codes in a sentinel
+        value domain of the value column itself.'
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Attribute component
+      snippet: Role given to a represented variable that qualifies observations or provides supplementary
+        information (e.g. uncertainty, quality flag, observation method).
+      match: partial
+      explanation: 'A per-value flag column qualifying a measure fits the attribute role. Missing: the
+        null-semantics vocabulary (present / structural_null / derived_null / true_zero).'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdi:takesSentinelValuesFrom
+      snippet: Sentinel (missing / not-applicable) value domain(s) for this variable
+      match: partial
+      explanation: 'CDIF separates sentinel codes such as missing or not-applicable from substantive
+        values. Missing: the codes live in the value column itself, not in a separate indicator column.'
+      status: verified
   - source: chel
     support:
     - type: documentation
@@ -387,14 +530,6 @@ null_semantics_column:
       source_slot: geocode_result
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A per-value null-semantics column binding is instance-layer layout, outside CODATA's
-        conceptual scope.
   - source: omop_gaia
     reason: different_concept
     explanation: >-

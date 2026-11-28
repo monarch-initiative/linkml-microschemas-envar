@@ -4,6 +4,17 @@
 
 per_value_uncertainty_type:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Component semantic tag
+      snippet: Qualifies the role-typed purpose of a component using one or more external controlled-vocabulary
+        IRIs or
+      match: partial
+      explanation: 'An attribute component can be tagged with a vocabulary IRI, which can say what kind
+        of uncertainty it holds. Missing: an uncertainty-type vocabulary.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -59,15 +70,27 @@ per_value_uncertainty_type:
       No field for the uncertainty of a value. Nothing close was found in the schema or the
       README.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Per-value uncertainty is instance-layer; out of scope for CODATA.
 
 per_value_uncertainty_units_ucum:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-representedvariable
+      locator: RepresentedVariable, attributes
+      source_slot: RepresentedVariable.describedUnitOfMeasure
+      match: partial
+      explanation: 'An uncertainty column is itself a variable and can have its unit from a controlled
+        system. Missing: nothing ties it to the value it qualifies, and UCUM is not required.'
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Variable unit of measure
+      snippet: Unit of measure for the variable's values.
+      match: partial
+      explanation: 'The represented variable behind the uncertainty attribute carries its own unit.
+        Missing: UCUM syntax is not required.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -117,16 +140,20 @@ per_value_uncertainty_units_ucum:
       snippet: standard error for predicted PM2.5
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Per-value uncertainty units are instance-layer; out of scope for CODATA.
 
 model_aggregate_uncertainty:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-discovery
+      locator: Quality information for discovery
+      snippet: Quality assessment or measurement conducted using the procedure or protocol specified
+        by the
+      match: partial
+      explanation: 'Model-level skill metrics can be recorded as quality measurements with their protocol.
+        Missing: a structure for named cross-validation metrics and where they are reported.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -186,16 +213,36 @@ model_aggregate_uncertainty:
       snippet: Daymet data documentation
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Model-aggregate uncertainty is instance-layer; out of scope for CODATA.
 
 missing_data_handling_method:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-datastore
+      locator: DataStore, attributes
+      source_slot: DataStore.aboutMissing
+      match: partial
+      explanation: 'A data store has general information about missing data, for example that missing
+        values were standardised or come from a merge. Missing: free text, and about the store, not
+        about how the source fills gaps.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdif:SentinelValueDomain
+      snippet: The set of sentinel (missing / not-applicable / refusal / etc.) codes for an InstanceVariable,
+        distinct from the substantive values the variable takes.
+      match: partial
+      explanation: 'Declares how missing values are coded. Missing: how the source handles or fills
+        missing values.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdi:nullSequence
+      snippet: Literal token that represents a null/missing value for this field
+      match: partial
+      explanation: 'Declares the null token of a column. Missing: the handling method.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -265,17 +312,19 @@ missing_data_handling_method:
         nodata value of a variable is registered. Missing: how the source itself treated missing
         data is not passed on.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Missing-data handling method is instance-layer; out of scope for CODATA.
 
 data_completeness_pct:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdif:statistics
+      snippet: Summary statistics describing the dataset's values.
+      match: partial
+      explanation: 'Summary statistics with a typeOfStatistic (e.g. count) can carry completeness. Missing:
+        a completeness percentage as such.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -315,13 +364,6 @@ data_completeness_pct:
       No completeness figure is written, and rows without a Daymet cell are dropped without a
       count. Nothing close was found in the daymet README or the example output.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Data completeness percentage is instance-layer; out of scope for CODATA.
   - source: chel
     reason: not_recorded
     explanation: >-

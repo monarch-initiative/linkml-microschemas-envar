@@ -18,6 +18,11 @@ heat_metric_family:
         a column is.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI is domain neutral and has no heat metric. A metric family could only be given
+      as the concept of a conceptual variable.
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'C-HER describes no heat metric. Closest: gridMET meteorological variables are among
@@ -52,12 +57,6 @@ heat_metric_family:
       field: E_NEHD
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Heat-metric methodology is instance-layer; out of scope for CODATA.
 
 input_source_short_code:
   supported_by:
@@ -73,6 +72,22 @@ input_source_short_code:
         metrics, and the code is C-HER''s abbreviation.'
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No short code of an input product. Closest: the alternative title of a catalog entry,
+      which may be an abbreviation. CDIF lists input datasets by URI or name, not by a short code.'
+    closest:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.alternativeTitle
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Provenance (input datasets)
+      snippet: Identify datasets that were inputs to the content of the described resource.
+      status: verified
+    status: unverified
   - source: amadeus
     reason: not_recorded
     explanation: 'amadeus computes no metric from several inputs, so there are no inputs to name. Closest:
@@ -84,15 +99,20 @@ input_source_short_code:
       source_slot: download_data.dataset_name
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Heat-equation input decomposition is instance-layer; out of scope for CODATA.
 
 wind_speed_measurement_height_m:
+  supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: iadopt-i-adopt
+      locator: https://w3id.org/iadopt/ont/Constraint
+      snippet: A Constraint limits the scope of the observation and confines the context to a particular
+        state.
+      match: partial
+      explanation: 'A Constraint can scope a variable, for example wind speed at a given height above
+        ground. Missing: a numeric height in metres as its own field.'
+      status: verified
   not_supported_by:
   - source: cher
     reason: not_recorded
@@ -109,15 +129,20 @@ wind_speed_measurement_height_m:
       snippet: Wind speed at 10 m
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: WBGT wind-height metadata is instance-layer; out of scope for CODATA.
 
 solar_radiation_basis:
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI is domain neutral and has no field for the basis of solar radiation. CDIF can
+      say how data were acquired, which is not the basis of a radiation input.
+    closest:
+    - type: documentation
+      document: cdif-discovery
+      locator: Measurement technique
+      snippet: A string or schema:DefinedTerm that specifies how the data were acquired.
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'C-HER computes no WBGT or UTCI. Closest: the paper uses Daymet daily total shortwave
@@ -140,12 +165,11 @@ solar_radiation_basis:
       snippet: Surface Downwelling Solar Radiation
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Solar-radiation basis is instance-layer; out of scope for CODATA.
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-11-28
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No source records the solar radiation basis of a heat metric input.
 
 percentile_reference_geographic_scope:
   supported_by:
@@ -161,6 +185,17 @@ percentile_reference_geographic_scope:
         states it for its indicator ranks in general, not for a heat threshold.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No reference distribution is described. Closest: a population, which is a universe
+      with time and geography specified.'
+    closest:
+    - type: documentation
+      document: ddi-cdi-population
+      locator: Population, definition
+      snippet: Universe with time and geography specified.
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No percentile metric is described. Closest: the paper''s maps use fixed AQI thresholds,
@@ -177,15 +212,19 @@ percentile_reference_geographic_scope:
     explanation: 'amadeus computes no percentile metric, so there is no reference distribution. Closest:
       nothing.'
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Percentile-baseline scope is instance-layer; out of scope for CODATA.
 
 percentile_reference_seasonal_window:
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No reference distribution is described. Closest: the time period of a population.'
+    closest:
+    - type: schema
+      document: ddi-cdi-population
+      locator: Population, attributes
+      source_slot: Population.timePeriodOfPopulation
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No percentile metric is described. Closest: nothing.'
@@ -195,15 +234,18 @@ percentile_reference_seasonal_window:
     explanation: 'amadeus computes no percentile metric, so there is no seasonal reference window. Closest:
       nothing.'
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Seasonal reference window is instance-layer; out of scope for CODATA.
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-11-28
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No source records the seasonal window of a percentile reference.
 
 metric_temporal_aggregation_rule:
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI has no rule for how a multi-day event is stamped on days.
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No multi-day event flag is described. Closest: nothing.'
@@ -219,9 +261,8 @@ metric_temporal_aggregation_rule:
       source_slot: calculate_covariates..by_time
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Multi-day event stamping is instance-layer; out of scope for CODATA.
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-11-28
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No source records how a multi-day event is stamped on days.

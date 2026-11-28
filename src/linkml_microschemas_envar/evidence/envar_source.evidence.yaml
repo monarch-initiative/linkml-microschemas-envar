@@ -4,6 +4,30 @@
 
 source_dataset_name:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.title
+      match: full
+      explanation: The full authoritative title of a catalog entry, which a DataSet can carry.
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Required / Title
+      snippet: should be sufficient to uniquely identify the resource for a human user.
+      match: partial
+      explanation: 'Title of the described resource. Missing: CDIF titles the described resource, not
+        its upstream source (a source named in prov:wasDerivedFrom can carry schema:name).'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Provenance (input datasets)
+      snippet: or CreativeWork objects with name and URL.
+      match: partial
+      explanation: 'An input dataset can carry a name. Missing: it is optional.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -60,18 +84,19 @@ source_dataset_name:
         The README says the weather data are downloaded from Daymet. Missing: the product is
         named as Daymet only, without its full name, and the name is not written to the output.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: DDI-CDI dataset-level description (conceptual layer)
-      note: >-
-        Dataset identity sits above the DDI-CDI InstanceVariable layer CODATA scores; conceptual,
-        excluded from instance-layer scoring.
 
 source_dataset_short_code:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.alternativeTitle
+      match: partial
+      explanation: 'An alternative title can be an abbreviation of the title. Missing: it is not a key
+        into a registry.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -109,14 +134,6 @@ source_dataset_short_code:
     explanation: >-
       There is no code for the source product. Closest: the container itself is called `daymet`.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A registry short code is a catalogue/discovery concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -126,6 +143,33 @@ source_dataset_short_code:
 
 source_dataset_doi:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.identifier
+      match: full
+      explanation: The identifier of a catalog entry is an international identifier with its managing
+        agency, for example a DOI.
+      status: verified
+    - type: documentation
+      document: cdif-datatypes
+      locator: PropertyValue (identifier)
+      snippet: used to express a structured identifier when a plain resolvable URI does not make the
+        identifier scheme or resolution process clear.
+      match: partial
+      explanation: 'The example identifier is a DOI with scheme, value and URL. Missing: this identifies
+        the described resource, not its source dataset.'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Provenance (input datasets)
+      snippet: Identify datasets that were inputs to the content of the described resource.
+      match: partial
+      explanation: 'Input datasets are given by URI; the example uses DOI URLs. Missing: a dedicated
+        DOI field.'
+      status: verified
   - source: amadeus
     support:
     - type: schema
@@ -172,14 +216,6 @@ source_dataset_doi:
       snippet: Connects a formally published resource to persistent or institutional records.
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Source-dataset DOI is a discovery/citation concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -195,6 +231,33 @@ source_dataset_doi:
 
 source_dataset_version:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-irdi
+      locator: InternationalRegistrationDataIdentifier
+      source_slot: InternationalRegistrationDataIdentifier.versionIdentifier
+      match: partial
+      explanation: 'A registered object, a DataSet included, has a version identifier. Missing: it is
+        the version of the registered object; a source product is only versioned this way if it is itself
+        described in DDI-CDI.'
+      status: verified
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.date
+      match: partial
+      explanation: 'A catalog entry has dates typed as Version, Publication and so on. Missing: a date,
+        not a version label.'
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Recommended / Version
+      snippet: If the resource is versioned, specify the label for this version.
+      match: partial
+      explanation: 'Version label of the described resource. Missing: CDIF does not version the upstream
+        source separately.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -250,14 +313,6 @@ source_dataset_version:
         Missing: in the README only, not in the output.
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Product version is a discovery/lineage concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
   - source: omop_gaia
     reason: different_concept
     explanation: >-
@@ -274,6 +329,24 @@ source_dataset_version:
 
 source_dataset_temporal_coverage:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-population
+      locator: Population, attributes
+      source_slot: Population.timePeriodOfPopulation
+      match: partial
+      explanation: 'A population has a time period, a date range. Missing: it is the period of the units
+        described, not of a product; the catalog date is explicitly not the coverage period.'
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Calendar date / clock time interval
+      snippet: Calendar date or clock time interval using ISO 8601 encoding.
+      match: partial
+      explanation: 'Temporal coverage as an ISO 8601 interval string, the same encoding as the slot.
+        Missing: it covers the described resource, not the upstream product.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -327,14 +400,6 @@ source_dataset_temporal_coverage:
         recent full year), and the coverage is not written to the output.
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Product temporal coverage is a discovery-layer concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -352,6 +417,24 @@ source_dataset_temporal_coverage:
 
 source_dataset_spatial_extent:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-population
+      locator: Population, definition
+      snippet: Universe with time and geography specified.
+      match: partial
+      explanation: 'A population is specified by its geography, in words (for example persons residing
+        in Canada). Missing: it is the geography of the units, not the extent of a product.'
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Named place
+      snippet: To specify location with place names.
+      match: partial
+      explanation: 'Spatial extent given as place names. Missing: it covers the described resource,
+        not the upstream product.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -396,14 +479,6 @@ source_dataset_spatial_extent:
         Rico.
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Product spatial extent is a discovery-layer concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
   - source: chel
     reason: implicit
     explanation: >-
@@ -419,6 +494,25 @@ source_dataset_spatial_extent:
 
 source_producer_institution:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.creator
+      match: full
+      explanation: 'The creator of a catalog entry: the person, corporate body or agency responsible
+        for its content. The publisher is a separate field.'
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Recommended / Originators
+      snippet: One or more parties (person or organisation) that have a role related to the origin of
+        the resource, e.g., author or editor.
+      match: partial
+      explanation: 'Originators of the described resource, persons or organisations with identifiers.
+        Missing: the producer of the upstream source.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -490,18 +584,19 @@ source_producer_institution:
         containers. For Daymet the README points to NASA Earthdata and the ORNL DAAC for data
         and documentation without naming a producer.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Producer institution is a discovery/attribution concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
 
 source_citation_apa:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.publisher
+      match: partial
+      explanation: 'A catalog entry has the parts of a citation: creator, title, publisher, dates and
+        identifier. Missing: no formatted citation.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -564,17 +659,36 @@ source_citation_apa:
       source_slot: data_source.date_published
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A formatted citation is a discovery/attribution concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
 
 source_license_spdx:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-licenseinformation
+      locator: LicenseInformation, attributes
+      source_slot: LicenseInformation.licenseReference
+      match: partial
+      explanation: 'License information points to published license terms, such as a Creative Commons
+        license. Missing: a reference, not an SPDX identifier.'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Rights
+      snippet: URL to license document or text explanation of restrictions on use.
+      match: partial
+      explanation: 'Licence is mandatory (license or conditionsOfAccess). Missing: an SPDX identifier
+        convention.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: Rights (dcterms:license)
+      snippet: For interoperability, it is recommended to use canonical IRIs of well-known licenses
+        such as those defined by Creative Commons.
+      match: partial
+      explanation: 'CDIF recommends canonical licence IRIs. Missing: SPDX identifiers, and the licence
+        is that of the described resource.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -628,17 +742,35 @@ source_license_spdx:
       No licence or terms of use of Daymet are passed on. Nothing close was found in the daymet
       README or entrypoint.R.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        License is a discovery/rights concern above the DDI-CDI InstanceVariable layer CODATA
-        scores.
 
 source_access_url:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-reference
+      locator: Reference, attributes
+      source_slot: Reference.location
+      match: partial
+      explanation: 'A reference to a resource outside the description has a location for retrieval and
+        a URI. Missing: nothing says it is the landing page of the source product.'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Distribution / Landing page URL
+      snippet: This URL is generally expected to GET an HTML landing page about the resource.
+      match: partial
+      explanation: 'Landing-page URL of the described resource. Missing: it belongs to the described
+        resource, not the upstream source.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: Distribution (dcat:landingPage)
+      snippet: In general, a resource should have only one landing page.
+      match: partial
+      explanation: 'DCAT landing page, distinct from the download URL. Missing: source vs described
+        resource.'
+      status: verified
   - source: amadeus
     support:
     - type: documentation
@@ -702,17 +834,29 @@ source_access_url:
       snippet: and where users can find the authoritative rights statement
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A source landing-page URL is a discovery concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
 
 source_native_format:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-datastore
+      locator: DataStore, attributes
+      source_slot: DataStore.dataStoreType
+      match: partial
+      explanation: 'The type of a data store: delimited file, fixed record length file, relational database
+        and so on. Missing: it is the store of the described data, not of the source product, and no
+        list for formats such as NetCDF.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: Distribution (dcat:downloadURL)
+      snippet: The Distribution object SHOULD include dcat:mediaType to specify the media type for the
+        actual resource representation
+      match: partial
+      explanation: 'Each distribution states its media type. Missing: the format of the upstream source
+        rather than the delivered file.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -754,14 +898,6 @@ source_native_format:
       explanation: The README says the source data are downloaded as NetCDF files.
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Native shipping format is a packaging/discovery concern above the DDI-CDI InstanceVariable
-        layer CODATA scores.
   - source: chel
     reason: different_concept
     explanation: >-

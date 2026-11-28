@@ -4,6 +4,24 @@
 
 variable_name:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-concept
+      locator: Concept, attributes
+      source_slot: Concept.name
+      match: full
+      explanation: Every variable, as a concept, has names (a linguistic signifier, word, phrase or
+        mnemonic).
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Represented variable
+      snippet: in the sense that it is not tied to a particular physical data type or column position.
+      match: full
+      explanation: The represented variable has a name (e.g. air_temperature) independent of the column,
+        the same split EnVar makes between variable_name and DataLayout.value_column.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -62,18 +80,25 @@ variable_name:
         The README lists the short name of each variable (`dayl`, `prcp`, `srad`, `swe`, `tmax`,
         `tmin`, `vp`), which is also its column name in the output.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A tool-specific short name is an instance-layer handle; the CODATA/I-ADOPT conceptual
-        layer names the property canonically, not the upstream tool's nickname.
 
 variable_label:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-concept
+      locator: Concept, attributes
+      source_slot: Concept.displayLabel
+      match: full
+      explanation: A human-readable display label, in several languages if needed.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdif:PhysicalMapping / cdif:displayLabel
+      snippet: Human-readable label(s) for display of this field
+      match: full
+      explanation: Human-readable display label; also used on the represented variable (e.g. Air temperature).
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -140,29 +165,43 @@ variable_label:
         The README gives a readable name for each variable, and the list under Using ties each
         name to its column.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A display label is instance-layer presentation; CODATA's conceptual layer names the
-        property via I-ADOPT Object/Property, not a free-text label.
 
 standard_name:
   supported_by:
   - source: codata
-    legacy:
-      extent: partial
-      status: asserted
-      where: >-
-        I-ADOPT Object + Property decomposition; DDI-CDI RepresentedVariable (value domain
-        + units)
-      note: >-
-        Naming the physical quantity canonically is exactly CODATA's RepresentedVariable /
-        I-ADOPT layer — its strongest zone — but it names the concept, not this run's specific
-        CURIE.
+    support:
+    - type: schema
+      document: ddi-cdi-concept
+      locator: Concept, attributes
+      source_slot: Concept.externalDefinition
+      match: partial
+      explanation: 'A variable can reference an external definition of its concept, for example a SKOS
+        concept. Missing: a reference to any definition; no preference for standard-name vocabularies
+        such as CF.'
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Variable (PropertyValue)
+      snippet: provides the semantic linkage for the meaning of the variable.
+      match: full
+      explanation: propertyID carries a URI for the concept the variable represents, which is how a
+        CF standard name or other naming authority is cited.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdif:uses
+      snippet: References to concepts that this variable measures or represents.
+      match: full
+      explanation: Links the variable to the concept it measures, e.g. a CF standard-name URI.
+      status: verified
+    - type: documentation
+      document: iadopt-i-adopt
+      locator: https://w3id.org/iadopt/ont/hasProperty
+      snippet: A Variable has a Property that characterizes an Entity.
+      match: partial
+      explanation: 'I-ADOPT names the measured quantity by decomposing it into property and object of
+        interest. Missing: a single CURIE for the quantity.'
+      status: verified
   not_supported_by:
   - source: cher
     reason: not_recorded
@@ -228,6 +267,33 @@ standard_name:
 
 units_ucum:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-representedvariable
+      locator: RepresentedVariable, attributes
+      source_slot: RepresentedVariable.describedUnitOfMeasure
+      match: partial
+      explanation: 'The unit of a represented variable, as an entry of a controlled system with its
+        identifier (or as a plain string in simpleUnitOfMeasure). Missing: UCUM is not required.'
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Variable unit of measure
+      snippet: Unit of measure for the variable's values.
+      match: partial
+      explanation: 'Each variable carries its unit as a string or vocabulary term. Missing: UCUM is
+        one of several allowed code systems, not required.'
+      status: verified
+    - type: documentation
+      document: cdif-univuom
+      locator: Units of measurement
+      snippet: the code or symbol that denotes the uom must come from a well defined system with unambiguous
+        semantics.
+      match: partial
+      explanation: 'CDIF requires units from a well-defined code system and lists UCUM, QUDT and the
+        SI Digital Framework. Missing: a UCUM-only rule.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -276,15 +342,6 @@ units_ucum:
       match: partial
       explanation: "The public example gives the unit as text only. Missing: no unit code."
       status: verified
-  - source: codata
-    legacy:
-      extent: partial
-      status: asserted
-      where: >-
-        DDI-CDI RepresentedVariable (value domain + units); I-ADOPT decomposition
-      note: >-
-        Units live at CODATA's RepresentedVariable layer — canonical unit semantics — but
-        not the specific UCUM string of this run's file.
   - source: degauss
     support:
     - type: documentation
@@ -301,6 +358,24 @@ units_ucum:
 
 native_units_ucum:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-valuemapping
+      locator: ValueMapping, attributes
+      source_slot: ValueMapping.scale
+      match: partial
+      explanation: 'The physical layout of a value can have a scale, a multiplier to apply to the stored
+        value. Missing: no unit of the stored values distinct from the unit of the variable.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdi:scale
+      snippet: Scale factor to apply to stored values to recover the conceptual value.
+      match: partial
+      explanation: 'Records how stored values map to the conceptual value. Missing: the unit of the
+        stored values itself.'
+      status: verified
   - source: omop_gaia
     support:
     - type: schema
@@ -350,14 +425,6 @@ native_units_ucum:
       snippet: predicted PM2.5 (micrograms per cubic meter)
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A source-native unit and its packing are instance-layer decode details; CODATA's conceptual/represented
-        layers do not carry per-run storage conventions.
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -372,6 +439,16 @@ native_units_ucum:
 
 target_concept_vocabulary:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-datatypes
+      locator: DefinedTerm
+      snippet: Use a DefinedTerm (rather than a plain string) whenever a value comes from a known vocabulary.
+      match: partial
+      explanation: 'A DefinedTerm names the vocabulary a code comes from. Missing: a health-data target
+        vocabulary binding.'
+      status: verified
   - source: omop_gaia
     support:
     - type: schema
@@ -410,17 +487,27 @@ target_concept_vocabulary:
       No indicator is bound to a concept of a health-data vocabulary. Nothing close was found in
       Documentation.md or README.md.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Binding to a downstream health-data layer is an instance/target concern; CODATA aligns
-        concepts across standards but names no single target vocabulary.
 
 target_concept_id:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-conceptmap
+      locator: ConceptMap, definition
+      snippet: Correspondence between concepts in a correspondence table.
+      match: partial
+      explanation: 'A concept map relates a concept to a concept of another system, with the kind of
+        correspondence. Missing: nothing is about a health vocabulary.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdif:uses
+      snippet: References to concepts that this variable measures or represents.
+      match: partial
+      explanation: 'Links a variable to concept identifiers, possibly several. Missing: a concept id
+        in a named downstream health vocabulary with a null reason.'
+      status: verified
   - source: omop_gaia
     support:
     - type: schema
@@ -468,14 +555,6 @@ target_concept_id:
       No indicator is bound to a concept of a health-data vocabulary. Nothing close was found in
       Documentation.md or README.md.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A concrete concept id in a target vocabulary is instance-layer; CODATA names the concept,
-        not this run's downstream id.
 
 concept_status:
   supported_by:
@@ -492,6 +571,17 @@ concept_status:
         or known to be missing.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No status of coverage in a target vocabulary. Closest: the kind of correspondence
+      of a concept map.'
+    closest:
+    - type: schema
+      document: ddi-cdi-conceptmap
+      locator: ConceptMap, attributes
+      source_slot: ConceptMap.correspondence
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No concept binding, so no status. Closest: nothing.'
@@ -500,17 +590,34 @@ concept_status:
     reason: not_recorded
     explanation: 'No concept binding, so no status. Closest: nothing.'
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A gap-status flag against a target vocabulary is instance/target bookkeeping, outside
-        CODATA's conceptual-alignment layer.
 
 value_data_type:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-representedvariable
+      locator: RepresentedVariable, attributes
+      source_slot: RepresentedVariable.hasIntendedDataType
+      match: full
+      explanation: The intended data type of a represented variable; an instance variable has its physical
+        data type.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdi:hasIntendedDataType
+      snippet: The data type intended to be used by this variable, independent of its physical representation
+      match: full
+      explanation: Intended data type of the variable, recommended as an XSD datatype.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdif:PhysicalMapping / cdif:physicalDataType
+      snippet: Name of the physical data type for the field as it appears in the file
+      match: partial
+      explanation: 'Physical type in the file (e.g. float64). Missing: CDIF separates conceptual and
+        physical type; the slot is the stored type only.'
+      status: verified
   - source: omop_gaia
     support:
     - type: schema
@@ -538,15 +645,6 @@ value_data_type:
         §4.3.2 gives the value domain per kind of indicator (percentile rank, binary flag,
         density, composite score). Missing: no data type per column.
       status: verified
-  - source: codata
-    legacy:
-      extent: partial
-      status: asserted
-      where: >-
-        DDI-CDI RepresentedVariable value domain (numeric vs categorical value domain)
-      note: >-
-        A value domain is exactly what CDI's RepresentedVariable carries, so the numeric/categorical
-        distinction lives at CODATA's represented layer.
   not_supported_by:
   - source: cher
     reason: implicit
@@ -585,13 +683,23 @@ value_data_type:
 value_range_plausible_min:
   supported_by:
   - source: codata
-    legacy:
-      extent: partial
-      status: asserted
-      where: I-ADOPT Constraint on the Property; DDI-CDI value-domain bounds
-      note: >-
-        Plausible domain bounds are naturally an I-ADOPT Constraint on the property / a CDI
-        value-domain restriction at the conceptual layer.
+    support:
+    - type: schema
+      document: ddi-cdi-valueandconceptdescription
+      locator: ValueAndConceptDescription, attributes
+      source_slot: ValueAndConceptDescription.minimumValueInclusive
+      match: partial
+      explanation: 'A value domain can state its minimum valid value. Missing: a validity bound, not
+        a plausibility signal.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdi:ValueAndConceptDescription
+      snippet: The minimum valid value, inclusive or exclusive respectively
+      match: partial
+      explanation: 'Lower bound of the valid value domain. Missing: CDIF bounds define validity, while
+        the slot is a soft plausibility signal.'
+      status: verified
   - source: chel
     support:
     - type: documentation
@@ -654,13 +762,23 @@ value_range_plausible_min:
 value_range_plausible_max:
   supported_by:
   - source: codata
-    legacy:
-      extent: partial
-      status: asserted
-      where: I-ADOPT Constraint on the Property; DDI-CDI value-domain bounds
-      note: >-
-        Plausible domain bounds are naturally an I-ADOPT Constraint on the property / a CDI
-        value-domain restriction at the conceptual layer.
+    support:
+    - type: schema
+      document: ddi-cdi-valueandconceptdescription
+      locator: ValueAndConceptDescription, attributes
+      source_slot: ValueAndConceptDescription.maximumValueInclusive
+      match: partial
+      explanation: 'A value domain can state its maximum valid value. Missing: a validity bound, not
+        a plausibility signal.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdi:ValueAndConceptDescription
+      snippet: The maximum valid value, inclusive or exclusive respectively
+      match: partial
+      explanation: 'Upper bound of the valid value domain. Missing: CDIF bounds define validity, while
+        the slot is a soft plausibility signal.'
+      status: verified
   - source: chel
     support:
     - type: documentation

@@ -4,6 +4,25 @@
 
 native_geometry:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-georole
+      locator: GeoRole, attributes
+      source_slot: GeoRole.geography
+      match: partial
+      explanation: 'A variable''s geography role (reference, coordinates and so on) can be given from
+        a controlled vocabulary. Missing: no geometry of a source product such as a grid.'
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Grids / Reference system
+      snippet: The most common grid arrangement is specified in terms of an origin and axis directions
+        (with respect to a CRS), and cell spacing.
+      match: partial
+      explanation: 'Describes what defines a regular grid. Missing: a property or vocabulary for the
+        geometry kind; this is guidance text.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -63,15 +82,6 @@ native_geometry:
       match: full
       explanation: The README says the source is a raster of 1 km x 1 km cells.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Source geometry of a specific product is instance-layer detail outside the conceptual
-        EV/DDI-CDI layer.
 
 h3_resolution:
   supported_by:
@@ -98,6 +108,16 @@ h3_resolution:
 
 native_spatial_resolution_m:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Shapes
+      snippet: dcat:spatialResolutionInMeters for the spatial precision or spacing of items within a
+      match: full
+      explanation: DCAT spatial resolution in metres, which CDIF lists for spatial information about
+        a dataset.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -162,17 +182,18 @@ native_spatial_resolution_m:
       source_slot: data_source.geom_type
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        CODATA EVs / DDI-CDI operate at the conceptual/represented layer; native grid resolution
-        of one run is instance-layer detail deliberately outside their scope.
 
 native_spatial_resolution_descriptor:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Shapes
+      snippet: dcat:spatialResolutionInMeters for the spatial precision or spacing of items within a
+      match: partial
+      explanation: 'Resolution is recorded numerically. Missing: a human-readable resolution label.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -212,14 +233,6 @@ native_spatial_resolution_descriptor:
         The README has a readable label for the resolution: a 1 km x 1 km gridded surface.
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Resolution-layout description of a specific product is instance-layer detail outside
-        the conceptual EV/DDI-CDI layer.
   - source: omop_gaia
     reason: not_recorded
     explanation: >-
@@ -235,6 +248,33 @@ native_spatial_resolution_descriptor:
 
 crs:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-spatialcoordinate
+      locator: SpatialCoordinate, attributes
+      source_slot: SpatialCoordinate.coordinateType
+      match: partial
+      explanation: 'A coordinate states its point format: decimal degree, degrees minutes seconds, decimal
+        minutes, metres or feet. Missing: a format, not a coordinate reference system.'
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Coordinate reference system
+      snippet: It is essential to supply a coordinate reference system (usually by reference) with any
+        set of coordinates
+      match: full
+      explanation: CDIF requires a CRS with coordinates and names EPSG as the de facto authority (e.g.
+        EPSG:4326).
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Other serialization
+      snippet: Optional geographic extent using other more interoperable geometries.
+      match: partial
+      explanation: 'The GeoSPARQL geometry carries a geosparql:crs. Missing: it applies to the extent
+        geometry, not to the data grid.'
+      status: verified
   - source: amadeus
     support:
     - type: documentation
@@ -326,17 +366,27 @@ crs:
       snippet: This may include re-projecting, converting rasters to tiff
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        CRS of a specific extract is an instance-layer representation detail; the conceptual
-        EV/DDI-CDI layer does not carry it.
 
 spatial_extent_bbox:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-discovery
+      locator: Bounding box
+      snippet: For bounding-box specification of the spatial extent of resource content.
+      match: partial
+      explanation: 'Bounding box of the described resource. Missing: it covers the described resource,
+        not the source product; schema:box order is lat lon pairs, not min_lon, min_lat, max_lon, max_lat.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: GeographicExtent (bounding box)
+      snippet: CDIF requires that the box geometry is encoded as a WKT literal
+      match: partial
+      explanation: 'DCAT encoding as a WGS84 WKT polygon with lon lat pairs. Missing: source-product
+        scope.'
+      status: verified
   - source: amadeus
     support:
     - type: schema
@@ -395,17 +445,27 @@ spatial_extent_bbox:
       source_slot: min_lat
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A product's spatial bounding box is instance/discovery-layer detail outside the conceptual
-        EV/DDI-CDI layer.
 
 spatial_extent_descriptor:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-population
+      locator: Population, definition
+      snippet: Universe with time and geography specified.
+      match: partial
+      explanation: 'The geography of a population is given in words, for example Canada. Missing: it
+        is the geography of the units, not of a product.'
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Named place
+      snippet: To specify location with place names.
+      match: partial
+      explanation: 'Extent given as a place name, optionally a gazetteer DefinedTerm. Missing: it describes
+        the described resource, not the source product.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -467,15 +527,6 @@ spatial_extent_descriptor:
       match: full
       explanation: The README describes the extent of the product in words.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Human-readable extent of a specific product is instance/discovery-layer detail outside
-        the conceptual layer.
 
 extraction_method:
   supported_by:
@@ -541,16 +592,51 @@ extraction_method:
       status: verified
   not_supported_by:
   - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        How a value was extracted from a grid is instance-layer provenance the conceptual
-        EV/DDI-CDI layer deliberately omits.
+    reason: not_recorded
+    explanation: 'No extraction method is recorded. Closest: a step, a parameterised activity, which
+      could describe the extraction. CDIF says grids may need to be resampled or interpolated, but has
+      no field for the method.'
+    closest:
+    - type: documentation
+      document: ddi-cdi-step
+      locator: Step, definition
+      snippet: Step is a reusable, parameterized activity associated to information flows.
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Grids / Usage
+      snippet: However, they may need to be re-sampled or interpolated to a common orientation and spacing.
+      status: verified
+    status: unverified
 
 target_geography_type:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-unittype
+      locator: UnitType
+      source_slot: UnitType
+      match: partial
+      explanation: 'The unit type of a variable can be a geographic unit, for example a state. Missing:
+        nothing says it is the unit a value is attached to after linkage.'
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Geography (intro)
+      snippet: Where not specifically indicated in CDIF, location should be expressed according to the pattern
+      match: partial
+      explanation: 'A location carries its location system (CRS, gazetteer, grid). Missing: a vocabulary
+        of target unit types such as census tract or ZIP code.'
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Identifier-based location
+      snippet: Nominal systems associate a name or code to some spatial location or region.
+      match: partial
+      explanation: 'Lists administrative units, statistical areas and postcodes as location systems.
+        Missing: a property naming which one a value is attached to.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -602,15 +688,6 @@ target_geography_type:
       match: full
       explanation: Values are attached to a point, the coordinate of each input row.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The target geographic unit of a specific value is instance-layer detail outside the
-        conceptual EV/DDI-CDI layer.
 
 spatial_aggregation_preserves:
   supported_by:
@@ -640,6 +717,17 @@ spatial_aggregation_preserves:
         values were taken from this section.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No preserved quantity is recorded. Closest: a dimension says whether its categories
+      can be added together to make the parent category.'
+    closest:
+    - type: schema
+      document: ddi-cdi-dimensioncomponent
+      locator: DimensionComponent, attributes
+      source_slot: DimensionComponent.categoricalAdditivity
+      status: verified
+    status: unverified
   - source: amadeus
     reason: implicit
     explanation: 'The summary function is given (default mean), but not what it is meant to preserve.
@@ -663,11 +751,3 @@ spatial_aggregation_preserves:
       snippet: the mean of the cells whose centre is within
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The preserved quantity of an aggregation is instance-layer methodological detail outside
-        the conceptual EV/DDI-CDI layer.

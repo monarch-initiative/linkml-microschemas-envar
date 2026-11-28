@@ -4,6 +4,23 @@
 
 temporal_resolution:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-scopedmeasure
+      locator: ScopedMeasure, attributes
+      source_slot: ScopedMeasure.frequency
+      match: partial
+      explanation: 'A scoped measure has the time interval between successive measurements, as text.
+        Missing: only for measures in a dimensional (cube) data set, and not from a list.'
+      status: verified
+    - type: documentation
+      document: cdif-univtime
+      locator: Time (intro)
+      snippet: dcat:temporalResolution for the temporal precision or spacing of items within a dataset.
+      match: full
+      explanation: DCAT temporal resolution records the native time step of a dataset.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -58,17 +75,27 @@ temporal_resolution:
         geometries.
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The native temporal grain of a specific run is instance-layer detail outside the conceptual
-        EV/DDI-CDI layer.
 
 temporal_aggregation_method:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: iadopt-i-adopt
+      locator: https://w3id.org/iadopt/ont/StatisticalModifier
+      snippet: The statistical modifier describes which statistical measure has been applied.
+      match: partial
+      explanation: 'Records the statistic applied (e.g. maximum). Missing: that it is applied over a
+        time period.'
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Variable (StatisticalVariable)
+      snippet: is preferred for variables with values calculated from some aggregation process.
+      match: partial
+      explanation: 'Aggregated variables use StatisticalVariable with a statType. Missing: the temporal
+        axis of the aggregation and a CF cell_methods mapping.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -127,16 +154,27 @@ temporal_aggregation_method:
       source_slot: variable_source.variable_description
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        How sub-period values were aggregated in one run is instance-layer detail outside
-        the conceptual EV/DDI-CDI layer.
 
 temporal_aggregation_window_seconds:
+  supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-scopedmeasure
+      locator: ScopedMeasure, attributes
+      source_slot: ScopedMeasure.frequency
+      match: partial
+      explanation: 'The interval between measurements, as text. Missing: not in seconds, and only for
+        dimensional data sets.'
+      status: verified
+    - type: documentation
+      document: cdif-univtime
+      locator: Time (intro)
+      snippet: dcat:temporalResolution for the temporal precision or spacing of items within a dataset.
+      match: partial
+      explanation: 'Time step as a duration. Missing: seconds as an integer, and it describes spacing
+        rather than the aggregation window.'
+      status: verified
   not_supported_by:
   - source: cher
     reason: implicit
@@ -196,14 +234,6 @@ temporal_aggregation_window_seconds:
       snippet: Daymet weather variables include daily day length
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The numeric aggregation window of one run is instance-layer detail outside the conceptual
-        EV/DDI-CDI layer.
 
 day_boundary_convention:
   supported_by:
@@ -226,6 +256,17 @@ day_boundary_convention:
         only for AQS, and it is the clock of hourly data, not a daily window.'
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI has no field for where a day starts. CDIF timestamps carry a UTC offset, which
+      is not where a day starts.
+    closest:
+    - type: documentation
+      document: cdif-univtime
+      locator: Calendar and clock
+      snippet: indicate the timezone, encoded as the hours and minutes offset from
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'Where a day starts is not recorded. Closest: a time zone column can be tagged Temporal
@@ -261,17 +302,27 @@ day_boundary_convention:
       snippet: The Daymet calendar is based on a standard calendar year.
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: absent
-      status: asserted
-      where: no column
-      note: >-
-        Day-boundary convention is an EnVar-novel commensurability slot no standard carries;
-        not merely out-of-layer — genuinely absent.
 
 temporal_coverage_start:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-population
+      locator: Population, attributes
+      source_slot: Population.timePeriodOfPopulation
+      match: partial
+      explanation: 'A population''s time period is a date range with a start. Missing: the period of
+        the units, not the coverage of a product.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: Temporal coverage
+      snippet: to specify a time instant the start and end should be the same.
+      match: partial
+      explanation: 'Coverage as a PeriodOfTime with start and end dates. Missing: it covers the described
+        resource, not the source product.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -333,17 +384,27 @@ temporal_coverage_start:
       snippet: "Two primary releases are currently defined:"
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A product's coverage start is instance/discovery-layer detail outside the conceptual
-        EV/DDI-CDI layer.
 
 temporal_coverage_end:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-population
+      locator: Population, attributes
+      source_slot: Population.timePeriodOfPopulation
+      match: partial
+      explanation: 'A population''s time period is a date range with an end. Missing: the period of
+        the units, not the coverage of a product.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: Temporal coverage
+      snippet: to specify a time instant the start and end should be the same.
+      match: partial
+      explanation: 'Coverage end date of a PeriodOfTime. Missing: source-product scope and an ongoing
+        sentinel.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -405,17 +466,27 @@ temporal_coverage_end:
       snippet: "Two primary releases are currently defined:"
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A product's coverage end is instance/discovery-layer detail outside the conceptual
-        EV/DDI-CDI layer.
 
 extraction_window_start:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-population
+      locator: Population, attributes
+      source_slot: Population.timePeriodOfPopulation
+      match: partial
+      explanation: 'The population of a delivered data set has a time period, which for an extract is
+        the extracted window. Missing: nothing says it is the window a run pulled.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: Temporal coverage
+      snippet: to specify a time instant the start and end should be the same.
+      match: full
+      explanation: The delivered extract is the described resource, so its temporal coverage start is
+        the start of the extraction window.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -461,18 +532,26 @@ extraction_window_start:
         the residence period). Missing: per row; the window of a join run as a whole is not
         recorded.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The window a specific run pulled is instance-layer provenance outside the conceptual
-        EV/DDI-CDI layer.
 
 extraction_window_end:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-population
+      locator: Population, attributes
+      source_slot: Population.timePeriodOfPopulation
+      match: partial
+      explanation: 'The end of the population''s time period. Missing: nothing says it is the window
+        a run pulled.'
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: Temporal coverage
+      snippet: to specify a time instant the start and end should be the same.
+      match: full
+      explanation: The temporal coverage end of the delivered extract is the end of the extraction window.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -517,18 +596,35 @@ extraction_window_end:
         the residence period). Missing: per row; the window of a join run as a whole is not
         recorded.
       status: verified
-  not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The window a specific run pulled is instance-layer provenance outside the conceptual
-        EV/DDI-CDI layer.
 
 calendar:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-nonisodate
+      locator: NonIsoDate, attributes
+      source_slot: NonIsoDate.calendar
+      match: partial
+      explanation: 'A date not in ISO form states its calendar (Gregorian, Julian and so on). Missing:
+        for single dates, not for the time axis of the data.'
+      status: verified
+    - type: documentation
+      document: cdif-univtime
+      locator: Time (intro)
+      snippet: The TRS must be known in order to understand the value.
+      match: partial
+      explanation: 'Time values need a known temporal reference system; DCAT examples use time:hasTRS.
+        Missing: a calendar property with values such as 365-day.'
+      status: verified
+    - type: documentation
+      document: cdif-univtime
+      locator: Calendar and clock
+      snippet: ISO 8601 uses the Gregorian calendar, whose epoch is the beginning of Year 1 CE.
+      match: partial
+      explanation: 'CDIF notes that ISO 8601 implies the Gregorian calendar and that other calendars
+        exist. Missing: a property declaring the calendar of the time axis.'
+      status: verified
   - source: degauss
     support:
     - type: documentation
@@ -569,11 +665,3 @@ calendar:
       Dates are plain SQL dates. No field for the calendar of a source that uses another one.
       Nothing close was found in the schema or the README.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The calendar of a specific product's time axis is instance-layer representation detail
-        outside the conceptual EV/DDI-CDI layer.
