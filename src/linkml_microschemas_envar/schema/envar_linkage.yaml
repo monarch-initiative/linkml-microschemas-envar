@@ -197,7 +197,8 @@ slots:
     range: BufferAggregationEnum
     description: >-
       Aggregation method applied within the buffer (mean / max / median /
-      area-weighted mean).
+      area-weighted mean / sum / class proportion / exponential-decay
+      weighted sum).
     examples:
     - value: area_weighted_mean
       description: area-weighted mean over the aggregation area (ACAG PM2.5 scenario)
@@ -698,6 +699,28 @@ enums:
         description: Median of values in the buffer.
       area_weighted_mean:
         description: Area-weighted mean of values in the buffer.
+      sum:
+        description: >-
+          Sum of values in the buffer, e.g. total road length in amadeus
+          `calculate_groads` (default `fun = "sum"`).
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_groads.Rd
+      class_proportion:
+        description: >-
+          Share of the buffer covered by each class of a categorical layer,
+          one value per class. amadeus `calculate_nlcd` (ratio of each land
+          cover class) and `calculate_hms` with `frac = TRUE` (fractional
+          overlap by smoke density class).
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_nlcd.Rd
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_hms.Rd
+      exponential_decay_weighted_sum:
+        description: >-
+          Sum of source values weighted by an exponential decay with distance
+          from the location (Sum of Exponentially Decaying Contributions,
+          SEDC). amadeus `sum_edc`, used by `calculate_tri`.
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/sum_edc.Rd
 
   GeocodingPrecisionEnum:
     title: Geocoding Precision
