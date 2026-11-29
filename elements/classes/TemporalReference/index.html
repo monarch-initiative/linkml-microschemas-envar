@@ -325,7 +325,7 @@
 <p><span class="envar-classname">TemporalReference</span></p>
 <p class="envar-lead">Temporal provenance of an environmental exposure value: native temporal grain, aggregation rule, day-boundary convention, coverage of the source product, the extraction window the run actually pulled, and calendar. One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">9 fields</span>
+<p><span class="envar-metachip">10 fields</span>
 <span class="envar-metachip">3 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/TemporalReference">envar:class/TemporalReference</a></span></p>
 </div>
@@ -623,7 +623,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Recommended</span>
 <span class="envar-groupnote">Strongly encouraged</span>
-<span class="envar-groupcount">6 fields</span>
+<span class="envar-groupcount">7 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card recommended">
@@ -700,6 +700,90 @@
 <summary>Why it matters &amp; mappings</summary>
 <div class="envar-whyblock">
 <p>A machine-checkable twin of <code>temporal_resolution</code>: an explicit numeric window (86400 for daily) lets validators verify the declared grain arithmetically instead of interpreting an enum label, catching a mislabelled resolution before it corrupts a temporal join.</p>
+</div>
+</details>
+</div>
+<div class="envar-card recommended">
+<div class="envar-cardhead"><span class="envar-cardtitle">Temporal Alignment</span><span class="envar-cardbadges"><span class="envar-tierbadge recommended">recommended</span></span></div>
+<div class="envar-cardmeta">
+<p><code>temporal_alignment</code> · range <a href="../../enums/TemporalAlignmentEnum/">TemporalAlignmentEnum</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>A clock time on an hourly average can mean the hour that starts then or the hour that ends then. This says which.</p>
+</div>
+<div class="envar-desc">
+<p>Position of the timestamp relative to the window a value covers. For a value labelled with a date, month or year, use <code>interval</code>: the label names the whole window, and <code>day_boundary_convention</code> says which date a daily window is filed under.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>interval</code> — <span class="egdesc">Daymet Tmax, labelled with the date of the day it covers.</span></p>
+</div>
+<div class="envar-eg">
+<p><code>end</code> — <span class="egdesc">An hourly mean stamped 12:00 for the hour 11:00 to 12:00.</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="The timestamp is the start of the window."><code>start</code> <span class="vdesc">The timestamp is the start of the window</span></span>
+<span class="envar-value" title="The timestamp is the middle of the window."><code>center</code> <span class="vdesc">The timestamp is the middle of the window</span></span>
+<span class="envar-value" title="The timestamp is the end of the window."><code>end</code> <span class="vdesc">The timestamp is the end of the window</span></span>
+<span class="envar-value" title="The label is the window itself: a date, month or year, or a start and end pair."><code>interval</code> <span class="vdesc">The label is the window itself: a date, month or year, or a start and end pai...</span></span>
+<span class="envar-value" title="The position is not known."><code>unknown</code> <span class="vdesc">The position is not known</span></span>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 1 supporting, 5 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>attr_template.attr_end_date</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, backbone.attr_template</div>
+<div class="envar-cov-note">Every value has the start and end date of its window (`attr_start_date`, `attr_end_date`), which is the `interval` case. Missing: no field says where a single timestamp sits, and dates cannot describe a sub-daily window.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">DDI-CDI and CDIF have no field for where a timestamp sits in the window of a value. Closest: the time role of a variable (event, valid, transaction, reference), which is something else.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>TimeRole.time</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/TimeRole.html">DDI-CDI 1.0, TimeRole</a>, TimeRole, attributes</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">The time field of an aggregated value is a date, so the value covers that day; nothing says so, and nothing covers sub-daily values. Closest: the example date column.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Calendar date represented by the aggregated value.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.3.3, p. 13</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">Values summarised with `.by_time` are labelled with the start of each bucket (R `cut`, e.g. the first day of a month); nothing says so. Closest: the bucketing helper.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Buckets time values to one of the supported”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/R/utils-calculate.R">amadeus R/utils-calculate.R</a>, bucket_time_by_unit</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">The output has one Daymet value per date, so each value covers that day; nothing says so. Closest: the README on linking by date.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Daymet data on a specified date is linked to coordinate data”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Geomarker Methods</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">As for `temporal_resolution`: the indicators have no timestamps, only a release. Closest: each release is tied to a set of source data vintages.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Each release corresponds to a specific set of source data vintages and reference geometries.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §5.1</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>An hourly or 3-hourly value stamped 12:00 can cover the window that starts, is centred on or ends at 12:00. Joining it to an event time without knowing which shifts the exposure by up to one window.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml">https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml</a>, <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries">https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries</a></p>
 </div>
 </details>
 </div>
@@ -1112,6 +1196,13 @@
 <td>Where the 24-hour day window starts</td>
 </tr>
 <tr>
+<td><strong>Temporal Alignment</strong></td>
+<td><code>temporal_alignment</code></td>
+<td>recommended</td>
+<td>0..1 <br/> <a href="../../enums/TemporalAlignmentEnum/">TemporalAlignmentEnum</a></td>
+<td>Position of the timestamp relative to the window a value covers</td>
+</tr>
+<tr>
 <td><strong>Temporal Coverage Start</strong></td>
 <td><code>temporal_coverage_start</code></td>
 <td>recommended</td>
@@ -1192,6 +1283,17 @@
 
 
       TemporalReference : temporal_aggregation_window_seconds
+
+      TemporalReference : temporal_alignment
+
+
+
+
+
+        TemporalReference --&gt; "0..1" TemporalAlignmentEnum : temporal_alignment
+        click TemporalAlignmentEnum href "../../enums/TemporalAlignmentEnum/"
+
+
 
       TemporalReference : temporal_coverage_end
 
@@ -1369,6 +1471,39 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DayBoundaryConventionEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">temporal_alignment</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temporal_alignment</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recommended</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An hourly or 3-hourly value stamped 12:00 can cover the window that</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">starts, is centred on or ends at 12:00. Joining it to an event time without</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">knowing which shifts the exposure by up to one window.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A clock time on an hourly average can mean the hour that starts then</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">or the hour that ends then. This says which.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Position</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">timestamp</span><span class="nv"> </span><span class="s">relative</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">covers.</span>
+<span class="w">      </span><span class="s">For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">labelled</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">month</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year,</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">`interval`:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">label</span><span class="nv"> </span><span class="s">names</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">window,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">`day_boundary_convention`</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">window</span>
+<span class="w">      </span><span class="s">is</span><span class="nv"> </span><span class="s">filed</span><span class="nv"> </span><span class="s">under.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal Alignment</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interval</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Daymet Tmax, labelled with the date of the day it covers.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">end</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An hourly mean stamped 12:00 for the hour 11:00 to 12:00.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalAlignmentEnum</span>
 <span class="w">  </span><span class="nt">temporal_coverage_start</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temporal_coverage_start</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>

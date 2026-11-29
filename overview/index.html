@@ -1215,6 +1215,13 @@ name and value type in small print), then four columns:</p>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
+<td><strong>Temporal Alignment</strong><br><small><code>temporal_alignment</code> · <a href="#temporal-alignment">Temporal Alignment</a> value</small></td>
+<td>Position of the timestamp relative to the window a value covers. For a value labelled with a date, month or year, use <code>interval</code>: the label names the whole window, and <code>day_boundary_convention</code> says which date a daily window is filed under.<br>💡 <em>A clock time on an hourly average can mean the hour that starts then or the hour that ends then. This says which.</em><br>↗ <a href="https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml">github.com</a> · <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries">CF Conventions</a></td>
+<td>An hourly or 3-hourly value stamped 12:00 can cover the window that starts, is centred on or ends at 12:00. Joining it to an event time without knowing which shifts the exposure by up to one window.</td>
+<td><code>interval</code> — Daymet Tmax, labelled with the date of the day it covers.<br><code>end</code> — An hourly mean stamped 12:00 for the hour 11:00 to 12:00.</td>
+<td>🟨 Recommended</td>
+</tr>
+<tr>
 <td><strong>Temporal Coverage Start</strong><br><small><code>temporal_coverage_start</code> · date</small></td>
 <td>Start of the source product's full temporal coverage.<br>💡 <em>The earliest date the source dataset has any data for at all. If you ask for a date before this, the answer is not "missing" — the dataset simply never covered that time.</em></td>
 <td>Distinguishes out-of-coverage from missing: without the product's coverage start, a gap before 1980 in a Daymet-derived series looks like missing data rather than a request outside the product's lifetime, and imputation or exclusion decisions go wrong.</td>
@@ -1389,6 +1396,38 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>not applicable</strong></td>
 <td>No day boundary applies — e.g. an annual or monthly aggregate where the sub-daily window is not a meaningful concept (SPEC §5).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="temporal-alignment">Temporal Alignment<a class="headerlink" href="#temporal-alignment" title="Permanent link">¶</a></h3>
+<p>Position of the timestamp in the window a value covers. Same values as <code>temporal_alignment</code> in the HEW Catalog Data Model.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>start</strong></td>
+<td>The timestamp is the start of the window.</td>
+</tr>
+<tr>
+<td><strong>center</strong></td>
+<td>The timestamp is the middle of the window.</td>
+</tr>
+<tr>
+<td><strong>end</strong></td>
+<td>The timestamp is the end of the window.</td>
+</tr>
+<tr>
+<td><strong>interval</strong></td>
+<td>The label is the window itself: a date, month or year, or a start and end pair.</td>
+</tr>
+<tr>
+<td><strong>unknown</strong></td>
+<td>The position is not known.</td>
 </tr>
 </tbody>
 </table>

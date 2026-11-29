@@ -674,6 +674,29 @@ enums:
         text: not_applicable
         description: No day boundary applies — e.g. an annual or monthly aggregate
           where the sub-daily window is not a meaningful concept (SPEC §5).
+  TemporalAlignmentEnum:
+    name: TemporalAlignmentEnum
+    description: Position of the timestamp in the window a value covers. Same values
+      as `temporal_alignment` in the HEW Catalog Data Model.
+    title: Temporal Alignment
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    permissible_values:
+      start:
+        text: start
+        description: The timestamp is the start of the window.
+      center:
+        text: center
+        description: The timestamp is the middle of the window.
+      end:
+        text: end
+        description: The timestamp is the end of the window.
+      interval:
+        text: interval
+        description: 'The label is the window itself: a date, month or year, or a
+          start and end pair.'
+      unknown:
+        text: unknown
+        description: The position is not known.
   CalendarEnum:
     name: CalendarEnum
     description: Calendar of the time axis. Comprises the CF `calendar` values plus
@@ -3071,6 +3094,38 @@ slots:
     domain_of:
     - TemporalReference
     range: DayBoundaryConventionEnum
+  temporal_alignment:
+    name: temporal_alignment
+    annotations:
+      tier:
+        tag: tier
+        value: recommended
+      justification:
+        tag: justification
+        value: An hourly or 3-hourly value stamped 12:00 can cover the window that
+          starts, is centred on or ends at 12:00. Joining it to an event time without
+          knowing which shifts the exposure by up to one window.
+      explanation:
+        tag: explanation
+        value: A clock time on an hourly average can mean the hour that starts then
+          or the hour that ends then. This says which.
+    description: 'Position of the timestamp relative to the window a value covers.
+      For a value labelled with a date, month or year, use `interval`: the label names
+      the whole window, and `day_boundary_convention` says which date a daily window
+      is filed under.'
+    title: Temporal Alignment
+    examples:
+    - value: interval
+      description: Daymet Tmax, labelled with the date of the day it covers.
+    - value: end
+      description: An hourly mean stamped 12:00 for the hour 11:00 to 12:00.
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml
+    - https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries
+    domain_of:
+    - TemporalReference
+    range: TemporalAlignmentEnum
   temporal_coverage_start:
     name: temporal_coverage_start
     annotations:
@@ -9685,6 +9740,7 @@ classes:
     - temporal_aggregation_method
     - temporal_aggregation_window_seconds
     - day_boundary_convention
+    - temporal_alignment
     - temporal_coverage_start
     - temporal_coverage_end
     - extraction_window_start
@@ -9839,6 +9895,39 @@ classes:
         - TemporalReference
         range: DayBoundaryConventionEnum
         required: true
+      temporal_alignment:
+        name: temporal_alignment
+        annotations:
+          tier:
+            tag: tier
+            value: recommended
+          justification:
+            tag: justification
+            value: An hourly or 3-hourly value stamped 12:00 can cover the window
+              that starts, is centred on or ends at 12:00. Joining it to an event
+              time without knowing which shifts the exposure by up to one window.
+          explanation:
+            tag: explanation
+            value: A clock time on an hourly average can mean the hour that starts
+              then or the hour that ends then. This says which.
+        description: 'Position of the timestamp relative to the window a value covers.
+          For a value labelled with a date, month or year, use `interval`: the label
+          names the whole window, and `day_boundary_convention` says which date a
+          daily window is filed under.'
+        title: Temporal Alignment
+        examples:
+        - value: interval
+          description: Daymet Tmax, labelled with the date of the day it covers.
+        - value: end
+          description: An hourly mean stamped 12:00 for the hour 11:00 to 12:00.
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml
+        - https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries
+        owner: TemporalReference
+        domain_of:
+        - TemporalReference
+        range: TemporalAlignmentEnum
       temporal_coverage_start:
         name: temporal_coverage_start
         annotations:
