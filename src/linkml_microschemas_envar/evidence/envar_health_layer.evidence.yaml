@@ -41,6 +41,24 @@ health_layer_target:
         data model or table that receives the values is not named.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'DDI-CDI does not name a downstream system. Closest: a foreign key, which says that
+      components of one data set reference the primary key of another. A CDIF foreign key likewise points
+      to another dataset, not to a health data model.'
+    closest:
+    - type: schema
+      document: ddi-cdi-foreignkey
+      locator: ForeignKey
+      source_slot: ForeignKey
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Foreign key
+      snippet: Set of represented variables in this dataset whose values match a primary key in another
+        dataset.
+      status: verified
+    status: unverified
   - source: amadeus
     reason: not_recorded
     explanation: 'No downstream health data model is named. Closest: the README says amadeus was developed
@@ -52,16 +70,38 @@ health_layer_target:
       snippet: has been developed as part of the National Institute of Environmental Health Science's
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Health-layer target naming is instance/integration-layer; out of scope for CODATA.
 
 health_layer_link_field:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-foreignkey
+      locator: ForeignKey, definition
+      snippet: Role of a set of data structure components for content referencing purposes
+      match: partial
+      explanation: 'A foreign key names the components (columns) of a data set that reference another
+        data set. Missing: it describes keys between DDI-CDI data sets, not the field of a health data
+        model that carries the record identifier.'
+      status: verified
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Foreign key
+      snippet: Set of represented variables in this dataset whose values match a primary key in another
+        dataset.
+      match: partial
+      explanation: 'The foreign key records which variables join to which key in the other dataset.
+        Missing: the name of the field on the target side that carries the identifier, and the direction
+        (EnVar''s id is carried by the target, not the reverse).'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionforintegration
+      locator: Data Structure Basics
+      snippet: 'reference: variables the provide identifiers for linking between datasets.'
+      match: partial
+      explanation: 'CDIF names a component role for variables that hold identifiers for linking datasets.
+        Missing: the target field name.'
+      status: verified
   - source: omop_gaia
     support:
     - type: schema
@@ -108,14 +148,6 @@ health_layer_link_field:
       source_slot: participant_id
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Health-layer join-field declaration is instance/integration-layer; out of scope for
-        CODATA.
 
 resource_identifier:
   supported_by:

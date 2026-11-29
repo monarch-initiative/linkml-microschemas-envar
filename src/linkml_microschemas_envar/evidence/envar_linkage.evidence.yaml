@@ -78,13 +78,16 @@ linkage_strategy:
       status: verified
   not_supported_by:
   - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The gridded-to-patient linkage strategy is an instance-layer derivation choice, outside
-        CODATA's conceptual variable layer.
+    reason: not_recorded
+    explanation: 'DDI-CDI does not describe how a gridded value is attached to a person. Closest: a
+      geography role of a variable (reference, coordinates).'
+    closest:
+    - type: schema
+      document: ddi-cdi-georole
+      locator: GeoRole, attributes
+      source_slot: GeoRole.geography
+      status: verified
+    status: unverified
 
 geocoding_precision_propagated:
   supported_by:
@@ -119,6 +122,10 @@ geocoding_precision_propagated:
         The column is still there in the output of the daymet container, next to each value.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI has no geocoding and no field for the precision of a geocoded location.
+    status: unverified
   - source: amadeus
     reason: not_recorded
     explanation: 'amadeus takes locations that already have coordinates and does no geocoding. Closest:
@@ -142,14 +149,6 @@ geocoding_precision_propagated:
       source_slot: location.latitude
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Propagated geocoder precision is an instance-layer linkage quality signal, outside
-        CODATA's conceptual scope.
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -184,6 +183,10 @@ geocoding_score_propagated:
         The column is still there in the output of the daymet container, next to each value.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI has no geocoding and no field for a geocoder score.
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No geocoder score is mentioned. Closest: the geocode level (point or ZIP code).'
@@ -216,14 +219,6 @@ geocoding_score_propagated:
       source_slot: location.latitude
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A propagated geocoder score is an instance-layer linkage quality signal, outside CODATA's
-        conceptual scope.
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -251,6 +246,17 @@ geocoding_database_version:
         is stated in the README only; no output column repeats it.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No geocoding is described. Closest: the things an activity used, each a reference,
+      which could point to a reference database.'
+    closest:
+    - type: schema
+      document: ddi-cdi-activity
+      locator: Activity, attributes
+      source_slot: Activity.entityUsed
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'The paper names the geocoder (ORNL''s ADDRESS) but not its reference database. Closest:
@@ -298,14 +304,6 @@ geocoding_database_version:
       source_slot: location.latitude
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The reference database of a geocoding run is instance-layer linkage provenance, outside
-        CODATA's conceptual scope.
 
 address_period_alignment:
   supported_by:
@@ -353,6 +351,10 @@ address_period_alignment:
       explanation: The table of person, location and period that the join reads.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI does not describe how a person's locations over time are modelled.
+    status: unverified
   - source: amadeus
     reason: not_recorded
     explanation: 'A location has no time period; every location gets the values of all dates in `from`.
@@ -376,17 +378,13 @@ address_period_alignment:
       snippet: Each participant will be assigned attributes from the correct CHEL dataset
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        How patient location-over-time is modelled is an instance-layer linkage concern, outside
-        CODATA's conceptual scope.
 
 partial_day_attribution_rule:
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI has no rule for days on which a location changes.
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No rule for days with a move is described. Closest: the residential histories.'
@@ -414,14 +412,11 @@ partial_day_attribution_rule:
       snippet: and the exposure dates are clipped to the overlap
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Transition-day attribution is an instance-layer trajectory concern, outside CODATA's
-        conceptual scope.
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-11-28
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No source records how days with a change of location are attributed.
 
 lag_alignment_applied:
   supported_by:
@@ -437,6 +432,10 @@ lag_alignment_applied:
         that a lag was applied unless `calc_setcolumns` naming is used.'
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI does not describe a lag between a value and a clinical event.
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No lag is described. Closest: the paper says exposure must cover the long window in
@@ -448,14 +447,6 @@ lag_alignment_applied:
       snippet: can take years or even decades, so exposomics data must correspond to the long
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Lag alignment to a clinical event is an instance-layer linkage concern, outside CODATA's
-        conceptual scope.
 
 privacy_transformation:
   supported_by:
@@ -473,6 +464,23 @@ privacy_transformation:
         of participants, based on ZIP3 x Hex3 slivers (§2.2.2).
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No privacy transformation of a location is recorded. Closest: access information (rights,
+      embargo, license). CDIF mentions intentionally spoofed point locations, but has no field for it.'
+    closest:
+    - type: schema
+      document: ddi-cdi-accessinformation
+      locator: AccessInformation, attributes
+      source_slot: AccessInformation.embargo
+      status: verified
+    - type: documentation
+      document: cdif-dcat
+      locator: GeographicExtent (point location)
+      snippet: point locations might be centroids or any point within or near (in the case of intentionally
+        spoofed locations) the resource location.
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No change of a linked location is described. Exposure data are shared at hex level
@@ -514,14 +522,6 @@ privacy_transformation:
         we are applying the "Safe Harbor" method defined by HIPAA for deidentification
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A post-join privacy transformation is an instance-layer linkage step, outside CODATA's
-        conceptual scope.
 
 privacy_transformation_note:
   supported_by:
@@ -539,6 +539,10 @@ privacy_transformation_note:
         something a release should document.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: No privacy transformation of a location is recorded, so there is no note on it.
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No privacy transformation is described, so there is no detail. The old entry described
@@ -555,11 +559,3 @@ privacy_transformation_note:
     reason: not_recorded
     explanation: 'No privacy transformation is applied, so there is no detail to record. Closest: nothing.'
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The detail of a post-join privacy transform is instance-layer, outside CODATA's conceptual
-        scope.

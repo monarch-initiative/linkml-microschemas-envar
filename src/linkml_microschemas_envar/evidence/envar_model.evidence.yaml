@@ -4,6 +4,26 @@
 
 exposure_model_type:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-discovery
+      locator: Discovery metadata requirements / Variable
+      snippet: Variable metadata should include as much content as needed for users to understand the
+        type of the variable (e.g. measured, statistically derived, or simulated), its units, and any
+        relevant reference systems for its values
+      match: partial
+      explanation: 'Discovery metadata should say whether a variable is measured, statistically derived
+        or simulated. Missing: a model-class vocabulary such as reanalysis or ensemble machine learning.'
+      status: verified
+    - type: documentation
+      document: cdif-discovery
+      locator: Measurement technique
+      snippet: A string or schema:DefinedTerm that specifies how the data were acquired.
+      match: partial
+      explanation: 'A DefinedTerm can name the method that produced the data. Missing: a fixed set of
+        model classes.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -70,17 +90,28 @@ exposure_model_type:
       source_slot: data_source.measurement_technique
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        The exposure-model class is instance-layer methodology that CDIF / DDI-CDI conceptual
-        and represented layers explicitly do not carry (related-approaches.md §4).
 
 exposure_model_inputs:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-activity
+      locator: Activity, attributes
+      source_slot: Activity.entityUsed
+      match: partial
+      explanation: 'If the model run is described as an activity, its inputs are the things it used.
+        Missing: nothing says the activity is the exposure model, and the inputs are references, not
+        names of products.'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Provenance (input datasets)
+      snippet: Identify datasets that were inputs to the content of the described resource.
+      match: partial
+      explanation: 'Lists the datasets that were inputs. Missing: attaching the inputs to the model
+        rather than to the dataset as a whole.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -136,14 +167,6 @@ exposure_model_inputs:
       snippet: Daymet data documentation
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Model inputs are instance-layer derivation provenance that the CDIF / DDI-CDI conceptual
-        and represented layers do not carry (related-approaches.md §4).
   - source: chel
     reason: different_concept
     explanation: >-
@@ -161,6 +184,24 @@ exposure_model_inputs:
 
 exposure_model_paper_doi:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.relatedResource
+      match: partial
+      explanation: 'A catalog entry can point to related resources with an identifier such as a DOI.
+        Missing: no field is for the methods paper of a model.'
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Recommended / Related resources
+      snippet: Links to related data, publications, annotation, data sources, software used, etc.
+      match: partial
+      explanation: 'A related-resource link with a relationship type can point to a publication DOI.
+        Missing: a dedicated role for the model methods paper.'
+      status: verified
   - source: amadeus
     support:
     - type: schema
@@ -227,17 +268,20 @@ exposure_model_paper_doi:
       source_slot: data_source.url
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A model methods-paper DOI is instance-layer derivation metadata the CDIF / DDI-CDI
-        conceptual and represented layers do not carry.
 
 exposure_model_cross_validation_r2:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-discovery
+      locator: Quality information for discovery
+      snippet: Quality assessment or measurement conducted using the procedure or protocol specified
+        by the
+      match: partial
+      explanation: 'A quality measurement names the procedure and a numeric or categorical result. Missing:
+        a specific cross-validation R2 field.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -299,17 +343,19 @@ exposure_model_cross_validation_r2:
       snippet: Daymet data documentation
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Model cross-validation skill is instance-layer quality metadata the CDIF / DDI-CDI
-        conceptual and represented layers do not carry.
 
 exposure_model_known_biases:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-discovery
+      locator: Quality information for discovery
+      snippet: A text statement documenting quality of the resource should be included in
+      match: partial
+      explanation: 'Free-text quality statements go in the description. Missing: a dedicated field for
+        known biases.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -368,17 +414,20 @@ exposure_model_known_biases:
       snippet: Daymet data documentation
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Known model biases are instance-layer quality metadata the CDIF / DDI-CDI conceptual
-        and represented layers do not carry.
 
 bias_correction_applied:
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'No bias correction is recorded. Closest: a revision, the algorithm applied to produce
+      a revised datum.'
+    closest:
+    - type: documentation
+      document: ddi-cdi-revision
+      locator: Revision, definition
+      snippet: Algorithm applied to produce a revised datum.
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No field says whether values were bias corrected. Closest: free text records material
@@ -436,11 +485,8 @@ bias_correction_applied:
       snippet: Rounding the Daymet variables to two decimal places
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Bias correction is instance-layer derivation metadata the CDIF / DDI-CDI conceptual
-        and represented layers do not carry.
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-11-28
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No source records whether bias correction was applied.

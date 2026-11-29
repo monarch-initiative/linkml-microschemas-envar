@@ -3,6 +3,35 @@
 # `legacy` blocks are covered_by verdicts copied word for word; they are unverified until reviewed.
 
 schema_version:
+  supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-modelidentification
+      locator: ModelIdentification, attributes
+      source_slot: ModelIdentification.majorVersion
+      match: partial
+      explanation: 'DDI-CDI identifies its own model with constant values: acronym, title, URI and major
+        and minor version (1.0). Missing: these are constants of the model; nothing says a description
+        must state the version it conforms to.'
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Required / Metadata profile identifier
+      snippet: Identifier for metadata specification (profile) used to create this metadata record.
+      match: partial
+      explanation: 'CDIF requires every record to name the metadata profile it conforms to; the conformance
+        URI carries the profile version (e.g. core/1.1). Missing: a separate version string for the
+        schema; the version is embedded in the conformance URI.'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Metadata profile identifier
+      snippet: For CDIFCore, the core URI is required.
+      match: partial
+      explanation: 'The conformance URI is mandatory and extended profiles add their own URIs. Missing:
+        a plain version value consumers can branch on without parsing the URI.'
+      status: verified
   not_supported_by:
   - source: cher
     reason: not_recorded
@@ -26,17 +55,36 @@ schema_version:
       source_slot: DESCRIPTION.Version
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Sidecar schema versioning is packaging-layer; out of scope for CODATA's conceptual
-        framework.
 
 provenance_id:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-dataset
+      locator: DataSet, attributes
+      source_slot: DataSet.identifier
+      match: partial
+      explanation: 'Every DDI-CDI object, a DataSet included, can carry an identifier for referencing
+        and management. Missing: nothing says a health record carries it to point back to the description.'
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Properties for metadata management
+      snippet: The identifier for the Digital object that contains the metadata.
+      match: partial
+      explanation: 'CDIF gives the metadata record its own identifier, separate from the resource identifier.
+        Missing: ULID recommendation and its use as the join key carried by a downstream health-data
+        field.'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Metadata identifier
+      snippet: The URI for the metadata record should be the
+      match: partial
+      explanation: 'The metadata record identifier is a URI on the schema:subjectOf node. Missing: any
+        role as a row-level link back from a health-data table.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -100,13 +148,6 @@ provenance_id:
       A run or its output has no identifier. Closest: the output file name, into which the
       geocoder writes its name, version and argument.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        A per-sidecar provenance id is packaging-layer; out of scope for CODATA.
 
 phi_status:
   supported_by:
@@ -135,6 +176,23 @@ phi_status:
         The 2018 paper says the same. Missing: as above, nothing in the file itself.
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: 'DDI-CDI has no statement that a data set holds or does not hold personal data. Closest:
+      the access information (copyright, embargo, license, rights) of a catalog entry. CDIF says it
+      gives no guidance on how to classify data sensitivity.'
+    closest:
+    - type: schema
+      document: ddi-cdi-accessinformation
+      locator: AccessInformation, attributes
+      source_slot: AccessInformation.rights
+      status: verified
+    - type: documentation
+      document: cdif-intro
+      locator: Objective
+      snippet: CDIF does not offer guidance on how to classify data sensitivity.
+      status: verified
+    status: unverified
   - source: cher
     reason: not_recorded
     explanation: 'No field says whether a resource holds personal data. Closest: the paper says access
@@ -165,13 +223,6 @@ phi_status:
       a table or a dataset as containing PHI. Nothing close was found in the schema or the
       README.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Per-record PHI assertion is packaging/governance-layer; out of scope for CODATA.
   - source: chel
     reason: implicit
     explanation: >-

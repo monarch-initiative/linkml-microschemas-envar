@@ -4,6 +4,32 @@
 
 tool_name:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-machine
+      locator: Machine, attributes
+      source_slot: Machine.name
+      match: full
+      explanation: A machine is a mechanism or computer program used to perform an act, with a name
+        and a type (software, web service and so on).
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Provenance (instruments, software, etc.)
+      snippet: Identify sensors, instruments, platforms, software, algorithms, etc. used in the creation
+        of the described resource.
+      match: partial
+      explanation: 'Software used is listed as a string or URI. Missing: a distinct tool-name field.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdi:platformType
+      snippet: typically a statistical processing package or processing environment
+      match: partial
+      explanation: 'Names the processing system in which a variable was realised. Missing: it is per
+        variable and not tied to a run.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -64,14 +90,6 @@ tool_name:
       explanation: "The ETL file names the download tool. Missing: no version."
       status: verified
   not_supported_by:
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Tool-run provenance is instance-layer; CODATA EVs/CDIF operate at the conceptual/represented
-        layer and are excluded from scoring.
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -87,6 +105,25 @@ tool_name:
 
 tool_version:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-irdi
+      locator: InternationalRegistrationDataIdentifier
+      source_slot: InternationalRegistrationDataIdentifier.versionIdentifier
+      match: partial
+      explanation: 'A machine, like every object, can have an identifier with a version. Missing: the
+        version of the description object, not a version field of the program.'
+      status: verified
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Provenance (instruments, software, etc.)
+      snippet: Identify sensors, instruments, platforms, software, algorithms, etc. used in the creation
+        of the described resource.
+      match: partial
+      explanation: 'Software is identified by URI or label. Missing: a version field; only a versioned
+        URI could carry it.'
+      status: verified
   - source: amadeus
     support:
     - type: schema
@@ -148,14 +185,6 @@ tool_version:
       field: downloadUrl
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Per-run tool version is instance-layer; out of scope for CODATA EV/CDIF conceptual
-        layer.
   - source: chel
     reason: different_concept
     explanation: >-
@@ -170,6 +199,16 @@ tool_version:
 
 container_image_repository:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-machine
+      locator: Machine, attributes
+      source_slot: Machine.accessLocation
+      match: partial
+      explanation: 'A machine has a location for the purpose of access (a URI). Missing: nothing about
+        container images.'
+      status: verified
   - source: degauss
     support:
     - type: documentation
@@ -227,14 +266,19 @@ container_image_repository:
       value: gaia-db
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Container provenance is instance-layer; out of scope for CODATA.
 
 container_image_digest:
+  supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Recommended / Checksum
+      snippet: Note that checksums apply to specific digital objects, typically a unique resource representation.
+      match: partial
+      explanation: 'A checksum with algorithm identifies an exact digital object. Missing: use for the
+        container image of the run; CDIF puts it on distributions.'
+      status: verified
   not_supported_by:
   - source: cher
     reason: not_recorded
@@ -292,15 +336,19 @@ container_image_digest:
       snippet: previously published versions of images will not be changed
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Container digest is instance-layer; out of scope for CODATA.
 
 run_arguments:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-parameter
+      locator: Parameter, attributes
+      source_slot: Parameter.entityBound
+      match: partial
+      explanation: 'A step has parameters, which can be data sets, metadata or configuration information.
+        Missing: no serialised map of the arguments of one run.'
+      status: verified
   - source: degauss
     support:
     - type: documentation
@@ -388,15 +436,27 @@ run_arguments:
       snippet: Privacy threshold specification
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Run arguments are instance-layer; out of scope for CODATA.
 
 run_timestamp_utc:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-catalogdetails
+      locator: CatalogDetails, attributes
+      source_slot: CatalogDetails.date
+      match: partial
+      explanation: 'A produced object can have typed dates (created, published and so on). Missing:
+        a date of the object, not the start time of a run; activities have no time.'
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Recommended / Modified Date
+      snippet: Date (not temporal extent) when the most recent changes to the resource were completed.
+      match: partial
+      explanation: 'Date the resource content was last changed. Missing: the start time of the run that
+        produced it.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -451,15 +511,20 @@ run_timestamp_utc:
       No run time is written anywhere. Nothing close was found in the READMEs, the code or the
       example outputs.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Run timestamp is instance-layer; out of scope for CODATA.
 
 input_file_sha256:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-manifest
+      locator: MediaObject / spdx:checksum
+      snippet: checksum object contains string value calculated algorithmically from the mediaObject
+        content to allow determination if the object has been corrupted.
+      match: partial
+      explanation: 'A package part can carry a checksum with its algorithm. Missing: CDIF does not attach
+        checksums to the inputs of a run.'
+      status: verified
   - source: amadeus
     support:
     - type: documentation
@@ -507,14 +572,28 @@ input_file_sha256:
       No hash of the input is written. Nothing close was found in the READMEs, the code or the
       example outputs.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: File checksums are instance-layer; out of scope for CODATA.
 
 input_row_count:
+  supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-datastore
+      locator: DataStore, attributes
+      source_slot: DataStore.recordCount
+      match: partial
+      explanation: 'A data store has its number of records. Missing: an input is only counted if it
+        is itself described as a data store.'
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdif:StatisticsCollection
+      snippet: A typical use is a dataset-level collection holding row-count / mean / stddev Statistics
+        for each measured variable.
+      match: partial
+      explanation: 'Row counts can be given as statistics. Missing: they describe the delivered dataset,
+        not the run inputs.'
+      status: verified
   not_supported_by:
   - source: cher
     reason: not_recorded
@@ -555,14 +634,18 @@ input_row_count:
       No row count of the input is written. Nothing close was found in the READMEs, the code or
       the example outputs.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Row counts are instance-layer; out of scope for CODATA.
 
 output_file_sha256:
+  supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-coreschemaimplementationnew
+      locator: Checksum
+      snippet: The checksum is a property of each distribution / DataDownload.
+      match: full
+      explanation: The delivered file's checksum with its algorithm, e.g. SHA256 as in the example.
+      status: verified
   not_supported_by:
   - source: cher
     reason: not_recorded
@@ -604,15 +687,27 @@ output_file_sha256:
       No hash of the output is written. Nothing close was found in the READMEs, the code or the
       example outputs.
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: File checksums are instance-layer; out of scope for CODATA.
 
 output_row_count:
   supported_by:
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-datastore
+      locator: DataStore, attributes
+      source_slot: DataStore.recordCount
+      match: full
+      explanation: The number of records in the data store that is described.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: class--cdif:StatisticsCollection
+      snippet: A typical use is a dataset-level collection holding row-count / mean / stddev Statistics
+        for each measured variable.
+      match: partial
+      explanation: 'Row count of the delivered dataset as a statistic. Missing: it is per measured variable,
+        not a single row count of the file.'
+      status: verified
   - source: chel
     support:
     - type: output
@@ -661,15 +756,26 @@ output_row_count:
       source_slot: geocode_summary
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Row counts are instance-layer; out of scope for CODATA.
 
 provenance_chain_steps:
   supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-sequence
+      locator: Sequence, definition
+      snippet: A sequence controls the order of activities or steps by defining a simple sequence.
+      match: full
+      explanation: The steps of a production in order, each with a position in the sequence.
+      status: verified
+    - type: documentation
+      document: cdif-contentmodel
+      locator: Recommended / Provenance
+      snippet: require used of cdif prov extension (TBD).
+      match: partial
+      explanation: 'Activity sequences are left to a future extension. Missing: an ordered list of upstream
+        runs.'
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -738,13 +844,6 @@ provenance_chain_steps:
       snippet: processing the raw data files into clean spatial objects
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: >-
-        Ordered tool-run provenance is instance-layer; out of scope for CODATA.
 
 provenance_chain_terminus_type:
   supported_by:
@@ -759,6 +858,10 @@ provenance_chain_terminus_type:
         typed as the root of a chain.'
       status: verified
   not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: DDI-CDI does not type the start of a chain of steps.
+    status: unverified
   - source: amadeus
     reason: not_recorded
     explanation: 'No chain is recorded, so it has no typed root. Closest: the first step downloads raw
@@ -794,12 +897,6 @@ provenance_chain_terminus_type:
       snippet: as NetCDF file(s) using the
       status: verified
     status: unverified
-  - source: codata
-    legacy:
-      extent: out_of_layer
-      status: asserted
-      where: no column
-      note: Chain-terminus typing is instance-layer; out of scope for CODATA.
   - source: chel
     reason: implicit
     explanation: >-
