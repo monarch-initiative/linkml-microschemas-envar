@@ -89,9 +89,8 @@ def test_linkage_strategy_switches_its_parameters(checker):
     report = checker.check(buffer)
     assert "linkage_buffer_radius_m" in report.blocking
     assert "linkage_buffer_aggregation_method" in report.blocking
-    # residual cross-module predicate: buffer linkage also demands the
-    # spatial extraction buffer radius
-    assert "extraction_buffer_m" in report.blocking
+    # the residence buffer is not the product's extraction buffer (#69)
+    assert "extraction_buffer_m" not in report.blocking
 
 
 def _with_geometry(**geometry) -> dict:

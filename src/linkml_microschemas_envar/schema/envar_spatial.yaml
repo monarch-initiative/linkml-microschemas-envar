@@ -368,29 +368,27 @@ slots:
     title: Extraction Buffer Radius (m)
     range: float
     description: >-
-      Radius of any spatial buffer applied (e.g. greenspace at 500 / 1500 /
-      2500 m). Null when no buffer is applied.
+      Radius of a buffer applied to the source product to make each value
+      of this file, before any patient is involved (e.g. greenspace within
+      500 m of each grid point or tract centroid). Null when no buffer is
+      applied. A buffer drawn around a residence at linkage is
+      `linkage_method.linkage_buffer_radius_m`; a value can go through
+      both.
     examples:
     - value: "500"
       description: 500 m greenspace buffer; null in the Daymet Tmax scenario (no buffer)
 
     annotations:
-      tier: conditionally_core
-      tier_context: >-
-        cross-module — Core iff linkage_method.linkage_strategy is
-        buffer_aggregation_around_residence. Not expressible as a class rule
-        (rules cannot reach across classes), so the checker evaluates it in
-        RESIDUAL_CONTEXT_PREDICATES.
+      tier: recommended
       justification: >-
-        For buffer-based strategies the radius is a hyperparameter that changes
-        the assigned exposure — greenspace within 500 m and within 2500 m of a
-        home are different quantities. Omitting it makes buffer-derived values
-        unreproducible and incomparable across analyses.
+        The radius changes the value: greenspace within 500 m and within
+        2500 m of the same point are different quantities. Without it a
+        buffered product cannot be reproduced or compared with another.
       explanation: >-
-        Some exposures are summarised over a circle drawn around the patient's
-        home rather than at the exact address — for example, how much green
-        space lies within walking distance. This field gives the radius of that
-        circle in metres; a bigger circle averages over more surroundings.
+        Some products summarise their source over a circle around each
+        point, for example how much green space lies within 500 m. This
+        field gives the radius of that circle in metres; a bigger circle
+        averages over more surroundings.
   extraction_buffer_m_missing_reason:
     title: Reason Buffer Radius Is Missing
     range: MissingReasonEnum
