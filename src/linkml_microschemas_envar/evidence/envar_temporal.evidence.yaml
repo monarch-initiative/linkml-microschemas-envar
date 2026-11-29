@@ -303,6 +303,84 @@ day_boundary_convention:
       status: verified
     status: unverified
 
+temporal_alignment:
+  supported_by:
+  - source: omop_gaia
+    support:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: backbone.attr_template
+      source_slot: attr_template.attr_end_date
+      match: partial
+      explanation: >-
+        Every value has the start and end date of its window (`attr_start_date`, `attr_end_date`),
+        which is the `interval` case. Missing: no field says where a single timestamp sits, and
+        dates cannot describe a sub-daily window.
+      status: verified
+  not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: >-
+      DDI-CDI and CDIF have no field for where a timestamp sits in the window of a value. Closest:
+      the time role of a variable (event, valid, transaction, reference), which is something else.
+    closest:
+    - type: schema
+      document: ddi-cdi-timerole
+      locator: TimeRole, attributes
+      source_slot: TimeRole.time
+      status: verified
+    status: unverified
+  - source: cher
+    reason: implicit
+    explanation: >-
+      The time field of an aggregated value is a date, so the value covers that day; nothing
+      says so, and nothing covers sub-daily values. Closest: the example date column.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.3.3, p. 13
+      snippet: Calendar date represented by the aggregated value.
+      status: verified
+    status: unverified
+  - source: amadeus
+    reason: implicit
+    explanation: >-
+      Values summarised with `.by_time` are labelled with the start of each bucket (R `cut`,
+      e.g. the first day of a month); nothing says so. Closest: the bucketing helper.
+    closest:
+    - type: documentation
+      document: amadeus-utils-calculate
+      locator: bucket_time_by_unit
+      snippet: Buckets time values to one of the supported
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: implicit
+    explanation: >-
+      The output has one Daymet value per date, so each value covers that day; nothing says
+      so. Closest: the README on linking by date.
+    closest:
+    - type: documentation
+      document: degauss-daymet-readme
+      locator: Geomarker Methods
+      snippet: Daymet data on a specified date is linked to coordinate data
+      status: verified
+    status: unverified
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      As for `temporal_resolution`: the indicators have no timestamps, only a release. Closest:
+      each release is tied to a set of source data vintages.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§5.1"
+      snippet: >-
+        Each release corresponds to a specific set of source data vintages and reference
+        geometries.
+      status: verified
+    status: unverified
+
 temporal_coverage_start:
   supported_by:
   - source: codata
