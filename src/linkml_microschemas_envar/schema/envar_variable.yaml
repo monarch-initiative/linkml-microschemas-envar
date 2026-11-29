@@ -496,7 +496,8 @@ slots:
     range: ConceptStatusEnum
     description: >-
       Status of this variable's coverage in the target health-data vocabulary
-      (`existing` / `proposed` / `gap`). Makes the vocabulary gap explicit
+      (`existing` / `existing_non_standard` / `proposed` / `gap` /
+      `not_evaluated`). Makes the vocabulary gap explicit
       rather than silent. Required.
     examples:
     - value: gap
@@ -506,7 +507,7 @@ slots:
       tier: core
       justification: >-
         A downstream system must know whether to expect a concept id. The
-        explicit existing/proposed/gap status makes vocabulary gaps visible
+        explicit status makes vocabulary gaps visible
         and countable rather than silently null — which is what drives
         vocabulary-extension requests for environmental variables.
       explanation: >-
@@ -526,7 +527,7 @@ slots:
       `ENVO:01000339` (Environment Ontology — material or process exposed to),
       `LOINC:...` / `SNOMED:...` (where the variable has clinical coverage).
       Note: the *primary* downstream health-data binding, with its
-      `existing` / `proposed` / `gap` status, stays in the structured
+      `concept_status`, stays in the structured
       `target_concept_*` slots — this list is for additional, status-free
       cross-references.
     examples:
