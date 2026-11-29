@@ -263,6 +263,7 @@ the sidecar describes.
 | `quality_flag_column_missing_reason` | Optional | enum | Documents why no QA-flag column is bound. | EnVar |
 | `null_semantics_column` | Recommended | string (null+reason) | Binds a per-value null-semantics indicator column drawn from `NullSemanticsEnum` (`present` \| `structural_null` \| `derived_null` \| `true_zero`). A blank or `0` is ambiguous, and the three kinds of "missing/zero" have **opposite** correct handling (drop / drop-from-denominator / keep-as-zero); conflating them biases the health-effect estimate. Bound here (mirroring `value_uncertainty_column`) because the distinction is per-value. Adopted from CHEL §4.3.3, which excludes nulls from percentile denominators for exactly this reason. | EnVar; [CHEL] §4.3.3 |
 | `null_semantics_column_missing_reason` | Optional | enum | Documents why no null-kind column is bound (e.g. the producer does not distinguish null kinds). | EnVar |
+| `value_status_column` | Optional | string | Binds a per-value status column drawn from `ValueStatusEnum` (`preliminary` \| `quality_controlled` \| `forecast` \| `superseded`), for files that hold values of different status for the same place and time (AirNow and AQS rows for one monitor and hour). | EnVar (#72) |
 
 ---
 
