@@ -50,6 +50,7 @@ classes:
     - quality_flag_column_missing_reason
     - null_semantics_column
     - null_semantics_column_missing_reason
+    - value_status_column
     slot_usage:
       table_orientation:
         required: true
@@ -408,6 +409,30 @@ slots:
         When there is no null-kind column, this slot says why — for example
         because the source never separates "no data" from "real zero" in the
         first place.
+  value_status_column:
+    title: Value Status Column
+    range: string
+    description: >-
+      Name of a per-value column saying the status of each value, drawn from
+      `ValueStatusEnum` (`preliminary` / `quality_controlled` / `forecast` /
+      `superseded`; see envar_common). For files that hold values of
+      different status, e.g. AirNow real-time and AQS quality-assured values
+      for the same monitor and hour as separate rows. Not a QA flag
+      (`quality_flag_column`): a flag rates a value, the status says how far
+      it is through the producer's review.
+    examples:
+    - value: data_status
+      description: per-row status column next to the value column
+    annotations:
+      tier: optional
+      justification: >-
+        Without the status, preliminary and superseded values cannot be told
+        from final ones, so the same place and time is counted twice or an
+        unreviewed value is used where a reviewed one exists.
+      explanation: >-
+        Some values are published fast and checked later. This names the
+        column that says, for each value, whether it is still preliminary,
+        has been checked, is a forecast, or has been replaced.
 
 #────────────────────────────────────────────────────────────────
 # ENUMS

@@ -214,6 +214,38 @@ enums:
         description: >-
           A real, measured absence of the exposure or event. Keep as zero.
 
+  ValueStatusEnum:
+    title: Value Status
+    description: >-
+      How far a single value is through the producer's review, for files that
+      hold values of different status (`DataLayout.value_status_column`).
+    permissible_values:
+      preliminary:
+        description: >-
+          Published before the producer's full review and may be replaced,
+          e.g. AirNow real-time data or ERA5T.
+        see_also:
+        - https://www.airnow.gov/about-the-data/
+        - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+      quality_controlled:
+        description: >-
+          Passed the producer's full review, e.g. certified AQS data.
+        see_also:
+        - https://www.airnow.gov/about-the-data/
+      forecast:
+        description: >-
+          Predicted for a time after it was issued, e.g. the AirNow forecast
+          AQI.
+        see_also:
+        - https://www.airnow.gov/about-the-data/
+      superseded:
+        description: >-
+          Replaced by a later value for the same place and time, e.g. an
+          ERA5T value once the final ERA5 value for that month is out. The
+          row stays in the file for audit.
+        see_also:
+        - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+
   DataTypeEnum:
     title: Value Data Type
     description: The data type of an exposure value.

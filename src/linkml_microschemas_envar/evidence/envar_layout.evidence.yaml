@@ -547,3 +547,80 @@ null_semantics_column:
       field: nodata
       status: verified
     status: unverified
+
+value_status_column:
+  supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-ddidescriptiondatastructure
+      locator: Wide Data Structures
+      snippet: Typical Attribute Components are time stamps, geographical coordinates, statuses, or
+        other data related to the context of the measurement or observation.
+      match: partial
+      explanation: 'A status column is a typical attribute component of a data structure. Missing:
+        a vocabulary for the status of a value.'
+      status: verified
+    - type: documentation
+      document: ddi-cdi-revisabledatum
+      locator: RevisableDatum, attributes
+      snippet: A revision sequence number for a datum.
+      match: partial
+      explanation: 'In a dimensional data set each datum can carry its revision number (`vintage`),
+        so a revised value can be told from the one it replaces. Missing: whether a value is preliminary,
+        reviewed or a forecast; only for dimensional data.'
+      status: verified
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.3.3, p. 13
+      snippet: Code that identifies completeness or review conditions associated with pm25_mean.
+      match: partial
+      explanation: 'The PM2.5 quality flag codes the review conditions of each value. Missing: the
+        same flag also codes completeness, and no vocabulary of review states is given.'
+      status: verified
+  not_supported_by:
+  - source: amadeus
+    reason: different_concept
+    explanation: 'No column says the status of a value. Closest: `process_aqs` keeps one of several
+      AQS rows for a site and day that differ in event type (with or without exceptional events), which
+      is about event exclusion, not review status.'
+    closest:
+    - type: documentation
+      document: amadeus-process-aqs
+      locator: Description
+      snippet: the internal procedure of this function keeps "Included" if there
+      status: verified
+    status: unverified
+  - source: omop_gaia
+    reason: different_granularity
+    explanation: >-
+      `external_exposure` has no column for the status of a value. Closest: the version of a
+      whole data source (`data_source.dataset_version`).
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: backbone.data_source
+      source_slot: data_source.dataset_version
+      status: verified
+    status: unverified
+  - source: chel
+    reason: different_granularity
+    explanation: >-
+      Values have no status. Closest: CHEL publishes versioned releases (2022, 2024) that take up
+      updated source data, so revision is per release, not per value.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§5.1"
+      snippet: CHEL must support versioned releases that reflect updated inputs while preserving methodological
+        consistency.
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: not_recorded
+    explanation: >-
+      No column says the status of a value. Nothing close was found in the daymet README and
+      output or the pm README.
+    status: unverified
