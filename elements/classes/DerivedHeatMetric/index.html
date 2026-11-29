@@ -802,18 +802,28 @@
 <div class="envar-card recommended">
 <div class="envar-cardhead"><span class="envar-cardtitle">Percentile Reference Geographic Scope</span><span class="envar-cardbadges"><span class="envar-tierbadge recommended">recommended</span></span></div>
 <div class="envar-cardmeta">
-<p><code>percentile_reference_geographic_scope</code> · range <a href="../../types/String/">String</a> · cardinality 0..1</p>
+<p><code>percentile_reference_geographic_scope</code> · range <a href="../../enums/PercentileReferenceGeographicScopeEnum/">PercentileReferenceGeographicScopeEnum</a> · cardinality 0..1</p>
 </div>
 <div class="envar-explain">
 <p>"Unusually hot" can mean hot compared to what is normal HERE, or compared to the whole country. This field says which area's history the comparison was made against.</p>
 </div>
 <div class="envar-desc">
-<p>Geographic scope over which the reference distribution was computed. One of <code>local_tract</code>, <code>local_county</code>, <code>local_climate_region</code>, <code>national</code>.</p>
+<p>Geographic scope over which the reference distribution was computed: the history of one place for a local heat threshold, or the set of units a percentile rank is computed against (an ADI or SVI rank).</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
 <div class="envar-eg">
-<p><code>local_county</code> — <span class="egdesc">reference distribution computed over Maricopa County</span></p>
+<p><code>county</code> — <span class="egdesc">reference distribution computed over Maricopa County</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="The history of the census tract (or grid cell) itself, as in a location-specific heat threshold."><code>tract</code> <span class="vdesc">The history of the census tract (or grid cell) itself, as in a location-speci...</span></span>
+<span class="envar-value" title="The history of the county itself, as in a county-specific heat threshold."><code>county</code> <span class="vdesc">The history of the county itself, as in a county-specific heat threshold</span></span>
+<span class="envar-value" title="The history of the climate region that contains the location."><code>climate_region</code> <span class="vdesc">The history of the climate region that contains the location</span></span>
+<span class="envar-value" title="All units in the same state. The state-based CDC/ATSDR SVI database and the state ranking of the Area Deprivation Index use this scope."><code>state</code> <span class="vdesc">All units in the same state</span></span>
+<span class="envar-value" title="All units in the nation. The US-based CDC/ATSDR SVI database, the national ranking of the Area Deprivation Index and the CHEL EJI indicator ranks use this scope."><code>national</code> <span class="vdesc">All units in the nation</span></span>
 </div>
 </div>
 <details class="envar-cov-details">
@@ -1506,8 +1516,8 @@
 <td><strong>Percentile Reference Geographic Scope</strong></td>
 <td><code>percentile_reference_geographic_scope</code></td>
 <td>recommended</td>
-<td>0..1 <br/> <a href="../../types/String/">String</a></td>
-<td>Geographic scope over which the reference distribution was computed</td>
+<td>0..1 <br/> <a href="../../enums/PercentileReferenceGeographicScopeEnum/">PercentileReferenceGeographicScopeEnum</a></td>
+<td>Geographic scope over which the reference distribution was computed: the hist...</td>
 </tr>
 <tr>
 <td><strong>Reason Geographic Scope Is Missing</strong></td>
@@ -1708,6 +1718,15 @@
 
 
       DerivedHeatMetric : percentile_reference_geographic_scope
+
+
+
+
+
+        DerivedHeatMetric --&gt; "0..1" PercentileReferenceGeographicScopeEnum : percentile_reference_geographic_scope
+        click PercentileReferenceGeographicScopeEnum href "../../enums/PercentileReferenceGeographicScopeEnum/"
+
+
 
       DerivedHeatMetric : percentile_reference_geographic_scope_missing_reason
 
@@ -2425,17 +2444,18 @@
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'"Unusually</span><span class="nv"> </span><span class="s">hot"</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">mean</span><span class="nv"> </span><span class="s">hot</span><span class="nv"> </span><span class="s">compared</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">normal</span><span class="nv"> </span><span class="s">HERE,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">compared</span>
 <span class="w">          </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">country.</span><span class="nv"> </span><span class="s">This</span><span class="nv"> </span><span class="s">field</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">area</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">history</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">comparison</span>
 <span class="w">          </span><span class="s">was</span><span class="nv"> </span><span class="s">made</span><span class="nv"> </span><span class="s">against.'</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geographic scope over which the reference distribution was computed.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">One of `local_tract`, `local_county`, `local_climate_region`, `national`.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Geographic</span><span class="nv"> </span><span class="s">scope</span><span class="nv"> </span><span class="s">over</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">distribution</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">computed:</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">history</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">place</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">heat</span><span class="nv"> </span><span class="s">threshold,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">units</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">percentile</span>
+<span class="w">      </span><span class="s">rank</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">computed</span><span class="nv"> </span><span class="s">against</span><span class="nv"> </span><span class="s">(an</span><span class="nv"> </span><span class="s">ADI</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">SVI</span><span class="nv"> </span><span class="s">rank).'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Percentile Reference Geographic Scope</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local_county</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">county</span>
 <span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference distribution computed over Maricopa County</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DerivedHeatMetric</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DerivedHeatMetric</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PercentileReferenceGeographicScopeEnum</span>
 <span class="w">  </span><span class="nt">percentile_reference_geographic_scope_missing_reason</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">percentile_reference_geographic_scope_missing_reason</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>

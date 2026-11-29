@@ -1406,6 +1406,39 @@ enums:
       etccdi_warm_spell_duration_index:
         text: etccdi_warm_spell_duration_index
         description: ETCCDI Warm Spell Duration Index.
+  PercentileReferenceGeographicScopeEnum:
+    name: PercentileReferenceGeographicScopeEnum
+    description: Geographic scope of the reference distribution behind a percentile
+      threshold or percentile rank.
+    title: Percentile Reference Geographic Scope
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    permissible_values:
+      tract:
+        text: tract
+        description: The history of the census tract (or grid cell) itself, as in
+          a location-specific heat threshold.
+      county:
+        text: county
+        description: The history of the county itself, as in a county-specific heat
+          threshold.
+      climate_region:
+        text: climate_region
+        description: The history of the climate region that contains the location.
+      state:
+        text: state
+        description: All units in the same state. The state-based CDC/ATSDR SVI database
+          and the state ranking of the Area Deprivation Index use this scope.
+        see_also:
+        - https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html
+        - https://www.neighborhoodatlas.medicine.wisc.edu/
+      national:
+        text: national
+        description: All units in the nation. The US-based CDC/ATSDR SVI database,
+          the national ranking of the Area Deprivation Index and the CHEL EJI indicator
+          ranks use this scope.
+        see_also:
+        - https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html
+        - https://www.neighborhoodatlas.medicine.wisc.edu/
   HealthLayerTargetEnum:
     name: HealthLayerTargetEnum
     description: The downstream health-data layer a sidecar links into. Open by design;
@@ -6417,16 +6450,17 @@ slots:
         value: '"Unusually hot" can mean hot compared to what is normal HERE, or compared
           to the whole country. This field says which area''s history the comparison
           was made against.'
-    description: Geographic scope over which the reference distribution was computed.
-      One of `local_tract`, `local_county`, `local_climate_region`, `national`.
+    description: 'Geographic scope over which the reference distribution was computed:
+      the history of one place for a local heat threshold, or the set of units a percentile
+      rank is computed against (an ADI or SVI rank).'
     title: Percentile Reference Geographic Scope
     examples:
-    - value: local_county
+    - value: county
       description: reference distribution computed over Maricopa County
     from_schema: https://w3id.org/linkml/microschemas/envar
     domain_of:
     - DerivedHeatMetric
-    range: string
+    range: PercentileReferenceGeographicScopeEnum
   percentile_reference_geographic_scope_missing_reason:
     name: percentile_reference_geographic_scope_missing_reason
     annotations:
@@ -13767,17 +13801,18 @@ classes:
             value: '"Unusually hot" can mean hot compared to what is normal HERE,
               or compared to the whole country. This field says which area''s history
               the comparison was made against.'
-        description: Geographic scope over which the reference distribution was computed.
-          One of `local_tract`, `local_county`, `local_climate_region`, `national`.
+        description: 'Geographic scope over which the reference distribution was computed:
+          the history of one place for a local heat threshold, or the set of units
+          a percentile rank is computed against (an ADI or SVI rank).'
         title: Percentile Reference Geographic Scope
         examples:
-        - value: local_county
+        - value: county
           description: reference distribution computed over Maricopa County
         from_schema: https://w3id.org/linkml/microschemas/envar
         owner: DerivedHeatMetric
         domain_of:
         - DerivedHeatMetric
-        range: string
+        range: PercentileReferenceGeographicScopeEnum
       percentile_reference_geographic_scope_missing_reason:
         name: percentile_reference_geographic_scope_missing_reason
         annotations:

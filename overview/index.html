@@ -2928,10 +2928,10 @@ name and value type in small print), then four columns:</p>
 <td>⬜ Optional</td>
 </tr>
 <tr>
-<td><strong>Percentile Reference Geographic Scope</strong><br><small><code>percentile_reference_geographic_scope</code> · text</small></td>
-<td>Geographic scope over which the reference distribution was computed. One of <code>local_tract</code>, <code>local_county</code>, <code>local_climate_region</code>, <code>national</code>.<br>💡 <em>"Unusually hot" can mean hot compared to what is normal HERE, or compared to the whole country. This field says which area's history the comparison was made against.</em></td>
+<td><strong>Percentile Reference Geographic Scope</strong><br><small><code>percentile_reference_geographic_scope</code> · <a href="#percentile-reference-geographic-scope">Percentile Reference Geographic Scope</a> value</small></td>
+<td>Geographic scope over which the reference distribution was computed: the history of one place for a local heat threshold, or the set of units a percentile rank is computed against (an ADI or SVI rank).<br>💡 <em>"Unusually hot" can mean hot compared to what is normal HERE, or compared to the whole country. This field says which area's history the comparison was made against.</em></td>
 <td>A 95th percentile computed over one county and one computed over the whole nation are very different thresholds; the scope is what encodes "hot for here", and without it the threshold cannot be reproduced or compared across studies.</td>
-<td><code>local_county</code> — reference distribution computed over Maricopa County</td>
+<td><code>county</code> — reference distribution computed over Maricopa County</td>
 <td>🟨 Recommended</td>
 </tr>
 <tr>
@@ -3190,6 +3190,38 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>etccdi warm spell duration index</strong></td>
 <td>ETCCDI Warm Spell Duration Index.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="percentile-reference-geographic-scope">Percentile Reference Geographic Scope<a class="headerlink" href="#percentile-reference-geographic-scope" title="Permanent link">¶</a></h3>
+<p>Geographic scope of the reference distribution behind a percentile threshold or percentile rank.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>tract</strong></td>
+<td>The history of the census tract (or grid cell) itself, as in a location-specific heat threshold.</td>
+</tr>
+<tr>
+<td><strong>county</strong></td>
+<td>The history of the county itself, as in a county-specific heat threshold.</td>
+</tr>
+<tr>
+<td><strong>climate region</strong></td>
+<td>The history of the climate region that contains the location.</td>
+</tr>
+<tr>
+<td><strong>state</strong></td>
+<td>All units in the same state. The state-based CDC/ATSDR SVI database and the state ranking of the Area Deprivation Index use this scope.</td>
+</tr>
+<tr>
+<td><strong>national</strong></td>
+<td>All units in the nation. The US-based CDC/ATSDR SVI database, the national ranking of the Area Deprivation Index and the CHEL EJI indicator ranks use this scope.</td>
 </tr>
 </tbody>
 </table>
