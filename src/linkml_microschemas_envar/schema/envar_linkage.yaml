@@ -679,7 +679,10 @@ enums:
           exposure of a typical resident rather than a plain geographic average
           — useful when population is unevenly spread across the area. Requires
           a summary function (`linkage_buffer_aggregation_method`) for how the
-          weighted values were combined.
+          weighted values were combined. The area depends on the residence, so
+          this is a linkage step; a population-weighted mean over a fixed unit
+          such as a tract, computed before any patient is involved, is
+          `extraction_method` `population_weighted_mean`.
 
   BufferAggregationEnum:
     title: Buffer Aggregation Method
