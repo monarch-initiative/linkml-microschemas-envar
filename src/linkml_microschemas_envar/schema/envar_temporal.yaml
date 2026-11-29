@@ -43,6 +43,7 @@ classes:
     - temporal_aggregation_method
     - temporal_aggregation_window_seconds
     - day_boundary_convention
+    - temporal_alignment
     - temporal_coverage_start
     - temporal_coverage_end
     - extraction_window_start
@@ -170,6 +171,31 @@ slots:
         time, midnight in London, or noon-to-noon? Different products
         genuinely disagree, which changes which hot afternoon lands on which
         day.
+  temporal_alignment:
+    title: Temporal Alignment
+    range: TemporalAlignmentEnum
+    description: >-
+      Position of the timestamp relative to the window a value covers. For
+      a value labelled with a date, month or year, use `interval`: the label
+      names the whole window, and `day_boundary_convention` says which date a
+      daily window is filed under.
+    examples:
+    - value: interval
+      description: Daymet Tmax, labelled with the date of the day it covers.
+    - value: end
+      description: An hourly mean stamped 12:00 for the hour 11:00 to 12:00.
+    see_also:
+    - https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml
+    - https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries
+    annotations:
+      tier: recommended
+      justification: >-
+        An hourly or 3-hourly value stamped 12:00 can cover the window that
+        starts, is centred on or ends at 12:00. Joining it to an event time
+        without knowing which shifts the exposure by up to one window.
+      explanation: >-
+        A clock time on an hourly average can mean the hour that starts then
+        or the hour that ends then. This says which.
   temporal_coverage_start:
     title: Temporal Coverage Start
     range: date
@@ -405,6 +431,25 @@ enums:
         description: >-
           No day boundary applies — e.g. an annual or monthly aggregate where
           the sub-daily window is not a meaningful concept (SPEC §5).
+
+  TemporalAlignmentEnum:
+    title: Temporal Alignment
+    description: >-
+      Position of the timestamp in the window a value covers. Same values as
+      `temporal_alignment` in the HEW Catalog Data Model.
+    permissible_values:
+      start:
+        description: The timestamp is the start of the window.
+      center:
+        description: The timestamp is the middle of the window.
+      end:
+        description: The timestamp is the end of the window.
+      interval:
+        description: >-
+          The label is the window itself: a date, month or year, or a start
+          and end pair.
+      unknown:
+        description: The position is not known.
 
   CalendarEnum:
     title: Calendar
