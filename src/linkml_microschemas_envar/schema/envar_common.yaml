@@ -248,15 +248,36 @@ enums:
       Status of a variable's representation in the target health-data
       vocabulary named by `target_concept_vocabulary` (e.g. the OHDSI
       Standardised Vocabulary, the BioData Catalyst model). `existing` = a
-      concept id is available now; `proposed` = a submission is in flight;
-      `gap` = no concept exists and none is proposed.
+      concept id usable in the health data is available now;
+      `existing_non_standard` = a concept exists but the vocabulary does not
+      allow it in the health data; `proposed` = a submission is in flight;
+      `gap` = the vocabulary was searched, no concept exists and none is
+      proposed; `not_evaluated` = nobody has searched the vocabulary yet.
     see_also:
     - https://athena.ohdsi.org/
     - https://biodatacatalyst.nhlbi.nih.gov/
     permissible_values:
       existing:
-        description: A concept id is available in the target vocabulary.
+        description: >-
+          A concept id usable in the health data is available in the target
+          vocabulary. In OMOP this is a standard concept.
+      existing_non_standard:
+        description: >-
+          A concept exists in the target vocabulary but may not be used in the
+          health data. In OMOP this is a non-standard concept (empty
+          STANDARD_CONCEPT), which reaches the clinical tables only through a
+          "Maps to" relationship to a standard concept.
+          HEW Catalog Data Model `mapped_nonstandard`.
+        see_also:
+        - https://ohdsi.github.io/TheBookOfOhdsi/StandardizedVocabularies.html#non-standard-concepts
       proposed:
         description: A concept submission is in flight.
       gap:
-        description: No concept exists yet and none is yet proposed.
+        description: >-
+          The target vocabulary was searched, no concept exists yet and none is
+          yet proposed.
+      not_evaluated:
+        description: >-
+          Nobody has searched the target vocabulary for this variable yet, so
+          it is not known whether a concept exists.
+          HEW Catalog Data Model `not_evaluated`.
