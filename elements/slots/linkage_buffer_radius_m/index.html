@@ -694,7 +694,7 @@
 
 
 <h1 id="slot-buffer-radius-metres-linkage_buffer_radius_m">Slot: Buffer Radius (Metres) (linkage_buffer_radius_m)</h1>
-<p><em>Buffer radius in metres for buffer-aggregation strategies.</em></p>
+<p><em>Buffer radius in metres for buffer-aggregation strategies: the circle drawn around the residence at linkage. A buffer already applied to the product before linkage is <code>spatial_reference.extraction_buffer_m</code>.</em></p>
 <p><strong>Tier:</strong> <code>conditionally_core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>For buffer strategies the radius defines the exposure footprint: a 500 m and a 5 km buffer around the same residence can average over very different air or heat conditions, so the assigned value is not reproducible without it.</p>
@@ -831,7 +831,9 @@
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When exposure is averaged over a circle drawn around a person&#39;s home, this</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is how wide that circle is, in metres.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Buffer radius in metres for buffer-aggregation strategies.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Buffer</span><span class="nv"> </span><span class="s">radius</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">metres</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">buffer-aggregation</span><span class="nv"> </span><span class="s">strategies:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">circle</span>
+<span class="w">  </span><span class="s">drawn</span><span class="nv"> </span><span class="s">around</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">residence</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">linkage.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">buffer</span><span class="nv"> </span><span class="s">already</span><span class="nv"> </span><span class="s">applied</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">before</span>
+<span class="w">  </span><span class="s">linkage</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`spatial_reference.extraction_buffer_m`.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Buffer Radius (Metres)</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;500&#39;</span>

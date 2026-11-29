@@ -925,10 +925,10 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Extraction Buffer Radius (m)</strong><br><small><code>extraction_buffer_m</code> · number</small></td>
-<td>Radius of any spatial buffer applied (e.g. greenspace at 500 / 1500 / 2500 m). Null when no buffer is applied.<br>💡 <em>Some exposures are summarised over a circle drawn around the patient's home rather than at the exact address — for example, how much green space lies within walking distance. This field gives the radius of that circle in metres; a bigger circle averages over more surroundings.</em></td>
-<td>For buffer-based strategies the radius is a hyperparameter that changes the assigned exposure — greenspace within 500 m and within 2500 m of a home are different quantities. Omitting it makes buffer-derived values unreproducible and incomparable across analyses.</td>
+<td>Radius of a buffer applied to the source product to make each value of this file, before any patient is involved (e.g. greenspace within 500 m of each grid point or tract centroid). Null when no buffer is applied. A buffer drawn around a residence at linkage is <code>linkage_method.linkage_buffer_radius_m</code>; a value can go through both.<br>💡 <em>Some products summarise their source over a circle around each point, for example how much green space lies within 500 m. This field gives the radius of that circle in metres; a bigger circle averages over more surroundings.</em></td>
+<td>The radius changes the value: greenspace within 500 m and within 2500 m of the same point are different quantities. Without it a buffered product cannot be reproduced or compared with another.</td>
 <td><code>500</code> — 500 m greenspace buffer; null in the Daymet Tmax scenario (no buffer)</td>
-<td>🟧 Core (conditional)</td>
+<td>🟨 Recommended</td>
 </tr>
 <tr>
 <td><strong>Reason Buffer Radius Is Missing</strong><br><small><code>extraction_buffer_m_missing_reason</code> · <a href="#missing-value-reason">Missing-Value Reason</a> value</small></td>
@@ -2123,7 +2123,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Buffer Radius (Metres)</strong><br><small><code>linkage_buffer_radius_m</code> · number</small></td>
-<td>Buffer radius in metres for buffer-aggregation strategies.<br>💡 <em>When exposure is averaged over a circle drawn around a person's home, this is how wide that circle is, in metres.</em></td>
+<td>Buffer radius in metres for buffer-aggregation strategies: the circle drawn around the residence at linkage. A buffer already applied to the product before linkage is <code>spatial_reference.extraction_buffer_m</code>.<br>💡 <em>When exposure is averaged over a circle drawn around a person's home, this is how wide that circle is, in metres.</em></td>
 <td>For buffer strategies the radius defines the exposure footprint: a 500 m and a 5 km buffer around the same residence can average over very different air or heat conditions, so the assigned value is not reproducible without it.</td>
 <td><code>500</code> — 500 m buffer around the geocoded residence</td>
 <td>🟧 Core (conditional)</td>

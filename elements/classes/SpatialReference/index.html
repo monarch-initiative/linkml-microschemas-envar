@@ -723,34 +723,9 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Conditionally core</span>
 <span class="envar-groupnote">Required in specific contexts</span>
-<span class="envar-groupcount">2 fields</span>
+<span class="envar-groupcount">1 field</span>
 </div>
 <div class="envar-cards">
-<div class="envar-card conditionally_core">
-<div class="envar-cardhead"><span class="envar-cardtitle">Extraction Buffer Radius (m)</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span></span></div>
-<div class="envar-cardmeta">
-<p><code>extraction_buffer_m</code> · range <a href="../../types/Float/">Float</a> · cardinality 0..1</p>
-</div>
-<div class="envar-explain">
-<p>Some exposures are summarised over a circle drawn around the patient's home rather than at the exact address — for example, how much green space lies within walking distance. This field gives the radius of that circle in metres; a bigger circle averages over more surroundings.</p>
-</div>
-<div class="envar-desc">
-<p>Radius of any spatial buffer applied (e.g. greenspace at 500 / 1500 / 2500 m). Null when no buffer is applied.</p>
-</div>
-<div class="envar-block">
-<p class="envar-blocklabel">Example</p>
-<div class="envar-eg">
-<p><code>500</code> — <span class="egdesc">500 m greenspace buffer; null in the Daymet Tmax scenario (no buffer)</span></p>
-</div>
-</div>
-<div class="envar-cov-row"><span class="k">evidence</span> not yet reviewed against any source</div>
-<details class="envar-why">
-<summary>Why it matters &amp; mappings</summary>
-<div class="envar-whyblock">
-<p>For buffer-based strategies the radius is a hyperparameter that changes the assigned exposure — greenspace within 500 m and within 2500 m of a home are different quantities. Omitting it makes buffer-derived values unreproducible and incomparable across analyses.</p>
-</div>
-</details>
-</div>
 <div class="envar-card conditionally_core">
 <div class="envar-cardhead"><span class="envar-cardtitle">Population Weighting Source</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span></span></div>
 <div class="envar-cardmeta">
@@ -785,7 +760,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Recommended</span>
 <span class="envar-groupnote">Strongly encouraged</span>
-<span class="envar-groupcount">4 fields</span>
+<span class="envar-groupcount">5 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card recommended">
@@ -1002,6 +977,31 @@
 </details>
 </div>
 <div class="envar-card recommended">
+<div class="envar-cardhead"><span class="envar-cardtitle">Extraction Buffer Radius (m)</span><span class="envar-cardbadges"><span class="envar-tierbadge recommended">recommended</span></span></div>
+<div class="envar-cardmeta">
+<p><code>extraction_buffer_m</code> · range <a href="../../types/Float/">Float</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Some products summarise their source over a circle around each point, for example how much green space lies within 500 m. This field gives the radius of that circle in metres; a bigger circle averages over more surroundings.</p>
+</div>
+<div class="envar-desc">
+<p>Radius of a buffer applied to the source product to make each value of this file, before any patient is involved (e.g. greenspace within 500 m of each grid point or tract centroid). Null when no buffer is applied. A buffer drawn around a residence at linkage is <code>linkage_method.linkage_buffer_radius_m</code>; a value can go through both.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Example</p>
+<div class="envar-eg">
+<p><code>500</code> — <span class="egdesc">500 m greenspace buffer; null in the Daymet Tmax scenario (no buffer)</span></p>
+</div>
+</div>
+<div class="envar-cov-row"><span class="k">evidence</span> not yet reviewed against any source</div>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>The radius changes the value: greenspace within 500 m and within 2500 m of the same point are different quantities. Without it a buffered product cannot be reproduced or compared with another.</p>
+</div>
+</details>
+</div>
+<div class="envar-card recommended">
 <div class="envar-cardhead"><span class="envar-cardtitle">Spatial Aggregation Preserved Quantity</span><span class="envar-cardbadges"><span class="envar-tierbadge recommended">recommended</span></span></div>
 <div class="envar-cardmeta">
 <p><code>spatial_aggregation_preserves</code> · range <a href="../../enums/SpatialAggregationPreservationEnum/">SpatialAggregationPreservationEnum</a> · cardinality 0..1</p>
@@ -1214,9 +1214,9 @@
 <tr>
 <td><strong>Extraction Buffer Radius (m)</strong></td>
 <td><code>extraction_buffer_m</code></td>
-<td>conditionally core</td>
+<td>recommended</td>
 <td>0..1 <br/> <a href="../../types/Float/">Float</a></td>
-<td>Radius of any spatial buffer applied (e</td>
+<td>Radius of a buffer applied to the source product to make each value of this f...</td>
 </tr>
 <tr>
 <td><strong>Reason Buffer Radius Is Missing</strong></td>
@@ -1593,26 +1593,22 @@
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
-<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conditionally_core</span>
-<span class="w">      </span><span class="nt">tier_context</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier_context</span>
-<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cross-module — Core iff linkage_method.linkage_strategy is buffer_aggregation_around_residence.</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">Not expressible as a class rule (rules cannot reach across classes), so</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recommended</span>
 <span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
-<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For buffer-based strategies the radius is a hyperparameter that changes</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the assigned exposure — greenspace within 500 m and within 2500 m of a home</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">are different quantities. Omitting it makes buffer-derived values unreproducible</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">and incomparable across analyses.</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">radius</span><span class="nv"> </span><span class="s">changes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">greenspace</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">500</span><span class="nv"> </span><span class="s">m</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">2500</span>
+<span class="w">          </span><span class="s">m</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">point</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">quantities.</span><span class="nv"> </span><span class="s">Without</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">buffered</span><span class="nv"> </span><span class="s">product</span>
+<span class="w">          </span><span class="s">cannot</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">reproduced</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">compared</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">another.'</span>
 <span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
-<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Some exposures are summarised over a circle drawn around the patient's</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">home rather than at the exact address — for example, how much green space</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">lies within walking distance. This field gives the radius of that circle</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">in metres; a bigger circle averages over more surroundings.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Radius of any spatial buffer applied (e.g. greenspace at 500 / 1500</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">/ 2500 m). Null when no buffer is applied.</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Some products summarise their source over a circle around each point,</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">for example how much green space lies within 500 m. This field gives the</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">radius of that circle in metres; a bigger circle averages over more surroundings.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Radius of a buffer applied to the source product to make each value</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of this file, before any patient is involved (e.g. greenspace within 500 m of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">each grid point or tract centroid). Null when no buffer is applied. A buffer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">drawn around a residence at linkage is `linkage_method.linkage_buffer_radius_m`;</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a value can go through both.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extraction Buffer Radius (m)</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'500'</span>
