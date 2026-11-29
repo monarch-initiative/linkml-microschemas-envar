@@ -75,9 +75,6 @@ def _block(instance: dict, name: str) -> dict:
 # ("station-based product") is not machine-decidable, and its tier_context
 # annotation says so — it scores as Optional out of context.
 RESIDUAL_CONTEXT_PREDICATES: dict[str, Callable[[dict], bool]] = {
-    "extraction_buffer_m": lambda r: (
-        _block(r, "linkage_method").get("linkage_strategy") == "buffer_aggregation_around_residence"
-    ),
     "population_weighting_source": lambda r: (
         _block(r, "spatial_reference").get("extraction_method") == "population_weighted_mean"
         or _block(r, "linkage_method").get("linkage_strategy") == "population_weighted_area_to_residence"
