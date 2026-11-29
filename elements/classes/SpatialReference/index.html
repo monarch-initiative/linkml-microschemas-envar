@@ -760,7 +760,7 @@
 <p>Some datasets average their tiles by giving more weight to places where more people live, so the number reflects what a typical resident experiences rather than a plain average over land. This field names the population map (and its year) that was used for that weighting.</p>
 </div>
 <div class="envar-desc">
-<p>Census vintage used for population weighting (e.g. the Spangler et al. WBGT product is population-weighted from gridMET). Null when no weighting is applied.</p>
+<p>Population dataset and reference year used as weights: a gridded population dataset (GPW, GHS-POP, LandScan, WorldPop) or a census vintage (e.g. the Spangler et al. WBGT product is population-weighted from gridMET). Null when no weighting is applied.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -1020,11 +1020,15 @@
 <div class="envar-eg">
 <p><code>total_mass_conservation</code> — <span class="egdesc">population-weighted / area-proportional allocation of a count preserves the total (CHEL population-count case)</span></p>
 </div>
+<div class="envar-eg">
+<p><code>population_weighted_mean_intensity</code> — <span class="egdesc">county mean temperature weighted by a gridded population dataset (Gause et al. 2026)</span></p>
+</div>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Allowed values</p>
 <div class="envar-values">
 <span class="envar-value" title="Preserves the area-mean intensity of the quantity (area-weighted interpolation). For intensive quantities that do not sum over area — e.g. modeled concentration, prevalence."><code>mean_intensity</code> <span class="vdesc">Preserves the area-mean intensity of the quantity (area-weighted interpolatio...</span></span>
+<span class="envar-value" title="Preserves the population-weighted mean intensity: the value the average resident of the target unit experiences, not the area mean and not a total. For intensive quantities aggregated to administrative units, e.g. county temperature weighted by a gridded population dataset (Gause et al. 2026 call this best practice). The weights are named in `population_weighting_source`."><code>population_weighted_mean_intensity</code> <span class="vdesc">Preserves the population-weighted mean intensity: the value the average resid...</span></span>
 <span class="envar-value" title="Preserves the total amount (area-proportional or population-weighted allocation), so the sum over the target matches the sum over the source. For extensive quantities — e.g. population counts."><code>total_mass_conservation</code> <span class="vdesc">Preserves the total amount (area-proportional or population-weighted allocati...</span></span>
 <span class="envar-value" title="Preserves occurrence density — count or line-length per unit area. For discrete features — e.g. facilities, roads."><code>occurrence_intensity</code> <span class="vdesc">Preserves occurrence density — count or line-length per unit area</span></span>
 <span class="envar-value" title="Preserves fractional areal coverage — the proportion of the target cell intersected by the source feature. For coverage quantities — e.g. impaired waters."><code>areal_coverage</code> <span class="vdesc">Preserves fractional areal coverage — the proportion of the target cell inter...</span></span>
@@ -1226,7 +1230,7 @@
 <td><code>population_weighting_source</code></td>
 <td>conditionally core</td>
 <td>0..1 <br/> <a href="../../types/String/">String</a></td>
-<td>Census vintage used for population weighting (e</td>
+<td>Population dataset and reference year used as weights: a gridded population d...</td>
 </tr>
 <tr>
 <td><strong>Reason Population Weighting Is Missing</strong></td>
@@ -1248,6 +1252,26 @@
 <td>recommended</td>
 <td>0..1 <br/> <a href="../../enums/SpatialAggregationPreservationEnum/">SpatialAggregationPreservationEnum</a></td>
 <td>What quantity the spatial-aggregation operator is meant to <em>preserve</em> when a ...</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="envar-details">
+<summary>Conditional rules on this class</summary>
+<hr/>
+<table>
+<thead>
+<tr>
+<th>Rule Applied</th>
+<th>Preconditions</th>
+<th>Postconditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slot_conditions</td>
+<td><code>{'spatial_aggregation_preserves': {'equals_string': 'population_weighted_mean_intensity'}}</code></td>
+<td><code>{'population_weighting_source': {'required': True}}</code></td>
 </tr>
 </tbody>
 </table>
@@ -1635,7 +1659,8 @@
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cross-module — Core iff spatial_reference.extraction_method is population_weighted_mean</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">OR linkage_method.linkage_strategy is population_weighted_area_to_residence.</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">The disjunction spans two classes, so it is not expressible as a class rule;</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Also Core iff spatial_aggregation_preserves</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">is population_weighted_mean_intensity (class rule on SpatialReference).</span>
 <span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Population-weighted values depend on which population dataset and census</span>
@@ -1648,9 +1673,10 @@
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">more people live, so the number reflects what a typical resident experiences</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">rather than a plain average over land. This field names the population map</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">(and its year) that was used for that weighting.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Census vintage used for population weighting (e.g. the Spangler et</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">al. WBGT product is population-weighted from gridMET). Null when no weighting</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is applied.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Population</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">weights:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">gridded</span>
+<span class="w">      </span><span class="s">population</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">(GPW,</span><span class="nv"> </span><span class="s">GHS-POP,</span><span class="nv"> </span><span class="s">LandScan,</span><span class="nv"> </span><span class="s">WorldPop)</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">census</span><span class="nv"> </span><span class="s">vintage</span><span class="nv"> </span><span class="s">(e.g.</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">Spangler</span><span class="nv"> </span><span class="s">et</span><span class="nv"> </span><span class="s">al.</span><span class="nv"> </span><span class="s">WBGT</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">population-weighted</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">gridMET).</span><span class="nv"> </span><span class="s">Null</span>
+<span class="w">      </span><span class="s">when</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">weighting</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">applied.'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Population Weighting Source</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GPW v4 (2020)</span>
@@ -1759,11 +1785,27 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">total_mass_conservation</span>
 <span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population-weighted / area-proportional allocation of a count preserves</span>
 <span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">the total (CHEL population-count case)</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population_weighted_mean_intensity</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">county mean temperature weighted by a gridded population dataset</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">(Gause et al. 2026)</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialAggregationPreservationEnum</span>
+<span class="nt">rules</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">preconditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">spatial_aggregation_preserves</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_aggregation_preserves</span>
+<span class="w">        </span><span class="nt">equals_string</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population_weighted_mean_intensity</span>
+<span class="w">  </span><span class="nt">postconditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">population_weighting_source</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population_weighting_source</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A population-weighted mean needs its weights (tier conditionally_core</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">context "population-weighted products").</span>
 </code></pre></div>
 </details>
 <h2 id="see-also">See Also</h2>

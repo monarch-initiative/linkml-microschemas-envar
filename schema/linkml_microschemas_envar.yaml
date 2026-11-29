@@ -483,6 +483,15 @@ enums:
         description: Preserves the area-mean intensity of the quantity (area-weighted
           interpolation). For intensive quantities that do not sum over area — e.g.
           modeled concentration, prevalence.
+      population_weighted_mean_intensity:
+        text: population_weighted_mean_intensity
+        description: 'Preserves the population-weighted mean intensity: the value
+          the average resident of the target unit experiences, not the area mean and
+          not a total. For intensive quantities aggregated to administrative units,
+          e.g. county temperature weighted by a gridded population dataset (Gause
+          et al. 2026 call this best practice). The weights are named in `population_weighting_source`.'
+        see_also:
+        - https://doi.org/10.1007/s40572-026-00553-7
       total_mass_conservation:
         text: total_mass_conservation
         description: Preserves the total amount (area-proportional or population-weighted
@@ -2800,7 +2809,8 @@ slots:
         value: cross-module — Core iff spatial_reference.extraction_method is population_weighted_mean
           OR linkage_method.linkage_strategy is population_weighted_area_to_residence.
           The disjunction spans two classes, so it is not expressible as a class rule;
-          the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.
+          the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Also Core iff spatial_aggregation_preserves
+          is population_weighted_mean_intensity (class rule on SpatialReference).
       justification:
         tag: justification
         value: Population-weighted values depend on which population dataset and census
@@ -2813,9 +2823,10 @@ slots:
           more people live, so the number reflects what a typical resident experiences
           rather than a plain average over land. This field names the population map
           (and its year) that was used for that weighting.
-    description: Census vintage used for population weighting (e.g. the Spangler et
-      al. WBGT product is population-weighted from gridMET). Null when no weighting
-      is applied.
+    description: 'Population dataset and reference year used as weights: a gridded
+      population dataset (GPW, GHS-POP, LandScan, WorldPop) or a census vintage (e.g.
+      the Spangler et al. WBGT product is population-weighted from gridMET). Null
+      when no weighting is applied.'
     title: Population Weighting Source
     examples:
     - value: GPW v4 (2020)
@@ -2920,6 +2931,9 @@ slots:
     - value: total_mass_conservation
       description: population-weighted / area-proportional allocation of a count preserves
         the total (CHEL population-count case)
+    - value: population_weighted_mean_intensity
+      description: county mean temperature weighted by a gridded population dataset
+        (Gause et al. 2026)
     from_schema: https://w3id.org/linkml/microschemas/envar
     domain_of:
     - SpatialReference
@@ -9164,7 +9178,9 @@ classes:
             value: cross-module — Core iff spatial_reference.extraction_method is
               population_weighted_mean OR linkage_method.linkage_strategy is population_weighted_area_to_residence.
               The disjunction spans two classes, so it is not expressible as a class
-              rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.
+              rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Also
+              Core iff spatial_aggregation_preserves is population_weighted_mean_intensity
+              (class rule on SpatialReference).
           justification:
             tag: justification
             value: Population-weighted values depend on which population dataset and
@@ -9178,9 +9194,10 @@ classes:
               where more people live, so the number reflects what a typical resident
               experiences rather than a plain average over land. This field names
               the population map (and its year) that was used for that weighting.
-        description: Census vintage used for population weighting (e.g. the Spangler
-          et al. WBGT product is population-weighted from gridMET). Null when no weighting
-          is applied.
+        description: 'Population dataset and reference year used as weights: a gridded
+          population dataset (GPW, GHS-POP, LandScan, WorldPop) or a census vintage
+          (e.g. the Spangler et al. WBGT product is population-weighted from gridMET).
+          Null when no weighting is applied.'
         title: Population Weighting Source
         examples:
         - value: GPW v4 (2020)
@@ -9292,11 +9309,27 @@ classes:
         - value: total_mass_conservation
           description: population-weighted / area-proportional allocation of a count
             preserves the total (CHEL population-count case)
+        - value: population_weighted_mean_intensity
+          description: county mean temperature weighted by a gridded population dataset
+            (Gause et al. 2026)
         from_schema: https://w3id.org/linkml/microschemas/envar
         owner: SpatialReference
         domain_of:
         - SpatialReference
         range: SpatialAggregationPreservationEnum
+    rules:
+    - preconditions:
+        slot_conditions:
+          spatial_aggregation_preserves:
+            name: spatial_aggregation_preserves
+            equals_string: population_weighted_mean_intensity
+      postconditions:
+        slot_conditions:
+          population_weighting_source:
+            name: population_weighting_source
+            required: true
+      description: A population-weighted mean needs its weights (tier conditionally_core
+        context "population-weighted products").
   Geometry:
     name: Geometry
     annotations:

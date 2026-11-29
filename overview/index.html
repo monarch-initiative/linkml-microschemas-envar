@@ -939,7 +939,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Population Weighting Source</strong><br><small><code>population_weighting_source</code> · text</small></td>
-<td>Census vintage used for population weighting (e.g. the Spangler et al. WBGT product is population-weighted from gridMET). Null when no weighting is applied.<br>💡 <em>Some datasets average their tiles by giving more weight to places where more people live, so the number reflects what a typical resident experiences rather than a plain average over land. This field names the population map (and its year) that was used for that weighting.</em><br>↗ <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html">US Census Geographies</a> · <a href="https://www.climatologylab.org/gridmet.html">gridMET</a></td>
+<td>Population dataset and reference year used as weights: a gridded population dataset (GPW, GHS-POP, LandScan, WorldPop) or a census vintage (e.g. the Spangler et al. WBGT product is population-weighted from gridMET). Null when no weighting is applied.<br>💡 <em>Some datasets average their tiles by giving more weight to places where more people live, so the number reflects what a typical resident experiences rather than a plain average over land. This field names the population map (and its year) that was used for that weighting.</em><br>↗ <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html">US Census Geographies</a> · <a href="https://www.climatologylab.org/gridmet.html">gridMET</a></td>
 <td>Population-weighted values depend on which population dataset and census vintage supplied the weights; the same grid weighted by 2010 versus 2020 populations gives different exposures. Without the source, a weighted value cannot be reproduced or compared with other weighted products.</td>
 <td><code>GPW v4 (2020)</code> — Gridded Population of the World v4, used in the ACAG PM2.5 scenario</td>
 <td>🟧 Core (conditional)</td>
@@ -962,7 +962,7 @@ name and value type in small print), then four columns:</p>
 <td><strong>Spatial Aggregation Preserved Quantity</strong><br><small><code>spatial_aggregation_preserves</code> · <a href="#spatial-aggregation-preserved-quantity">Spatial Aggregation Preserved Quantity</a> value</small></td>
 <td>What quantity the spatial-aggregation operator is meant to <em>preserve</em> when a value on a source spatial support is re-expressed on the target support — not the mechanics of the operator (that is <code>extraction_method</code>), but the invariant it holds fixed (mean intensity, total mass, occurrence density, or areal coverage). Adopted from CHEL's §3.10 "aggregation must match meaning" preservation table.<br>💡 <em>Turning map data measured on one set of shapes into values on another set of shapes can aim to keep different things unchanged — the average level of something, the total amount of it, how densely it occurs, or how much of an area it covers. This records which of those the conversion was designed to keep true, because the same input handled two different ways produces two different numbers.</em></td>
 <td>Recording <em>what quantity the operator preserves</em> — not just the operator name — is what makes two datasets' spatial values comparable and poolable: an area-weighted mean and a mass-conserving allocation applied to the same input give different numbers, and only the preserved-quantity tag tells a downstream analyst which one a value is, so two supports can be reconciled rather than silently mixed.</td>
-<td><code>mean_intensity</code> — area-weighted interpolation of a modeled concentration preserves the area-mean intensity (CHEL tract-to-hex concentration case)<br><code>total_mass_conservation</code> — population-weighted / area-proportional allocation of a count preserves the total (CHEL population-count case)</td>
+<td><code>mean_intensity</code> — area-weighted interpolation of a modeled concentration preserves the area-mean intensity (CHEL tract-to-hex concentration case)<br><code>total_mass_conservation</code> — population-weighted / area-proportional allocation of a count preserves the total (CHEL population-count case)<br><code>population_weighted_mean_intensity</code> — county mean temperature weighted by a gridded population dataset (Gause et al. 2026)</td>
 <td>🟨 Recommended</td>
 </tr>
 </tbody>
@@ -1110,6 +1110,10 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>mean intensity</strong></td>
 <td>Preserves the area-mean intensity of the quantity (area-weighted interpolation). For intensive quantities that do not sum over area — e.g. modeled concentration, prevalence.</td>
+</tr>
+<tr>
+<td><strong>population weighted mean intensity</strong></td>
+<td>Preserves the population-weighted mean intensity: the value the average resident of the target unit experiences, not the area mean and not a total. For intensive quantities aggregated to administrative units, e.g. county temperature weighted by a gridded population dataset (Gause et al. 2026 call this best practice). The weights are named in <code>population_weighting_source</code>.</td>
 </tr>
 <tr>
 <td><strong>total mass conservation</strong></td>

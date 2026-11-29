@@ -705,7 +705,7 @@
 
 
 <h1 id="slot-population-weighting-source-population_weighting_source">Slot: Population Weighting Source (population_weighting_source)</h1>
-<p><em>Census vintage used for population weighting (e.g. the Spangler et al. WBGT product is population-weighted from gridMET). Null when no weighting is applied.</em></p>
+<p><em>Population dataset and reference year used as weights: a gridded population dataset (GPW, GHS-POP, LandScan, WorldPop) or a census vintage (e.g. the Spangler et al. WBGT product is population-weighted from gridMET). Null when no weighting is applied.</em></p>
 <p><strong>Tier:</strong> <code>conditionally_core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>Population-weighted values depend on which population dataset and census vintage supplied the weights; the same grid weighted by 2010 versus 2020 populations gives different exposures. Without the source, a weighted value cannot be reproduced or compared with other weighted products.</p>
@@ -800,7 +800,7 @@
 </tr>
 <tr>
 <td>tier_context</td>
-<td>cross-module — Core iff spatial_reference.extraction_method is population_weighted_mean OR linkage_method.linkage_strategy is population_weighted_area_to_residence. The disjunction spans two classes, so it is not expressible as a class rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.</td>
+<td>cross-module — Core iff spatial_reference.extraction_method is population_weighted_mean OR linkage_method.linkage_strategy is population_weighted_area_to_residence. The disjunction spans two classes, so it is not expressible as a class rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Also Core iff spatial_aggregation_preserves is population_weighted_mean_intensity (class rule on SpatialReference).</td>
 </tr>
 <tr>
 <td>justification</td>
@@ -847,7 +847,8 @@
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cross-module — Core iff spatial_reference.extraction_method is population_weighted_mean</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">OR linkage_method.linkage_strategy is population_weighted_area_to_residence.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">The disjunction spans two classes, so it is not expressible as a class rule;</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Also Core iff spatial_aggregation_preserves</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is population_weighted_mean_intensity (class rule on SpatialReference).</span>
 <span class="w">  </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Population-weighted values depend on which population dataset and census</span>
@@ -860,8 +861,10 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">more people live, so the number reflects what a typical resident experiences</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than a plain average over land. This field names the population map (and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its year) that was used for that weighting.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Census vintage used for population weighting (e.g. the Spangler et al.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">WBGT product is population-weighted from gridMET). Null when no weighting is applied.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Population</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">weights:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">gridded</span><span class="nv"> </span><span class="s">population</span>
+<span class="w">  </span><span class="s">dataset</span><span class="nv"> </span><span class="s">(GPW,</span><span class="nv"> </span><span class="s">GHS-POP,</span><span class="nv"> </span><span class="s">LandScan,</span><span class="nv"> </span><span class="s">WorldPop)</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">census</span><span class="nv"> </span><span class="s">vintage</span><span class="nv"> </span><span class="s">(e.g.</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Spangler</span>
+<span class="w">  </span><span class="s">et</span><span class="nv"> </span><span class="s">al.</span><span class="nv"> </span><span class="s">WBGT</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">population-weighted</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">gridMET).</span><span class="nv"> </span><span class="s">Null</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">weighting</span>
+<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">applied.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Population Weighting Source</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GPW v4 (2020)</span>
