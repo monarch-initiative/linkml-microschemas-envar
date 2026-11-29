@@ -680,6 +680,126 @@ value_data_type:
       status: verified
     status: unverified
 
+spatial_extensivity:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: Supplement 1
+      snippet: It offers intensive, extensive, and categorical options for interpolating
+      match: partial
+      explanation: >-
+        The paper names the three kinds as the options of the areal interpolation tool (Tobler)
+        tried for the conversion to H3. Missing: the kind is a choice in the pipeline, not a
+        field of a resource.
+      status: verified
+    - type: argument
+      document: cher-arxiv-paper
+      locator: Supplement 1
+      snippet: counts, averages, and per-capita values are structurally similar but require different
+        H3 conversion strategies.
+      explanation: The paper says a conversion has to know which of these a variable is.
+      status: verified
+  - source: chel
+    support:
+    - type: documentation
+      document: chel-documentation
+      locator: "§3.10"
+      snippet: CHEL uses the simplest transparent operator that is consistent with the semantics of each
+        variable.
+      match: partial
+      explanation: >-
+        §3.10 sorts variables by what the aggregation has to preserve: mean intensity (modeled
+        concentration, prevalence) or totals (population counts). Missing: stated in the text
+        per group of variables, not as a field per variable; categorical variables are not
+        named.
+      status: verified
+    - type: documentation
+      document: chel-documentation
+      locator: "§4.3.1"
+      snippet: For variables representing totals (e.g., population), aggregation must approximate conservation.
+      match: partial
+      explanation: 'Totals are a kind of variable with a validation rule of their own. Missing: no
+        field says which variables are totals.'
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaia-field-level
+      locator: external_exposure.value_as_concept_id
+      snippet: Populated from the variable_source record when the variable is categorical.
+      match: partial
+      explanation: >-
+        A categorical variable gets its value in `value_as_concept_id`, a numeric one in
+        `value_as_number`. Missing: nothing tells an intensive numeric variable from an
+        extensive one.
+      status: verified
+    - type: documentation
+      document: gaiadb-readme
+      locator: Raster Sources
+      snippet: 'categorical rasters: one row per class present in the buffer'
+      match: partial
+      explanation: >-
+        The raster join of gaiaDB has a method of its own for categorical rasters
+        (`class_fraction`). Missing: the caller picks the method, the catalogue does not say
+        that a raster is categorical, and there is no method that sums.
+      status: verified
+  - source: amadeus
+    support:
+    - type: documentation
+      document: amadeus-koppen-vignette
+      locator: Available inputs and data availability
+      snippet: Köppen-Geiger outputs are categorical climate classes, so treat the raster values as
+        class codes instead of a continuous climate surface.
+      match: partial
+      explanation: >-
+        The vignette of another dataset (Köppen-Geiger) says that its values are categorical.
+        Missing: said in the text for one dataset, not recorded with the output, and intensive
+        and extensive variables are not told apart. The list for version 3 has "Being explicit
+        about `intensive` vs `extensive` variable calculations" (NIEHS/amadeus#249).
+      status: verified
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-valueandconceptdescription
+      locator: ValueAndConceptDescription, attributes
+      source_slot: ValueAndConceptDescription.classificationLevel
+      match: partial
+      explanation: >-
+        The level of measurement of a value domain (nominal, ordinal, interval, ratio,
+        continuous) tells a categorical variable from a numeric one. Missing: whether a numeric
+        variable is intensive or extensive. Nothing on that was found in DDI-CDI, the CDIF
+        handbook or I-ADOPT.
+      status: verified
+    - type: documentation
+      document: cdif-datadescriptionprofile
+      locator: cdi:classificationLevel
+      snippet: 'The measurement/relationship type of the representation: nominal, ordinal, interval,
+        ratio, or continuous.'
+      match: partial
+      explanation: 'CDIF takes over the level of measurement. Missing: intensive or extensive.'
+      status: verified
+  not_supported_by:
+  - source: degauss
+    reason: implicit
+    explanation: >-
+      No field says the kind of a variable. It follows from what each container returns: an
+      average within a buffer (`greenspace`) or a length within a buffer (`roads`). Closest:
+      the column descriptions in the two READMEs.
+    closest:
+    - type: documentation
+      document: degauss-greenspace-readme
+      locator: Using
+      snippet: average enhanced vegetation index within a 500 meter buffer radius
+      status: verified
+    - type: documentation
+      document: degauss-roads-readme
+      locator: Using
+      snippet: length (meters) of S1100 roads within a 400 m buffer
+      status: verified
+    status: unverified
+
 value_range_plausible_min:
   supported_by:
   - source: codata

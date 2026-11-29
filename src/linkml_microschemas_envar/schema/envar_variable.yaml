@@ -61,6 +61,7 @@ classes:
     - concept_status
     - concept_mappings
     - value_data_type
+    - spatial_extensivity
     - value_range_plausible_min
     - value_range_plausible_max
     slot_usage:
@@ -575,6 +576,34 @@ slots:
         Says what kind of value to expect: a decimal number that can take any
         value (like a temperature), a yes/no flag, or a category. Software
         needs this to know how to read and summarise the data correctly.
+  spatial_extensivity:
+    title: Spatial Extensivity
+    range: SpatialExtensivityEnum
+    description: >-
+      Whether the variable, as stored in the companion data file, is
+      intensive, extensive or categorical with respect to area. This fixes
+      which spatial aggregations make sense: an intensive variable is
+      averaged, an extensive one is summed, a categorical one is given as the
+      share of each class. The slot is about area only: a daily precipitation
+      total in mm is intensive here, although it adds up over time.
+    examples:
+    - value: intensive
+      description: Daymet Tmax and ACAG PM2.5 concentration
+    - value: extensive
+      description: population count per census tract
+    see_also:
+    - https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods
+    annotations:
+      tier: recommended
+      justification: >-
+        The mean of a population count over a buffer and the sum of a
+        concentration are numbers without meaning. Without the kind of the
+        variable, a consumer cannot tell whether the aggregation in the
+        record fits it.
+      explanation: >-
+        Some numbers add up when areas are merged (people, tonnes emitted),
+        some do not (temperature, concentration), and some are labels
+        (forest, water). This says which kind the variable is.
   value_range_plausible_min:
     title: Plausible Minimum Value
     range: float
@@ -614,3 +643,38 @@ slots:
         The highest value that would still make physical sense — for example
         60 °C for outdoor air temperature. Anything above it likely signals a
         unit mix-up or a data error worth investigating.
+
+#────────────────────────────────────────────────────────────────
+# ENUMS
+#────────────────────────────────────────────────────────────────
+
+enums:
+
+  SpatialExtensivityEnum:
+    title: Spatial Extensivity
+    description: >-
+      How the value of a variable relates to the size of the area it
+      describes. The three kinds are the ones areal interpolation tools ask
+      for: sf `st_interpolate_aw` (argument `extensive`) and tobler
+      `area_interpolate` (`extensive_variables`, `intensive_variables`,
+      `categorical_variables`).
+    see_also:
+    - https://r-spatial.github.io/sf/reference/interpolate_aw.html
+    - https://pysal.org/tobler/stable/generated/tobler.area_weighted.area_interpolate.html
+    permissible_values:
+      intensive:
+        description: >-
+          The value does not depend on the size of the area, e.g.
+          temperature, concentration, population density, a rate or a
+          percentage. Over a larger area it is averaged. In sf: spatially
+          intensive, the mean is preserved.
+      extensive:
+        description: >-
+          The value grows with the size of the area, e.g. population count,
+          emitted mass, road length. Over a larger area it is summed. In sf:
+          spatially extensive, the sum is preserved.
+      categorical:
+        description: >-
+          The value names a class, e.g. forest or open water in NLCD. It is
+          neither summed nor averaged. tobler returns the share of the area
+          that each class covers.
