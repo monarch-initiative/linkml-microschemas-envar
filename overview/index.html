@@ -702,14 +702,14 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Concept Status</strong><br><small><code>concept_status</code> · <a href="#concept-status">Concept Status</a> value</small></td>
-<td>Status of this variable's coverage in the target health-data vocabulary (<code>existing</code> / <code>proposed</code> / <code>gap</code>). Makes the vocabulary gap explicit rather than silent. Required.<br>💡 <em>A simple status flag saying whether the health-data catalogue already has a code for this measurement, has one in the works, or has nothing yet. It turns a silent gap into an explicit, reportable fact.</em></td>
-<td>A downstream system must know whether to expect a concept id. The explicit existing/proposed/gap status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</td>
+<td>Status of this variable's coverage in the target health-data vocabulary (<code>existing</code> / <code>existing_non_standard</code> / <code>proposed</code> / <code>gap</code> / <code>not_evaluated</code>). Makes the vocabulary gap explicit rather than silent. Required.<br>💡 <em>A simple status flag saying whether the health-data catalogue already has a code for this measurement, has one in the works, or has nothing yet. It turns a silent gap into an explicit, reportable fact.</em></td>
+<td>A downstream system must know whether to expect a concept id. The explicit status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</td>
 <td><code>gap</code> — no OMOP concept exists yet for daily Tmax</td>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
 <td><strong>Concept Cross-References</strong><br><small><code>concept_mappings</code> · list of identifier (CURIE / URI)</small></td>
-<td>Cross-references binding this variable to other vocabularies and ontologies, each as a CURIE. One generic list rather than a slot per standard, so adding a vocabulary is a new prefix, not a schema change. Examples: <code>ECTO:0000012</code> (Environmental Conditions, Treatments and Exposures Ontology — cross-Monarch / cross-CHORDS alignment), <code>ENVO:01000339</code> (Environment Ontology — material or process exposed to), <code>LOINC:...</code> / <code>SNOMED:...</code> (where the variable has clinical coverage). Note: the <em>primary</em> downstream health-data binding, with its <code>existing</code> / <code>proposed</code> / <code>gap</code> status, stays in the structured <code>target_concept_*</code> slots — this list is for additional, status-free cross-references.<br>💡 <em>Different scientific communities keep different dictionaries of concepts. This is a list of "also known as" links pointing to the matching entries in those dictionaries, so people searching any of them can still find this measurement.</em><br>↗ <a href="https://obofoundry.org/ontology/ecto.html">ECTO</a> · <a href="https://obofoundry.org/ontology/envo.html">ENVO</a> · <a href="https://loinc.org/">LOINC</a></td>
+<td>Cross-references binding this variable to other vocabularies and ontologies, each as a CURIE. One generic list rather than a slot per standard, so adding a vocabulary is a new prefix, not a schema change. Examples: <code>ECTO:0000012</code> (Environmental Conditions, Treatments and Exposures Ontology — cross-Monarch / cross-CHORDS alignment), <code>ENVO:01000339</code> (Environment Ontology — material or process exposed to), <code>LOINC:...</code> / <code>SNOMED:...</code> (where the variable has clinical coverage). Note: the <em>primary</em> downstream health-data binding, with its <code>concept_status</code>, stays in the structured <code>target_concept_*</code> slots — this list is for additional, status-free cross-references.<br>💡 <em>Different scientific communities keep different dictionaries of concepts. This is a list of "also known as" links pointing to the matching entries in those dictionaries, so people searching any of them can still find this measurement.</em><br>↗ <a href="https://obofoundry.org/ontology/ecto.html">ECTO</a> · <a href="https://obofoundry.org/ontology/envo.html">ENVO</a> · <a href="https://loinc.org/">LOINC</a></td>
 <td>Cross-references to ontologies (ECTO, ENVO) and clinical codes (LOINC, SNOMED) let the variable be found and aligned across projects and communities; without them, cross-study harmonisation has to be redone by hand. Enrichment only — not needed to reproduce the value.</td>
 <td><code>ECTO:0000012</code> — exposure to temperature (ECTO) — one element of the cross-reference list for the Daymet daily Tmax scenario<br><code>ENVO:03000049</code> — temperature of air (ENVO) — a second element of the same cross-reference list</td>
 <td>⬜ Optional</td>
@@ -3589,7 +3589,7 @@ name and value type in small print), then four columns:</p>
 </tbody>
 </table>
 <h3 id="concept-status">Concept Status<a class="headerlink" href="#concept-status" title="Permanent link">¶</a></h3>
-<p>Status of a variable's representation in the target health-data vocabulary named by <code>target_concept_vocabulary</code> (e.g. the OHDSI Standardised Vocabulary, the BioData Catalyst model). <code>existing</code> = a concept id is available now; <code>proposed</code> = a submission is in flight; <code>gap</code> = no concept exists and none is proposed.</p>
+<p>Status of a variable's representation in the target health-data vocabulary named by <code>target_concept_vocabulary</code> (e.g. the OHDSI Standardised Vocabulary, the BioData Catalyst model). <code>existing</code> = a concept id usable in the health data is available now; <code>existing_non_standard</code> = a concept exists but the vocabulary does not allow it in the health data; <code>proposed</code> = a submission is in flight; <code>gap</code> = the vocabulary was searched, no concept exists and none is proposed; <code>not_evaluated</code> = nobody has searched the vocabulary yet.</p>
 <p><strong>Standards &amp; references:</strong> <a href="https://athena.ohdsi.org/">OHDSI Athena</a> · <a href="https://biodatacatalyst.nhlbi.nih.gov/">BioData Catalyst</a></p>
 <table>
 <thead>
@@ -3601,7 +3601,11 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>existing</strong></td>
-<td>A concept id is available in the target vocabulary.</td>
+<td>A concept id usable in the health data is available in the target vocabulary. In OMOP this is a standard concept.</td>
+</tr>
+<tr>
+<td><strong>existing non standard</strong></td>
+<td>A concept exists in the target vocabulary but may not be used in the health data. In OMOP this is a non-standard concept (empty STANDARD_CONCEPT), which reaches the clinical tables only through a "Maps to" relationship to a standard concept. HEW Catalog Data Model <code>mapped_nonstandard</code>.</td>
 </tr>
 <tr>
 <td><strong>proposed</strong></td>
@@ -3609,7 +3613,11 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>gap</strong></td>
-<td>No concept exists yet and none is yet proposed.</td>
+<td>The target vocabulary was searched, no concept exists yet and none is yet proposed.</td>
+</tr>
+<tr>
+<td><strong>not evaluated</strong></td>
+<td>Nobody has searched the target vocabulary for this variable yet, so it is not known whether a concept exists. HEW Catalog Data Model <code>not_evaluated</code>.</td>
 </tr>
 </tbody>
 </table>

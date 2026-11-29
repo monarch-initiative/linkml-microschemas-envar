@@ -694,10 +694,10 @@
 
 
 <h1 id="slot-concept-status-concept_status">Slot: Concept Status (concept_status)</h1>
-<p><em>Status of this variable's coverage in the target health-data vocabulary (<code>existing</code> / <code>proposed</code> / <code>gap</code>). Makes the vocabulary gap explicit rather than silent. Required.</em></p>
+<p><em>Status of this variable's coverage in the target health-data vocabulary (<code>existing</code> / <code>existing_non_standard</code> / <code>proposed</code> / <code>gap</code> / <code>not_evaluated</code>). Makes the vocabulary gap explicit rather than silent. Required.</em></p>
 <p><strong>Tier:</strong> <code>core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
-<p>A downstream system must know whether to expect a concept id. The explicit existing/proposed/gap status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</p>
+<p>A downstream system must know whether to expect a concept id. The explicit status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</p>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>A simple status flag saying whether the health-data catalogue already has a code for this measurement, has one in the works, or has nothing yet. It turns a silent gap into an explicit, reportable fact.</p>
 <div>
@@ -784,7 +784,7 @@
 </tr>
 <tr>
 <td>justification</td>
-<td>A downstream system must know whether to expect a concept id. The explicit existing/proposed/gap status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</td>
+<td>A downstream system must know whether to expect a concept id. The explicit status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</td>
 </tr>
 <tr>
 <td>explanation</td>
@@ -825,17 +825,16 @@
 <span class="w">  </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A downstream system must know whether to expect a concept id. The explicit</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">existing/proposed/gap status makes vocabulary gaps visible and countable rather</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than silently null — which is what drives vocabulary-extension requests for</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">environmental variables.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">status makes vocabulary gaps visible and countable rather than silently null</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">— which is what drives vocabulary-extension requests for environmental variables.</span>
 <span class="w">  </span><span class="nt">explanation</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A simple status flag saying whether the health-data catalogue already has</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a code for this measurement, has one in the works, or has nothing yet. It turns</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a silent gap into an explicit, reportable fact.</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status of this variable&#39;s coverage in the target health-data vocabulary</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(`existing` / `proposed` / `gap`). Makes the vocabulary gap explicit rather than</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">silent. Required.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(`existing` / `existing_non_standard` / `proposed` / `gap` / `not_evaluated`). Makes</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the vocabulary gap explicit rather than silent. Required.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Concept Status</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gap</span>

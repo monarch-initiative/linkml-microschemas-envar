@@ -398,8 +398,11 @@ enums:
     name: ConceptStatusEnum
     description: Status of a variable's representation in the target health-data vocabulary
       named by `target_concept_vocabulary` (e.g. the OHDSI Standardised Vocabulary,
-      the BioData Catalyst model). `existing` = a concept id is available now; `proposed`
-      = a submission is in flight; `gap` = no concept exists and none is proposed.
+      the BioData Catalyst model). `existing` = a concept id usable in the health
+      data is available now; `existing_non_standard` = a concept exists but the vocabulary
+      does not allow it in the health data; `proposed` = a submission is in flight;
+      `gap` = the vocabulary was searched, no concept exists and none is proposed;
+      `not_evaluated` = nobody has searched the vocabulary yet.
     title: Concept Status
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
@@ -408,13 +411,27 @@ enums:
     permissible_values:
       existing:
         text: existing
-        description: A concept id is available in the target vocabulary.
+        description: A concept id usable in the health data is available in the target
+          vocabulary. In OMOP this is a standard concept.
+      existing_non_standard:
+        text: existing_non_standard
+        description: A concept exists in the target vocabulary but may not be used
+          in the health data. In OMOP this is a non-standard concept (empty STANDARD_CONCEPT),
+          which reaches the clinical tables only through a "Maps to" relationship
+          to a standard concept. HEW Catalog Data Model `mapped_nonstandard`.
+        see_also:
+        - https://ohdsi.github.io/TheBookOfOhdsi/StandardizedVocabularies.html#non-standard-concepts
       proposed:
         text: proposed
         description: A concept submission is in flight.
       gap:
         text: gap
-        description: No concept exists yet and none is yet proposed.
+        description: The target vocabulary was searched, no concept exists yet and
+          none is yet proposed.
+      not_evaluated:
+        text: not_evaluated
+        description: Nobody has searched the target vocabulary for this variable yet,
+          so it is not known whether a concept exists. HEW Catalog Data Model `not_evaluated`.
   TableOrientationEnum:
     name: TableOrientationEnum
     description: How variables map onto columns in the companion data file.
@@ -1964,17 +1981,17 @@ slots:
       justification:
         tag: justification
         value: A downstream system must know whether to expect a concept id. The explicit
-          existing/proposed/gap status makes vocabulary gaps visible and countable
-          rather than silently null — which is what drives vocabulary-extension requests
-          for environmental variables.
+          status makes vocabulary gaps visible and countable rather than silently
+          null — which is what drives vocabulary-extension requests for environmental
+          variables.
       explanation:
         tag: explanation
         value: A simple status flag saying whether the health-data catalogue already
           has a code for this measurement, has one in the works, or has nothing yet.
           It turns a silent gap into an explicit, reportable fact.
     description: Status of this variable's coverage in the target health-data vocabulary
-      (`existing` / `proposed` / `gap`). Makes the vocabulary gap explicit rather
-      than silent. Required.
+      (`existing` / `existing_non_standard` / `proposed` / `gap` / `not_evaluated`).
+      Makes the vocabulary gap explicit rather than silent. Required.
     title: Concept Status
     examples:
     - value: gap
@@ -2007,9 +2024,9 @@ slots:
       (Environmental Conditions, Treatments and Exposures Ontology — cross-Monarch
       / cross-CHORDS alignment), `ENVO:01000339` (Environment Ontology — material
       or process exposed to), `LOINC:...` / `SNOMED:...` (where the variable has clinical
-      coverage). Note: the *primary* downstream health-data binding, with its `existing`
-      / `proposed` / `gap` status, stays in the structured `target_concept_*` slots
-      — this list is for additional, status-free cross-references.'
+      coverage). Note: the *primary* downstream health-data binding, with its `concept_status`,
+      stays in the structured `target_concept_*` slots — this list is for additional,
+      status-free cross-references.'
     title: Concept Cross-References
     examples:
     - value: ECTO:0000012
@@ -8284,17 +8301,18 @@ classes:
           justification:
             tag: justification
             value: A downstream system must know whether to expect a concept id. The
-              explicit existing/proposed/gap status makes vocabulary gaps visible
-              and countable rather than silently null — which is what drives vocabulary-extension
-              requests for environmental variables.
+              explicit status makes vocabulary gaps visible and countable rather than
+              silently null — which is what drives vocabulary-extension requests for
+              environmental variables.
           explanation:
             tag: explanation
             value: A simple status flag saying whether the health-data catalogue already
               has a code for this measurement, has one in the works, or has nothing
               yet. It turns a silent gap into an explicit, reportable fact.
         description: Status of this variable's coverage in the target health-data
-          vocabulary (`existing` / `proposed` / `gap`). Makes the vocabulary gap explicit
-          rather than silent. Required.
+          vocabulary (`existing` / `existing_non_standard` / `proposed` / `gap` /
+          `not_evaluated`). Makes the vocabulary gap explicit rather than silent.
+          Required.
         title: Concept Status
         examples:
         - value: gap
@@ -8330,8 +8348,8 @@ classes:
           — cross-Monarch / cross-CHORDS alignment), `ENVO:01000339` (Environment
           Ontology — material or process exposed to), `LOINC:...` / `SNOMED:...` (where
           the variable has clinical coverage). Note: the *primary* downstream health-data
-          binding, with its `existing` / `proposed` / `gap` status, stays in the structured
-          `target_concept_*` slots — this list is for additional, status-free cross-references.'
+          binding, with its `concept_status`, stays in the structured `target_concept_*`
+          slots — this list is for additional, status-free cross-references.'
         title: Concept Cross-References
         examples:
         - value: ECTO:0000012

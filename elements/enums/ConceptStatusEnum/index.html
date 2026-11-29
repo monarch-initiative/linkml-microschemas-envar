@@ -622,7 +622,7 @@
 
 
 <h1 id="enum-concept-status-conceptstatusenum">Enum: Concept Status (ConceptStatusEnum)</h1>
-<p><em>Status of a variable's representation in the target health-data vocabulary named by <code>target_concept_vocabulary</code> (e.g. the OHDSI Standardised Vocabulary, the BioData Catalyst model). <code>existing</code> = a concept id is available now; <code>proposed</code> = a submission is in flight; <code>gap</code> = no concept exists and none is proposed.</em></p>
+<p><em>Status of a variable's representation in the target health-data vocabulary named by <code>target_concept_vocabulary</code> (e.g. the OHDSI Standardised Vocabulary, the BioData Catalyst model). <code>existing</code> = a concept id usable in the health data is available now; <code>existing_non_standard</code> = a concept exists but the vocabulary does not allow it in the health data; <code>proposed</code> = a submission is in flight; <code>gap</code> = the vocabulary was searched, no concept exists and none is proposed; <code>not_evaluated</code> = nobody has searched the vocabulary yet.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/enum/ConceptStatusEnum">envar:enum/ConceptStatusEnum</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
@@ -638,7 +638,12 @@
 <tr>
 <td>existing</td>
 <td>None</td>
-<td>A concept id is available in the target vocabulary</td>
+<td>A concept id usable in the health data is available in the target vocabulary</td>
+</tr>
+<tr>
+<td>existing_non_standard</td>
+<td>None</td>
+<td>A concept exists in the target vocabulary but may not be used in the health d...</td>
 </tr>
 <tr>
 <td>proposed</td>
@@ -648,7 +653,12 @@
 <tr>
 <td>gap</td>
 <td>None</td>
-<td>No concept exists yet and none is yet proposed</td>
+<td>The target vocabulary was searched, no concept exists yet and none is yet pro...</td>
+</tr>
+<tr>
+<td>not_evaluated</td>
+<td>None</td>
+<td>Nobody has searched the target vocabulary for this variable yet, so it is not...</td>
 </tr>
 </tbody>
 </table>
@@ -682,8 +692,11 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConceptStatusEnum</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status of a variable&#39;s representation in the target health-data vocabulary</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">named by `target_concept_vocabulary` (e.g. the OHDSI Standardised Vocabulary, the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">BioData Catalyst model). `existing` = a concept id is available now; `proposed`</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">= a submission is in flight; `gap` = no concept exists and none is proposed.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">BioData Catalyst model). `existing` = a concept id usable in the health data is</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">available now; `existing_non_standard` = a concept exists but the vocabulary does</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not allow it in the health data; `proposed` = a submission is in flight; `gap` =</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the vocabulary was searched, no concept exists and none is proposed; `not_evaluated`</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">= nobody has searched the vocabulary yet.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Concept Status</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="nt">see_also</span><span class="p">:</span>
@@ -693,13 +706,27 @@
 <span class="nt">permissible_values</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">existing</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">existing</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A concept id is available in the target vocabulary.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A concept id usable in the health data is available in the target</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">vocabulary. In OMOP this is a standard concept.</span>
+<span class="w">  </span><span class="nt">existing_non_standard</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">existing_non_standard</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A concept exists in the target vocabulary but may not be used in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the health data. In OMOP this is a non-standard concept (empty STANDARD_CONCEPT),</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which reaches the clinical tables only through a &quot;Maps to&quot; relationship to a</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">standard concept. HEW Catalog Data Model `mapped_nonstandard`.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://ohdsi.github.io/TheBookOfOhdsi/StandardizedVocabularies.html#non-standard-concepts</span>
 <span class="w">  </span><span class="nt">proposed</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">proposed</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A concept submission is in flight.</span>
 <span class="w">  </span><span class="nt">gap</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gap</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">No concept exists yet and none is yet proposed.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The target vocabulary was searched, no concept exists yet and none</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is yet proposed.</span>
+<span class="w">  </span><span class="nt">not_evaluated</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not_evaluated</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nobody has searched the target vocabulary for this variable yet,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">so it is not known whether a concept exists. HEW Catalog Data Model `not_evaluated`.</span>
 </code></pre></div>
 </details>
 </div>

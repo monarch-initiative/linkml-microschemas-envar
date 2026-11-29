@@ -613,7 +613,7 @@
 <p>A simple status flag saying whether the health-data catalogue already has a code for this measurement, has one in the works, or has nothing yet. It turns a silent gap into an explicit, reportable fact.</p>
 </div>
 <div class="envar-desc">
-<p>Status of this variable's coverage in the target health-data vocabulary (<code>existing</code> / <code>proposed</code> / <code>gap</code>). Makes the vocabulary gap explicit rather than silent. Required.</p>
+<p>Status of this variable's coverage in the target health-data vocabulary (<code>existing</code> / <code>existing_non_standard</code> / <code>proposed</code> / <code>gap</code> / <code>not_evaluated</code>). Makes the vocabulary gap explicit rather than silent. Required.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -624,9 +624,12 @@
 <div class="envar-block">
 <p class="envar-blocklabel">Allowed values</p>
 <div class="envar-values">
-<span class="envar-value" title="A concept id is available in the target vocabulary."><code>existing</code> <span class="vdesc">A concept id is available in the target vocabulary</span></span>
+<span class="envar-value" title="A concept id usable in the health data is available in the target vocabulary. In OMOP this is a standard concept."><code>existing</code> <span class="vdesc">A concept id usable in the health data is available in the target vocabulary</span></span>
+
+&lt;span class="envar-value" title="A concept exists in the target vocabulary but may not be used in the health data. In OMOP this is a non-standard concept (empty STANDARD_CONCEPT), which reaches the clinical tables only through a "Maps to" relationship to a standard concept. HEW Catalog Data Model `mapped_nonstandard`."&gt;<code>existing_non_standard</code> <span class="vdesc">A concept exists in the target vocabulary but may not be used in the health d...</span>
 <span class="envar-value" title="A concept submission is in flight."><code>proposed</code> <span class="vdesc">A concept submission is in flight</span></span>
-<span class="envar-value" title="No concept exists yet and none is yet proposed."><code>gap</code> <span class="vdesc">No concept exists yet and none is yet proposed</span></span>
+<span class="envar-value" title="The target vocabulary was searched, no concept exists yet and none is yet proposed."><code>gap</code> <span class="vdesc">The target vocabulary was searched, no concept exists yet and none is yet pro...</span></span>
+<span class="envar-value" title="Nobody has searched the target vocabulary for this variable yet, so it is not known whether a concept exists. HEW Catalog Data Model `not_evaluated`."><code>not_evaluated</code> <span class="vdesc">Nobody has searched the target vocabulary for this variable yet, so it is not...</span></span>
 </div>
 </div>
 <details class="envar-cov-details">
@@ -656,7 +659,7 @@
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
 <div class="envar-whyblock">
-<p>A downstream system must know whether to expect a concept id. The explicit existing/proposed/gap status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</p>
+<p>A downstream system must know whether to expect a concept id. The explicit status makes vocabulary gaps visible and countable rather than silently null — which is what drives vocabulary-extension requests for environmental variables.</p>
 </div>
 </details>
 </div>
@@ -1394,7 +1397,7 @@
 <p>Different scientific communities keep different dictionaries of concepts. This is a list of "also known as" links pointing to the matching entries in those dictionaries, so people searching any of them can still find this measurement.</p>
 </div>
 <div class="envar-desc">
-<p>Cross-references binding this variable to other vocabularies and ontologies, each as a CURIE. One generic list rather than a slot per standard, so adding a vocabulary is a new prefix, not a schema change. Examples: <code>ECTO:0000012</code> (Environmental Conditions, Treatments and Exposures Ontology — cross-Monarch / cross-CHORDS alignment), <code>ENVO:01000339</code> (Environment Ontology — material or process exposed to), <code>LOINC:...</code> / <code>SNOMED:...</code> (where the variable has clinical coverage). Note: the <em>primary</em> downstream health-data binding, with its <code>existing</code> / <code>proposed</code> / <code>gap</code> status, stays in the structured <code>target_concept_*</code> slots — this list is for additional, status-free cross-references.</p>
+<p>Cross-references binding this variable to other vocabularies and ontologies, each as a CURIE. One generic list rather than a slot per standard, so adding a vocabulary is a new prefix, not a schema change. Examples: <code>ECTO:0000012</code> (Environmental Conditions, Treatments and Exposures Ontology — cross-Monarch / cross-CHORDS alignment), <code>ENVO:01000339</code> (Environment Ontology — material or process exposed to), <code>LOINC:...</code> / <code>SNOMED:...</code> (where the variable has clinical coverage). Note: the <em>primary</em> downstream health-data binding, with its <code>concept_status</code>, stays in the structured <code>target_concept_*</code> slots — this list is for additional, status-free cross-references.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Examples</p>
@@ -2157,17 +2160,17 @@
 <span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A downstream system must know whether to expect a concept id. The explicit</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">existing/proposed/gap status makes vocabulary gaps visible and countable</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">rather than silently null — which is what drives vocabulary-extension requests</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">for environmental variables.</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">status makes vocabulary gaps visible and countable rather than silently</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">null — which is what drives vocabulary-extension requests for environmental</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">variables.</span>
 <span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A simple status flag saying whether the health-data catalogue already</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">has a code for this measurement, has one in the works, or has nothing yet.</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">It turns a silent gap into an explicit, reportable fact.</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status of this variable's coverage in the target health-data vocabulary</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(`existing` / `proposed` / `gap`). Makes the vocabulary gap explicit rather</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than silent. Required.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(`existing` / `existing_non_standard` / `proposed` / `gap` / `not_evaluated`).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Makes the vocabulary gap explicit rather than silent. Required.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Concept Status</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gap</span>
@@ -2202,9 +2205,9 @@
 <span class="w">      </span><span class="s">(Environmental</span><span class="nv"> </span><span class="s">Conditions,</span><span class="nv"> </span><span class="s">Treatments</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">Exposures</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">cross-Monarch</span>
 <span class="w">      </span><span class="s">/</span><span class="nv"> </span><span class="s">cross-CHORDS</span><span class="nv"> </span><span class="s">alignment),</span><span class="nv"> </span><span class="s">`ENVO:01000339`</span><span class="nv"> </span><span class="s">(Environment</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">material</span>
 <span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">exposed</span><span class="nv"> </span><span class="s">to),</span><span class="nv"> </span><span class="s">`LOINC:...`</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">`SNOMED:...`</span><span class="nv"> </span><span class="s">(where</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">variable</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">clinical</span>
-<span class="w">      </span><span class="s">coverage).</span><span class="nv"> </span><span class="s">Note:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">*primary*</span><span class="nv"> </span><span class="s">downstream</span><span class="nv"> </span><span class="s">health-data</span><span class="nv"> </span><span class="s">binding,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">`existing`</span>
-<span class="w">      </span><span class="s">/</span><span class="nv"> </span><span class="s">`proposed`</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">`gap`</span><span class="nv"> </span><span class="s">status,</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">structured</span><span class="nv"> </span><span class="s">`target_concept_*`</span><span class="nv"> </span><span class="s">slots</span>
-<span class="w">      </span><span class="s">—</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">additional,</span><span class="nv"> </span><span class="s">status-free</span><span class="nv"> </span><span class="s">cross-references.'</span>
+<span class="w">      </span><span class="s">coverage).</span><span class="nv"> </span><span class="s">Note:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">*primary*</span><span class="nv"> </span><span class="s">downstream</span><span class="nv"> </span><span class="s">health-data</span><span class="nv"> </span><span class="s">binding,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">`concept_status`,</span>
+<span class="w">      </span><span class="s">stays</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">structured</span><span class="nv"> </span><span class="s">`target_concept_*`</span><span class="nv"> </span><span class="s">slots</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">additional,</span>
+<span class="w">      </span><span class="s">status-free</span><span class="nv"> </span><span class="s">cross-references.'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Concept Cross-References</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ECTO:0000012</span>
