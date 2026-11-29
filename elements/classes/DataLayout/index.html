@@ -316,7 +316,7 @@
 <p><span class="envar-classname">DataLayout</span></p>
 <p class="envar-lead">How the companion data file (CSV / parquet) is laid out and how this record's values are located inside it. Separates the file-layout concern from variable identity: <code>VariableIdentity.variable_name</code> says what the variable is; <code>DataLayout</code> says which column (and, for long format, which rows) carry its values. One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">13 fields</span>
+<p><span class="envar-metachip">14 fields</span>
 <span class="envar-metachip">2 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/DataLayout">envar:class/DataLayout</a></span></p>
 </div>
@@ -930,7 +930,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Optional</span>
 <span class="envar-groupnote">Include when available</span>
-<span class="envar-groupcount">5 fields</span>
+<span class="envar-groupcount">6 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card optional">
@@ -1088,6 +1088,76 @@
 </div>
 </details>
 </div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Value Status Column</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>value_status_column</code> · range <a href="../../types/String/">String</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Some values are published fast and checked later. This names the column that says, for each value, whether it is still preliminary, has been checked, is a forecast, or has been replaced.</p>
+</div>
+<div class="envar-desc">
+<p>Name of a per-value column saying the status of each value, drawn from <code>ValueStatusEnum</code> (<code>preliminary</code> / <code>quality_controlled</code> / <code>forecast</code> / <code>superseded</code>; see envar_common). For files that hold values of different status, e.g. AirNow real-time and AQS quality-assured values for the same monitor and hour as separate rows. Not a QA flag (<code>quality_flag_column</code>): a flag rates a value, the status says how far it is through the producer's review.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Example</p>
+<div class="envar-eg">
+<p><code>data_status</code> — <span class="egdesc">per-row status column next to the value column</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 2 supporting, 4 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Typical Attribute Components are time stamps, geographical coordinates, statuses, or other data related to the context of the measurement or observation.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_structure/ddidescriptiondatastructure.md">CDIF handbook, data_structure/ddidescriptiondatastructure.md</a>, Wide Data Structures</div>
+<div class="envar-cov-note">A status column is a typical attribute component of a data structure. Missing: a vocabulary for the status of a value.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “A revision sequence number for a datum.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/DataDescription/Dimensional/RevisableDatum.html">DDI-CDI 1.0, RevisableDatum</a>, RevisableDatum, attributes</div>
+<div class="envar-cov-note">In a dimensional data set each datum can carry its revision number (`vintage`), so a revised value can be told from the one it replaces. Missing: whether a value is preliminary, reviewed or a forecast; only for dimensional data.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Code that identifies completeness or review conditions associated with pm25_mean.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.3.3, p. 13</div>
+<div class="envar-cov-note">The PM2.5 quality flag codes the review conditions of each value. Missing: the same flag also codes completeness, and no vocabulary of review states is given.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different concept</span></div>
+<div class="envar-cov-note">No column says the status of a value. Closest: `process_aqs` keeps one of several AQS rows for a site and day that differ in event type (with or without exceptional events), which is about event exclusion, not review status.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “the internal procedure of this function keeps "Included" if there”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/process_aqs.Rd">amadeus man/process_aqs.Rd</a>, Description</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different granularity</span></div>
+<div class="envar-cov-note">`external_exposure` has no column for the status of a value. Closest: the version of a whole data source (`data_source.dataset_version`).</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>data_source.dataset_version</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, backbone.data_source</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different granularity</span></div>
+<div class="envar-cov-note">Values have no status. Closest: CHEL publishes versioned releases (2022, 2024) that take up updated source data, so revision is per release, not per value.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “CHEL must support versioned releases that reflect updated inputs while preserving methodological consistency.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §5.1</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">No column says the status of a value. Nothing close was found in the daymet README and output or the pm README.</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>Without the status, preliminary and superseded values cannot be told from final ones, so the same place and time is counted twice or an unreviewed value is used where a reviewed one exists.</p>
+</div>
+</details>
+</div>
 </div>
 </div>
 <details class="envar-details">
@@ -1194,6 +1264,13 @@
 <td>0..1 <br/> <a href="../../enums/MissingReasonEnum/">MissingReasonEnum</a></td>
 <td>Reason <code>null_semantics_column</code> is null</td>
 </tr>
+<tr>
+<td><strong>Value Status Column</strong></td>
+<td><code>value_status_column</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
+<td>Name of a per-value column saying the status of each value, drawn from `Value...</td>
+</tr>
 </tbody>
 </table>
 </details>
@@ -1266,6 +1343,8 @@
       DataLayout : time_column
 
       DataLayout : value_column
+
+      DataLayout : value_status_column
 
       DataLayout : value_uncertainty_column
 
@@ -1706,6 +1785,37 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MissingReasonEnum</span>
+<span class="w">  </span><span class="nt">value_status_column</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value_status_column</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Without the status, preliminary and superseded values cannot be told</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">from final ones, so the same place and time is counted twice or an unreviewed</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">value is used where a reviewed one exists.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Some values are published fast and checked later. This names the column</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">that says, for each value, whether it is still preliminary, has been checked,</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">is a forecast, or has been replaced.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Name</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">per-value</span><span class="nv"> </span><span class="s">column</span><span class="nv"> </span><span class="s">saying</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">status</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">value,</span><span class="nv"> </span><span class="s">drawn</span>
+<span class="w">      </span><span class="s">from</span><span class="nv"> </span><span class="s">`ValueStatusEnum`</span><span class="nv"> </span><span class="s">(`preliminary`</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">`quality_controlled`</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">`forecast`</span><span class="nv"> </span><span class="s">/</span>
+<span class="w">      </span><span class="s">`superseded`;</span><span class="nv"> </span><span class="s">see</span><span class="nv"> </span><span class="s">envar_common).</span><span class="nv"> </span><span class="s">For</span><span class="nv"> </span><span class="s">files</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">hold</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">status,</span>
+<span class="w">      </span><span class="s">e.g.</span><span class="nv"> </span><span class="s">AirNow</span><span class="nv"> </span><span class="s">real-time</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">AQS</span><span class="nv"> </span><span class="s">quality-assured</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">monitor</span><span class="nv"> </span><span class="s">and</span>
+<span class="w">      </span><span class="s">hour</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">separate</span><span class="nv"> </span><span class="s">rows.</span><span class="nv"> </span><span class="s">Not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">QA</span><span class="nv"> </span><span class="s">flag</span><span class="nv"> </span><span class="s">(`quality_flag_column`):</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">flag</span><span class="nv"> </span><span class="s">rates</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">value,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">status</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">how</span><span class="nv"> </span><span class="s">far</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">through</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">producer</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">review.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Value Status Column</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_status</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">per-row status column next to the value column</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="nt">rules</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">preconditions</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>

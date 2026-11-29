@@ -843,6 +843,13 @@ name and value type in small print), then four columns:</p>
 <td><code>not_provided_by_source</code> — the producer does not distinguish kinds of missing / zero</td>
 <td>⬜ Optional</td>
 </tr>
+<tr>
+<td><strong>Value Status Column</strong><br><small><code>value_status_column</code> · text</small></td>
+<td>Name of a per-value column saying the status of each value, drawn from <code>ValueStatusEnum</code> (<code>preliminary</code> / <code>quality_controlled</code> / <code>forecast</code> / <code>superseded</code>; see envar_common). For files that hold values of different status, e.g. AirNow real-time and AQS quality-assured values for the same monitor and hour as separate rows. Not a QA flag (<code>quality_flag_column</code>): a flag rates a value, the status says how far it is through the producer's review.<br>💡 <em>Some values are published fast and checked later. This names the column that says, for each value, whether it is still preliminary, has been checked, is a forecast, or has been replaced.</em></td>
+<td>Without the status, preliminary and superseded values cannot be told from final ones, so the same place and time is counted twice or an unreviewed value is used where a reviewed one exists.</td>
+<td><code>data_status</code> — per-row status column next to the value column</td>
+<td>⬜ Optional</td>
+</tr>
 </tbody>
 </table>
 <h3 id="table-orientation">Table Orientation<a class="headerlink" href="#table-orientation" title="Permanent link">¶</a></h3>
@@ -3529,6 +3536,34 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>true zero</strong></td>
 <td>A real, measured absence of the exposure or event. Keep as zero.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="value-status">Value Status<a class="headerlink" href="#value-status" title="Permanent link">¶</a></h3>
+<p>How far a single value is through the producer's review, for files that hold values of different status (<code>DataLayout.value_status_column</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>preliminary</strong></td>
+<td>Published before the producer's full review and may be replaced, e.g. AirNow real-time data or ERA5T.</td>
+</tr>
+<tr>
+<td><strong>quality controlled</strong></td>
+<td>Passed the producer's full review, e.g. certified AQS data.</td>
+</tr>
+<tr>
+<td><strong>forecast</strong></td>
+<td>Predicted for a time after it was issued, e.g. the AirNow forecast AQI.</td>
+</tr>
+<tr>
+<td><strong>superseded</strong></td>
+<td>Replaced by a later value for the same place and time, e.g. an ERA5T value once the final ERA5 value for that month is out. The row stays in the file for audit.</td>
 </tr>
 </tbody>
 </table>

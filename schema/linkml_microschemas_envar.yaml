@@ -357,6 +357,38 @@ enums:
       true_zero:
         text: true_zero
         description: A real, measured absence of the exposure or event. Keep as zero.
+  ValueStatusEnum:
+    name: ValueStatusEnum
+    description: How far a single value is through the producer's review, for files
+      that hold values of different status (`DataLayout.value_status_column`).
+    title: Value Status
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    permissible_values:
+      preliminary:
+        text: preliminary
+        description: Published before the producer's full review and may be replaced,
+          e.g. AirNow real-time data or ERA5T.
+        see_also:
+        - https://www.airnow.gov/about-the-data/
+        - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+      quality_controlled:
+        text: quality_controlled
+        description: Passed the producer's full review, e.g. certified AQS data.
+        see_also:
+        - https://www.airnow.gov/about-the-data/
+      forecast:
+        text: forecast
+        description: Predicted for a time after it was issued, e.g. the AirNow forecast
+          AQI.
+        see_also:
+        - https://www.airnow.gov/about-the-data/
+      superseded:
+        text: superseded
+        description: Replaced by a later value for the same place and time, e.g. an
+          ERA5T value once the final ERA5 value for that month is out. The row stays
+          in the file for audit.
+        see_also:
+        - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
   DataTypeEnum:
     name: DataTypeEnum
     description: The data type of an exposure value.
@@ -2507,6 +2539,36 @@ slots:
     domain_of:
     - DataLayout
     range: MissingReasonEnum
+  value_status_column:
+    name: value_status_column
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: Without the status, preliminary and superseded values cannot be told
+          from final ones, so the same place and time is counted twice or an unreviewed
+          value is used where a reviewed one exists.
+      explanation:
+        tag: explanation
+        value: Some values are published fast and checked later. This names the column
+          that says, for each value, whether it is still preliminary, has been checked,
+          is a forecast, or has been replaced.
+    description: 'Name of a per-value column saying the status of each value, drawn
+      from `ValueStatusEnum` (`preliminary` / `quality_controlled` / `forecast` /
+      `superseded`; see envar_common). For files that hold values of different status,
+      e.g. AirNow real-time and AQS quality-assured values for the same monitor and
+      hour as separate rows. Not a QA flag (`quality_flag_column`): a flag rates a
+      value, the status says how far it is through the producer''s review.'
+    title: Value Status Column
+    examples:
+    - value: data_status
+      description: per-row status column next to the value column
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    domain_of:
+    - DataLayout
+    range: string
   native_geometry:
     name: native_geometry
     annotations:
@@ -8503,6 +8565,7 @@ classes:
     - quality_flag_column_missing_reason
     - null_semantics_column
     - null_semantics_column_missing_reason
+    - value_status_column
     slot_usage:
       table_orientation:
         name: table_orientation
@@ -8921,6 +8984,38 @@ classes:
         domain_of:
         - DataLayout
         range: MissingReasonEnum
+      value_status_column:
+        name: value_status_column
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: Without the status, preliminary and superseded values cannot be
+              told from final ones, so the same place and time is counted twice or
+              an unreviewed value is used where a reviewed one exists.
+          explanation:
+            tag: explanation
+            value: Some values are published fast and checked later. This names the
+              column that says, for each value, whether it is still preliminary, has
+              been checked, is a forecast, or has been replaced.
+        description: 'Name of a per-value column saying the status of each value,
+          drawn from `ValueStatusEnum` (`preliminary` / `quality_controlled` / `forecast`
+          / `superseded`; see envar_common). For files that hold values of different
+          status, e.g. AirNow real-time and AQS quality-assured values for the same
+          monitor and hour as separate rows. Not a QA flag (`quality_flag_column`):
+          a flag rates a value, the status says how far it is through the producer''s
+          review.'
+        title: Value Status Column
+        examples:
+        - value: data_status
+          description: per-row status column next to the value column
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        owner: DataLayout
+        domain_of:
+        - DataLayout
+        range: string
     rules:
     - preconditions:
         slot_conditions:
