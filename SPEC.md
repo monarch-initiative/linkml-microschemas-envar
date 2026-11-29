@@ -161,7 +161,7 @@ Present only when the variable is a derived heat metric. For plain Tmax the modu
 | `heat_wave_threshold_definition` | Conditionally-Core | enum (null) | `absolute_<v>_<unit>` \| `percentile_<n>_local` \| `percentile_<n>_climatological` \| `nws_heat_advisory_criteria` \| `etccdi_warm_spell_duration_index`. **Mandatory for heat-wave flags** — at least seven definitions are in use and none are convertible after the fact; the definition changes which days are flagged and the mortality estimate. | EnVar; [Anderson2011]; [Zhang2011] |
 | `heat_wave_min_consecutive_days` | Conditionally-Core | integer (null) | The N-consecutive-days rule (2 or 3). Changes which days qualify. | EnVar |
 | `percentile_reference_period_start`/`end` | Conditionally-Core | ISO 8601 (null) | **Mandatory for percentile thresholds** — "95th percentile" over 1971–2000 vs 2000–2019 is a different threshold in a warming climate, and the delta is real. | [Anderson2011] |
-| `percentile_reference_geographic_scope` | Recommended | enum (null) | `local_tract` \| `local_county` \| `local_climate_region` \| `national`. | study design |
+| `percentile_reference_geographic_scope` | Recommended | enum (null) | `local_tract` \| `local_county` \| `local_climate_region` \| `state` \| `national`. | study design |
 | `percentile_reference_seasonal_window` | Recommended | enum (null) | `annual` \| `warm_season_may_sep` \| `calendar_month`. | study design |
 | `metric_temporal_aggregation_rule` | Recommended | string (null) | How a multi-day event is stamped on days (`first_day_of_event` \| `each_day_of_event` \| `last_day_of_event`). | study design |
 
