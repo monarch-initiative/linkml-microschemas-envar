@@ -673,6 +673,60 @@
 <td>Apache Parquet tabular format</td>
 <td>Title: Parquet<br></td>
 </tr>
+<tr>
+<td>hdf4</td>
+<td>None</td>
+<td>Hierarchical Data Format version 4, including HDF-EOS2 (MODIS land products s...</td>
+<td>Title: HDF4 / HDF-EOS2<br></td>
+</tr>
+<tr>
+<td>cloud_optimized_geotiff</td>
+<td>None</td>
+<td>GeoTIFF laid out for HTTP range reads (PRISM since October 2025)</td>
+<td>Title: Cloud Optimized GeoTIFF<br></td>
+</tr>
+<tr>
+<td>bil</td>
+<td>None</td>
+<td>Band interleaved by line raster (PRISM time series until September 2025, stil...</td>
+<td>Title: BIL<br></td>
+</tr>
+<tr>
+<td>delimited_text</td>
+<td>None</td>
+<td>CSV or other delimited table that is not station observations (CDC/ATSDR SVI ...</td>
+<td>Title: Delimited text<br></td>
+</tr>
+<tr>
+<td>shapefile</td>
+<td>None</td>
+<td>Esri shapefile vector format (Census TIGER/Line boundaries, NOAA HMS smoke po...</td>
+<td>Title: Shapefile<br></td>
+</tr>
+<tr>
+<td>geodatabase</td>
+<td>None</td>
+<td>Esri file geodatabase (TIGER/Line Geodatabases, CDC/ATSDR SVI map data)</td>
+<td>Title: Esri file geodatabase<br></td>
+</tr>
+<tr>
+<td>geopackage</td>
+<td>None</td>
+<td>OGC GeoPackage vector format (GADM administrative boundaries)</td>
+<td>Title: GeoPackage<br></td>
+</tr>
+<tr>
+<td>kml</td>
+<td>None</td>
+<td>OGC Keyhole Markup Language (NOAA HMS smoke polygons)</td>
+<td>Title: KML<br></td>
+</tr>
+<tr>
+<td>geoparquet</td>
+<td>None</td>
+<td>Parquet with encoded geometry columns (Overture Maps)</td>
+<td>Title: GeoParquet<br></td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -735,6 +789,68 @@
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parquet</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Apache Parquet tabular format.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Parquet</span>
+<span class="w">  </span><span class="nt">hdf4</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hdf4</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Hierarchical Data Format version 4, including HDF-EOS2 (MODIS land</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">products such as MOD11A1).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HDF4 / HDF-EOS2</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod11a1-061</span>
+<span class="w">  </span><span class="nt">cloud_optimized_geotiff</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cloud_optimized_geotiff</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GeoTIFF laid out for HTTP range reads (PRISM since October 2025).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cloud Optimized GeoTIFF</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://prism.oregonstate.edu/formats/</span>
+<span class="w">  </span><span class="nt">bil</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bil</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Band interleaved by line raster (PRISM time series until September</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">2025, still offered by its web services).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BIL</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://prism.oregonstate.edu/notices/notice_20251001.php</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://prism.oregonstate.edu/faq</span>
+<span class="w">  </span><span class="nt">delimited_text</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">delimited_text</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CSV or other delimited table that is not station observations (CDC/ATSDR</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">SVI tract tables).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Delimited text</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://svi.cdc.gov/dataDownloads/data-download.html</span>
+<span class="w">  </span><span class="nt">shapefile</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shapefile</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Esri shapefile vector format (Census TIGER/Line boundaries, NOAA</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">HMS smoke polygons).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shapefile</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/</span>
+<span class="w">  </span><span class="nt">geodatabase</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geodatabase</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Esri file geodatabase (TIGER/Line Geodatabases, CDC/ATSDR SVI map</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">data).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Esri file geodatabase</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-geodatabase-file.html</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://svi.cdc.gov/dataDownloads/data-download.html</span>
+<span class="w">  </span><span class="nt">geopackage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geopackage</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OGC GeoPackage vector format (GADM administrative boundaries).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GeoPackage</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://gadm.org/download_world.html</span>
+<span class="w">  </span><span class="nt">kml</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kml</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OGC Keyhole Markup Language (NOAA HMS smoke polygons).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KML</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/</span>
+<span class="w">  </span><span class="nt">geoparquet</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geoparquet</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Parquet with encoded geometry columns (Overture Maps).</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GeoParquet</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://docs.overturemaps.org/getting-data/</span>
 </code></pre></div>
 </details>
 </div>
