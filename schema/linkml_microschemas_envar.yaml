@@ -449,7 +449,9 @@ enums:
         description: Area-weighted mean of cells overlapping a polygon.
       population_weighted_mean:
         text: population_weighted_mean
-        description: Population-weighted mean over a target geography (e.g. tract).
+        description: Population-weighted mean over a fixed target geography unit (e.g.
+          tract), computed from the source with no patient involved. Weighting over
+          an area that depends on a residence is the linkage strategy `population_weighted_area_to_residence`.
       point_station_lookup:
         text: point_station_lookup
         description: Direct lookup at a point station observation.
@@ -972,6 +974,9 @@ enums:
           of a typical resident rather than a plain geographic average — useful when
           population is unevenly spread across the area. Requires a summary function
           (`linkage_buffer_aggregation_method`) for how the weighted values were combined.
+          The area depends on the residence, so this is a linkage step; a population-weighted
+          mean over a fixed unit such as a tract, computed before any patient is involved,
+          is `extraction_method` `population_weighted_mean`.
   BufferAggregationEnum:
     name: BufferAggregationEnum
     description: Aggregation within a buffer.
@@ -2714,18 +2719,18 @@ slots:
         value: core
       justification:
         tag: justification
-        value: 'This is the single biggest lever in turning a grid into a per-person
-          value: different extraction methods yield different exposure values at the
-          very same point. If the method is unknown, exposure values are not reproducible
-          and cannot be compared across studies or tool runs.'
+        value: 'This is the single biggest lever in turning a grid into a value for
+          the target geography: different extraction methods yield different exposure
+          values at the very same point. If the method is unknown, exposure values
+          are not reproducible and cannot be compared across studies or tool runs.'
       explanation:
         tag: explanation
-        value: A patient's home almost never sits exactly at the centre of a data
-          tile, so a rule is needed to pick or blend nearby tile values into one number
-          for that spot — take the closest tile, average the four nearest ones, and
-          so on. This field records which rule was used.
-    description: How a gridded value was extracted at the patient's coordinates. Default
-      for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.
+        value: A target point, such as a home, almost never sits at the centre of
+          a data tile, so a rule is needed to pick or blend nearby tile values into
+          one number for that spot — take the closest tile, average the four nearest
+          ones, and so on. This field records which rule was used.
+    description: How the source values were reduced to one value per `target_geography_type`
+      unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.
     title: Extraction Method
     examples:
     - value: inverse_distance_weighted_4_nearest_cells
@@ -8872,8 +8877,10 @@ classes:
         value: environmental_exposure
     description: 'Spatial provenance of an environmental exposure value: the native
       grid / footprint of the source product, the CRS, the geographic extent, the
-      extraction rule used to attach a value to a patient location, and the target
-      geography type. One per record.'
+      extraction rule that reduces the source to one value per `target_geography_type`
+      unit, and that target geography type. One per record. No patient is involved:
+      a field belongs here if it can be filled without a patient, and in `LinkageMethod`
+      if it needs an address or a clinical date.'
     title: Spatial Reference
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
@@ -9078,18 +9085,19 @@ classes:
             value: core
           justification:
             tag: justification
-            value: 'This is the single biggest lever in turning a grid into a per-person
-              value: different extraction methods yield different exposure values
-              at the very same point. If the method is unknown, exposure values are
-              not reproducible and cannot be compared across studies or tool runs.'
+            value: 'This is the single biggest lever in turning a grid into a value
+              for the target geography: different extraction methods yield different
+              exposure values at the very same point. If the method is unknown, exposure
+              values are not reproducible and cannot be compared across studies or
+              tool runs.'
           explanation:
             tag: explanation
-            value: A patient's home almost never sits exactly at the centre of a data
-              tile, so a rule is needed to pick or blend nearby tile values into one
-              number for that spot — take the closest tile, average the four nearest
-              ones, and so on. This field records which rule was used.
-        description: How a gridded value was extracted at the patient's coordinates.
-          Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.
+            value: A target point, such as a home, almost never sits at the centre
+              of a data tile, so a rule is needed to pick or blend nearby tile values
+              into one number for that spot — take the closest tile, average the four
+              nearest ones, and so on. This field records which rule was used.
+        description: How the source values were reduced to one value per `target_geography_type`
+          unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.
         title: Extraction Method
         examples:
         - value: inverse_distance_weighted_4_nearest_cells

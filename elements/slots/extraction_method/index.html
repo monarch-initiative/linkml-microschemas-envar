@@ -705,12 +705,12 @@
 
 
 <h1 id="slot-extraction-method-extraction_method">Slot: Extraction Method (extraction_method)</h1>
-<p><em>How a gridded value was extracted at the patient's coordinates. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.</em></p>
+<p><em>How the source values were reduced to one value per <code>target_geography_type</code> unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.</em></p>
 <p><strong>Tier:</strong> <code>core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
-<p>This is the single biggest lever in turning a grid into a per-person value: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</p>
+<p>This is the single biggest lever in turning a grid into a value for the target geography: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</p>
 <h2 id="in-plain-terms">In plain terms</h2>
-<p>A patient's home almost never sits exactly at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</p>
+<p>A target point, such as a home, almost never sits at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</p>
 <div>
 <p>URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/slot/extraction_method">envar:slot/extraction_method</a></p>
 <!-- no inheritance hierarchy -->
@@ -802,11 +802,11 @@
 </tr>
 <tr>
 <td>justification</td>
-<td>This is the single biggest lever in turning a grid into a per-person value: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</td>
+<td>This is the single biggest lever in turning a grid into a value for the target geography: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</td>
 </tr>
 <tr>
 <td>explanation</td>
-<td>A patient's home almost never sits exactly at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</td>
+<td>A target point, such as a home, almost never sits at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</td>
 </tr>
 </tbody>
 </table>
@@ -842,18 +842,18 @@
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">core</span>
 <span class="w">  </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;This</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">single</span><span class="nv"> </span><span class="s">biggest</span><span class="nv"> </span><span class="s">lever</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">turning</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">grid</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">per-person</span><span class="nv"> </span><span class="s">value:</span>
-<span class="w">      </span><span class="s">different</span><span class="nv"> </span><span class="s">extraction</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">yield</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">very</span><span class="nv"> </span><span class="s">same</span>
-<span class="w">      </span><span class="s">point.</span><span class="nv"> </span><span class="s">If</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">unknown,</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">reproducible</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">cannot</span>
-<span class="w">      </span><span class="s">be</span><span class="nv"> </span><span class="s">compared</span><span class="nv"> </span><span class="s">across</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tool</span><span class="nv"> </span><span class="s">runs.&#39;</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;This</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">single</span><span class="nv"> </span><span class="s">biggest</span><span class="nv"> </span><span class="s">lever</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">turning</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">grid</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">target</span><span class="nv"> </span><span class="s">geography:</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">extraction</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">yield</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">values</span>
+<span class="w">      </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">very</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">point.</span><span class="nv"> </span><span class="s">If</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">unknown,</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">reproducible</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">cannot</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">compared</span><span class="nv"> </span><span class="s">across</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tool</span><span class="nv"> </span><span class="s">runs.&#39;</span>
 <span class="w">  </span><span class="nt">explanation</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A patient&#39;s home almost never sits exactly at the centre of a data tile,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">so a rule is needed to pick or blend nearby tile values into one number for</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that spot — take the closest tile, average the four nearest ones, and so on.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">This field records which rule was used.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">How a gridded value was extracted at the patient&#39;s coordinates. Default</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A target point, such as a home, almost never sits at the centre of a data</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">tile, so a rule is needed to pick or blend nearby tile values into one number</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for that spot — take the closest tile, average the four nearest ones, and so</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">on. This field records which rule was used.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">How the source values were reduced to one value per `target_geography_type`</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extraction Method</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inverse_distance_weighted_4_nearest_cells</span>

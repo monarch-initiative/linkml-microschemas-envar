@@ -868,7 +868,7 @@ name and value type in small print), then four columns:</p>
 <h2 id="spatial-reference">🗺️ Spatial Reference<a class="headerlink" href="#spatial-reference" title="Permanent link">¶</a></h2>
 <p><strong>Where the value comes from — grid, projection, and how it was attached to a location.</strong></p>
 <p>Spatial reference slots: native grid, extraction footprint, CRS, geographic extent, extraction method, target geography. Covers §3 of envar-heat-scenario-requirements.md.</p>
-<p>Spatial provenance of an environmental exposure value: the native grid / footprint of the source product, the CRS, the geographic extent, the extraction rule used to attach a value to a patient location, and the target geography type. One per record.</p>
+<p>Spatial provenance of an environmental exposure value: the native grid / footprint of the source product, the CRS, the geographic extent, the extraction rule that reduces the source to one value per <code>target_geography_type</code> unit, and that target geography type. One per record. No patient is involved: a field belongs here if it can be filled without a patient, and in <code>LinkageMethod</code> if it needs an address or a clinical date.</p>
 <p><strong>Standards &amp; references:</strong> <a href="https://epsg.io/">EPSG Registry</a> · <a href="https://en.wikipedia.org/wiki/Coordinate_reference_system">Coordinate reference system</a></p>
 <table>
 <thead>
@@ -918,8 +918,8 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Extraction Method</strong><br><small><code>extraction_method</code> · <a href="#extraction-method">Extraction Method</a> value</small></td>
-<td>How a gridded value was extracted at the patient's coordinates. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.<br>💡 <em>A patient's home almost never sits exactly at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a></td>
-<td>This is the single biggest lever in turning a grid into a per-person value: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</td>
+<td>How the source values were reduced to one value per <code>target_geography_type</code> unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.<br>💡 <em>A target point, such as a home, almost never sits at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a></td>
+<td>This is the single biggest lever in turning a grid into a value for the target geography: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</td>
 <td><code>inverse_distance_weighted_4_nearest_cells</code> — DeGAUSS default for point extraction (Daymet Tmax scenario)<br><code>area_weighted_polygon_mean</code> — polygon aggregation (ACAG PM2.5 tract scenario)</td>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
@@ -1076,7 +1076,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>population weighted mean</strong></td>
-<td>Population-weighted mean over a target geography (e.g. tract).</td>
+<td>Population-weighted mean over a fixed target geography unit (e.g. tract), computed from the source with no patient involved. Weighting over an area that depends on a residence is the linkage strategy <code>population_weighted_area_to_residence</code>.</td>
 </tr>
 <tr>
 <td><strong>point station lookup</strong></td>
@@ -2259,7 +2259,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>population weighted area to residence</strong></td>
-<td>Combine the values over an area around the residence, but weight each part of that area by how many people live there, so densely populated locations count for more than empty ones. The result approximates the exposure of a typical resident rather than a plain geographic average — useful when population is unevenly spread across the area. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) for how the weighted values were combined.</td>
+<td>Combine the values over an area around the residence, but weight each part of that area by how many people live there, so densely populated locations count for more than empty ones. The result approximates the exposure of a typical resident rather than a plain geographic average — useful when population is unevenly spread across the area. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) for how the weighted values were combined. The area depends on the residence, so this is a linkage step; a population-weighted mean over a fixed unit such as a tract, computed before any patient is involved, is <code>extraction_method</code> <code>population_weighted_mean</code>.</td>
 </tr>
 </tbody>
 </table>
