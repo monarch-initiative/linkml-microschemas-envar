@@ -634,7 +634,21 @@ enums:
         description: 'Minimum over the window. `time: minimum` in CF.'
       sum:
         text: sum
-        description: Sum over the window.
+        description: Sum over the window. Also covers counts of indicator values,
+          e.g. smoke-day counts in amadeus `calculate_hms`.
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_hms.Rd
+      median:
+        text: median
+        description: 'Median over the window. `time: median` in CF.'
+        see_also:
+        - https://cfconventions.org/cf-conventions/cf-conventions.html#appendix-cell-methods
+      mode:
+        text: mode
+        description: 'Most common value over the window, for categorical values. `time:
+          mode` in CF.'
+        see_also:
+        - https://cfconventions.org/cf-conventions/cf-conventions.html#appendix-cell-methods
       percentile:
         text: percentile
         description: A percentile of the values in the window.
@@ -1067,6 +1081,28 @@ enums:
       area_weighted_mean:
         text: area_weighted_mean
         description: Area-weighted mean of values in the buffer.
+      sum:
+        text: sum
+        description: Sum of values in the buffer, e.g. total road length in amadeus
+          `calculate_groads` (default `fun = "sum"`).
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_groads.Rd
+      class_proportion:
+        text: class_proportion
+        description: Share of the buffer covered by each class of a categorical layer,
+          one value per class. amadeus `calculate_nlcd` (ratio of each land cover
+          class) and `calculate_hms` with `frac = TRUE` (fractional overlap by smoke
+          density class).
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_nlcd.Rd
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_hms.Rd
+      exponential_decay_weighted_sum:
+        text: exponential_decay_weighted_sum
+        description: Sum of source values weighted by an exponential decay with distance
+          from the location (Sum of Exponentially Decaying Contributions, SEDC). amadeus
+          `sum_edc`, used by `calculate_tri`.
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/sum_edc.Rd
   GeocodingPrecisionEnum:
     name: GeocodingPrecisionEnum
     description: Geocoder precision category, mirroring DeGAUSS `geocoder.precision`.
@@ -4624,7 +4660,7 @@ slots:
           be boiled down to one number. This records how — for example by taking the
           average, or the highest value.
     description: Aggregation method applied within the buffer (mean / max / median
-      / area-weighted mean).
+      / area-weighted mean / sum / class proportion / exponential-decay weighted sum).
     title: Buffer Aggregation Method
     examples:
     - value: area_weighted_mean
@@ -11770,7 +11806,8 @@ classes:
               must be boiled down to one number. This records how — for example by
               taking the average, or the highest value.
         description: Aggregation method applied within the buffer (mean / max / median
-          / area-weighted mean).
+          / area-weighted mean / sum / class proportion / exponential-decay weighted
+          sum).
         title: Buffer Aggregation Method
         examples:
         - value: area_weighted_mean

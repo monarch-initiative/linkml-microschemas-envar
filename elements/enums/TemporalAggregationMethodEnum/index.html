@@ -656,6 +656,16 @@
 <td>Sum over the window</td>
 </tr>
 <tr>
+<td>median</td>
+<td>None</td>
+<td>Median over the window</td>
+</tr>
+<tr>
+<td>mode</td>
+<td>None</td>
+<td>Most common value over the window, for categorical values</td>
+</tr>
+<tr>
 <td>percentile</td>
 <td>None</td>
 <td>A percentile of the values in the window</td>
@@ -712,7 +722,21 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Minimum</span><span class="nv"> </span><span class="s">over</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">window.</span><span class="nv"> </span><span class="s">`time:</span><span class="nv"> </span><span class="s">minimum`</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">CF.&#39;</span>
 <span class="w">  </span><span class="nt">sum</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sum over the window.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sum over the window. Also covers counts of indicator values, e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">smoke-day counts in amadeus `calculate_hms`.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_hms.Rd</span>
+<span class="w">  </span><span class="nt">median</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">median</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Median</span><span class="nv"> </span><span class="s">over</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">window.</span><span class="nv"> </span><span class="s">`time:</span><span class="nv"> </span><span class="s">median`</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">CF.&#39;</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://cfconventions.org/cf-conventions/cf-conventions.html#appendix-cell-methods</span>
+<span class="w">  </span><span class="nt">mode</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mode</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Most</span><span class="nv"> </span><span class="s">common</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">over</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">window,</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">categorical</span><span class="nv"> </span><span class="s">values.</span><span class="nv"> </span><span class="s">`time:</span>
+<span class="w">      </span><span class="s">mode`</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">CF.&#39;</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://cfconventions.org/cf-conventions/cf-conventions.html#appendix-cell-methods</span>
 <span class="w">  </span><span class="nt">percentile</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">percentile</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A percentile of the values in the window.</span>

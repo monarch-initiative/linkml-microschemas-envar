@@ -482,7 +482,7 @@
 <p>If several map values fall inside the circle around a home, they must be boiled down to one number. This records how — for example by taking the average, or the highest value.</p>
 </div>
 <div class="envar-desc">
-<p>Aggregation method applied within the buffer (mean / max / median / area-weighted mean).</p>
+<p>Aggregation method applied within the buffer (mean / max / median / area-weighted mean / sum / class proportion / exponential-decay weighted sum).</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -497,6 +497,9 @@
 <span class="envar-value" title="Maximum value in the buffer."><code>max</code> <span class="vdesc">Maximum value in the buffer</span></span>
 <span class="envar-value" title="Median of values in the buffer."><code>median</code> <span class="vdesc">Median of values in the buffer</span></span>
 <span class="envar-value" title="Area-weighted mean of values in the buffer."><code>area_weighted_mean</code> <span class="vdesc">Area-weighted mean of values in the buffer</span></span>
+<span class="envar-value" sum"`)."="" title="Sum of values in the buffer, e.g. total road length in amadeus `calculate_groads` (default `fun = "><code>sum</code> <span class="vdesc">Sum of values in the buffer, e</span></span>
+<span class="envar-value" title="Share of the buffer covered by each class of a categorical layer, one value per class. amadeus `calculate_nlcd` (ratio of each land cover class) and `calculate_hms` with `frac = TRUE` (fractional overlap by smoke density class)."><code>class_proportion</code> <span class="vdesc">Share of the buffer covered by each class of a categorical layer, one value p...</span></span>
+<span class="envar-value" title="Sum of source values weighted by an exponential decay with distance from the location (Sum of Exponentially Decaying Contributions, SEDC). amadeus `sum_edc`, used by `calculate_tri`."><code>exponential_decay_weighted_sum</code> <span class="vdesc">Sum of source values weighted by an exponential decay with distance from the ...</span></span>
 </div>
 </div>
 <div class="envar-cov-row"><span class="k">evidence</span> not yet reviewed against any source</div>
@@ -1983,7 +1986,7 @@
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">be boiled down to one number. This records how — for example by taking the</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">average, or the highest value.</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Aggregation method applied within the buffer (mean / max / median</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">/ area-weighted mean).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">/ area-weighted mean / sum / class proportion / exponential-decay weighted sum).</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Buffer Aggregation Method</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">area_weighted_mean</span>

@@ -644,6 +644,21 @@
 <td>None</td>
 <td>Area-weighted mean of values in the buffer</td>
 </tr>
+<tr>
+<td>sum</td>
+<td>None</td>
+<td>Sum of values in the buffer, e</td>
+</tr>
+<tr>
+<td>class_proportion</td>
+<td>None</td>
+<td>Share of the buffer covered by each class of a categorical layer, one value p...</td>
+</tr>
+<tr>
+<td>exponential_decay_weighted_sum</td>
+<td>None</td>
+<td>Sum of source values weighted by an exponential decay with distance from the ...</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -686,6 +701,28 @@
 <span class="w">  </span><span class="nt">area_weighted_mean</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">area_weighted_mean</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area-weighted mean of values in the buffer.</span>
+<span class="w">  </span><span class="nt">sum</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sum of values in the buffer, e.g. total road length in amadeus `calculate_groads`</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(default `fun = &quot;sum&quot;`).</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_groads.Rd</span>
+<span class="w">  </span><span class="nt">class_proportion</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">class_proportion</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Share of the buffer covered by each class of a categorical layer,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one value per class. amadeus `calculate_nlcd` (ratio of each land cover class)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and `calculate_hms` with `frac = TRUE` (fractional overlap by smoke density</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">class).</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_nlcd.Rd</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_hms.Rd</span>
+<span class="w">  </span><span class="nt">exponential_decay_weighted_sum</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exponential_decay_weighted_sum</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sum of source values weighted by an exponential decay with distance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from the location (Sum of Exponentially Decaying Contributions, SEDC). amadeus</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">`sum_edc`, used by `calculate_tri`.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/amadeus/blob/a620aca/man/sum_edc.Rd</span>
 </code></pre></div>
 </details>
 </div>

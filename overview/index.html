@@ -1330,7 +1330,15 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>sum</strong></td>
-<td>Sum over the window.</td>
+<td>Sum over the window. Also covers counts of indicator values, e.g. smoke-day counts in amadeus <code>calculate_hms</code>.</td>
+</tr>
+<tr>
+<td><strong>median</strong></td>
+<td>Median over the window. <code>time: median</code> in CF.</td>
+</tr>
+<tr>
+<td><strong>mode</strong></td>
+<td>Most common value over the window, for categorical values. <code>time: mode</code> in CF.</td>
 </tr>
 <tr>
 <td><strong>percentile</strong></td>
@@ -2144,7 +2152,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Buffer Aggregation Method</strong><br><small><code>linkage_buffer_aggregation_method</code> · <a href="#buffer-aggregation-method">Buffer Aggregation Method</a> value</small></td>
-<td>Aggregation method applied within the buffer (mean / max / median / area-weighted mean).<br>💡 <em>If several map values fall inside the circle around a home, they must be boiled down to one number. This records how — for example by taking the average, or the highest value.</em></td>
+<td>Aggregation method applied within the buffer (mean / max / median / area-weighted mean / sum / class proportion / exponential-decay weighted sum).<br>💡 <em>If several map values fall inside the circle around a home, they must be boiled down to one number. This records how — for example by taking the average, or the highest value.</em></td>
 <td>Within the same buffer, mean, max, and area-weighted mean yield different exposure values; omitting the method makes the assigned value irreproducible and cross-study comparisons unsafe.</td>
 <td><code>area_weighted_mean</code> — area-weighted mean over the aggregation area (ACAG PM2.5 scenario)</td>
 <td>🟧 Core (conditional)</td>
@@ -2334,6 +2342,18 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>area weighted mean</strong></td>
 <td>Area-weighted mean of values in the buffer.</td>
+</tr>
+<tr>
+<td><strong>sum</strong></td>
+<td>Sum of values in the buffer, e.g. total road length in amadeus <code>calculate_groads</code> (default <code>fun = "sum"</code>).</td>
+</tr>
+<tr>
+<td><strong>class proportion</strong></td>
+<td>Share of the buffer covered by each class of a categorical layer, one value per class. amadeus <code>calculate_nlcd</code> (ratio of each land cover class) and <code>calculate_hms</code> with <code>frac = TRUE</code> (fractional overlap by smoke density class).</td>
+</tr>
+<tr>
+<td><strong>exponential decay weighted sum</strong></td>
+<td>Sum of source values weighted by an exponential decay with distance from the location (Sum of Exponentially Decaying Contributions, SEDC). amadeus <code>sum_edc</code>, used by <code>calculate_tri</code>.</td>
 </tr>
 </tbody>
 </table>
