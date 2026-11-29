@@ -368,7 +368,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<summary>Evidence: 6 supporting, 0 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>Concept.name</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/Concept.html">DDI-CDI 1.0, Concept</a>, Concept, attributes</div>
+<div class="envar-cov-note">Every variable, as a concept, has names (a linguistic signifier, word, phrase or mnemonic).</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “in the sense that it is not tied to a particular physical data type or column position.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/dataStructureSchemaImplementationNew.md">CDIF handbook, data_description/dataStructureSchemaImplementationNew.md</a>, Represented variable</div>
+<div class="envar-cov-note">The represented variable has a name (e.g. air_temperature) independent of the column, the same split EnVar makes between variable_name and DataLayout.value_column.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Literal field name in the resource.”</div>
@@ -405,10 +417,6 @@
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Using</div>
 <div class="envar-cov-note">The README lists the short name of each variable (`dayl`, `prcp`, `srad`, `swe`, `tmax`, `tmin`, `vp`), which is also its column name in the output.</div>
 </div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A tool-specific short name is an instance-layer handle; the CODATA/I-ADOPT conceptual layer names the property canonically, not the upstream tool's nickname.</div>
-</div>
 </details>
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
@@ -439,10 +447,29 @@
 </div>
 <details class="envar-cov-details">
 <summary>Evidence: 1 supporting, 5 not supporting</summary>
-<div class="envar-cov st-partial">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-partial">unverified, to be reviewed</span><span class="envar-cov-extent">partial coverage (old verdict)</span></div>
-<div class="envar-cov-row envar-cov-where"><span class="k">where</span> I-ADOPT Object + Property decomposition; DDI-CDI RepresentedVariable (value domain + units)</div>
-<div class="envar-cov-note">Naming the physical quantity canonically is exactly CODATA's RepresentedVariable / I-ADOPT layer — its strongest zone — but it names the concept, not this run's specific CURIE.</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>Concept.externalDefinition</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/Concept.html">DDI-CDI 1.0, Concept</a>, Concept, attributes</div>
+<div class="envar-cov-note">A variable can reference an external definition of its concept, for example a SKOS concept. Missing: a reference to any definition; no preference for standard-name vocabularies such as CF.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “provides the semantic linkage for the meaning of the variable.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/discovery.md">CDIF handbook, metadata/discovery.md</a>, Variable (PropertyValue)</div>
+<div class="envar-cov-note">propertyID carries a URI for the concept the variable represents, which is how a CF standard name or other naming authority is cited.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “References to concepts that this variable measures or represents.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, cdif:uses</div>
+<div class="envar-cov-note">Links the variable to the concept it measures, e.g. a CF standard-name URI.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “A Variable has a Property that characterizes an Entity.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/i-adopt/ontology/604a560a5826d4c9102060a85eca00b15dc30ef9/ontology/i-adopt.ttl">I-ADOPT ontology (i-adopt.ttl)</a>, https://w3id.org/iadopt/ont/hasProperty</div>
+<div class="envar-cov-note">I-ADOPT names the measured quantity by decomposing it into property and object of interest. Missing: a single CURIE for the quantity.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
@@ -513,6 +540,24 @@
 <details class="envar-cov-details">
 <summary>Evidence: 6 supporting, 0 not supporting</summary>
 <div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>RepresentedVariable.describedUnitOfMeasure</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/RepresentedVariable.html">DDI-CDI 1.0, RepresentedVariable</a>, RepresentedVariable, attributes</div>
+<div class="envar-cov-note">The unit of a represented variable, as an entry of a controlled system with its identifier (or as a plain string in simpleUnitOfMeasure). Missing: UCUM is not required.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Unit of measure for the variable's values.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/dataStructureSchemaImplementationNew.md">CDIF handbook, data_description/dataStructureSchemaImplementationNew.md</a>, Variable unit of measure</div>
+<div class="envar-cov-note">Each variable carries its unit as a string or vocabulary term. Missing: UCUM is one of several allowed code systems, not required.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “the code or symbol that denotes the uom must come from a well defined system with unambiguous semantics.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/universals/univuom.md">CDIF handbook, universals/univuom.md</a>, Units of measurement</div>
+<div class="envar-cov-note">CDIF requires units from a well-defined code system and lists UCUM, QUDT and the SI Digital Framework. Missing: a UCUM-only rule.</div>
+</div>
+<div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Unit of a measured or calculated value”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.3.1, p. 12</div>
@@ -541,11 +586,6 @@
 <div class="envar-cov-row"><span class="k">output</span> <code>unitText</code> = <code>square miles</code></div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/extras/ma_2022_svi_tract/meta_json-ld_ma_2022_svi_tract.json">gaiaDB example metadata, meta_json-ld_ma_2022_svi_tract.json</a></div>
 <div class="envar-cov-note">The public example gives the unit as text only. Missing: no unit code.</div>
-</div>
-<div class="envar-cov st-partial">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-partial">unverified, to be reviewed</span><span class="envar-cov-extent">partial coverage (old verdict)</span></div>
-<div class="envar-cov-row envar-cov-where"><span class="k">where</span> DDI-CDI RepresentedVariable (value domain + units); I-ADOPT decomposition</div>
-<div class="envar-cov-note">Units live at CODATA's RepresentedVariable layer — canonical unit semantics — but not the specific UCUM string of this run's file.</div>
 </div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
@@ -598,16 +638,19 @@
 <div class="envar-cov-note">The vocabulary says whether a concept is a standard one, and the join code uses the concept id 0 where nothing is mapped. Missing: no status for a concept that is proposed or known to be missing.</div>
 </div>
 <div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">No status of coverage in a target vocabulary. Closest: the kind of correspondence of a concept map.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>ConceptMap.correspondence</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/ConceptMap.html">DDI-CDI 1.0, ConceptMap</a>, ConceptMap, attributes</div>
+</div>
+<div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
 <div class="envar-cov-note">No concept binding, so no status. Closest: nothing.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
 <div class="envar-cov-note">No concept binding, so no status. Closest: nothing.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A gap-status flag against a target vocabulary is instance/target bookkeeping, outside CODATA's conceptual-alignment layer.</div>
 </div>
 </details>
 <details class="envar-why">
@@ -647,6 +690,24 @@
 <details class="envar-cov-details">
 <summary>Evidence: 3 supporting, 3 not supporting</summary>
 <div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>RepresentedVariable.hasIntendedDataType</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/RepresentedVariable.html">DDI-CDI 1.0, RepresentedVariable</a>, RepresentedVariable, attributes</div>
+<div class="envar-cov-note">The intended data type of a represented variable; an instance variable has its physical data type.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “The data type intended to be used by this variable, independent of its physical representation”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, cdi:hasIntendedDataType</div>
+<div class="envar-cov-note">Intended data type of the variable, recommended as an XSD datatype.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Name of the physical data type for the field as it appears in the file”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, class--cdif:PhysicalMapping / cdif:physicalDataType</div>
+<div class="envar-cov-note">Physical type in the file (e.g. float64). Missing: CDIF separates conceptual and physical type; the slot is the stored type only.</div>
+</div>
+<div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
 <div class="envar-cov-row"><span class="k">field</span> <code>variable_source.data_type</code></div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, backbone.variable_source</div>
@@ -663,11 +724,6 @@
 <div class="envar-cov-row"><span class="k">quote</span> “Binary flags are constrained to”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §4.3.2</div>
 <div class="envar-cov-note">§4.3.2 gives the value domain per kind of indicator (percentile rank, binary flag, density, composite score). Missing: no data type per column.</div>
-</div>
-<div class="envar-cov st-partial">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-partial">unverified, to be reviewed</span><span class="envar-cov-extent">partial coverage (old verdict)</span></div>
-<div class="envar-cov-row envar-cov-where"><span class="k">where</span> DDI-CDI RepresentedVariable value domain (numeric vs categorical value domain)</div>
-<div class="envar-cov-note">A value domain is exactly what CDI's RepresentedVariable carries, so the numeric/categorical distinction lives at CODATA's represented layer.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
@@ -790,7 +846,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<summary>Evidence: 6 supporting, 0 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>Concept.displayLabel</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/Concept.html">DDI-CDI 1.0, Concept</a>, Concept, attributes</div>
+<div class="envar-cov-note">A human-readable display label, in several languages if needed.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Human-readable label(s) for display of this field”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, class--cdif:PhysicalMapping / cdif:displayLabel</div>
+<div class="envar-cov-note">Human-readable display label; also used on the represented variable (e.g. Air temperature).</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “More readable label for cases when the literal name is”</div>
@@ -833,10 +901,6 @@
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Background</div>
 <div class="envar-cov-note">The README gives a readable name for each variable, and the list under Using ties each name to its column.</div>
 </div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A display label is instance-layer presentation; CODATA's conceptual layer names the property via I-ADOPT Object/Property, not a free-text label.</div>
-</div>
 </details>
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
@@ -863,7 +927,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 1 supporting, 5 not supporting</summary>
+<summary>Evidence: 2 supporting, 4 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>ValueMapping.scale</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/FormatDescription/ValueMapping.html">DDI-CDI 1.0, ValueMapping</a>, ValueMapping, attributes</div>
+<div class="envar-cov-note">The physical layout of a value can have a scale, a multiplier to apply to the stored value. Missing: no unit of the stored values distinct from the unit of the variable.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Scale factor to apply to stored values to recover the conceptual value.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, cdi:scale</div>
+<div class="envar-cov-note">Records how stored values map to the conceptual value. Missing: the unit of the stored values itself.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
 <div class="envar-cov-row"><span class="k">field</span> <code>attr_template.unit_source_value</code></div>
@@ -890,10 +966,6 @@
 <div class="envar-cov-row"><span class="k">closest</span> </div>
 <div class="envar-cov-row"><span class="k">quote</span> “predicted PM2.5 (micrograms per cubic meter)”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/pm/3093955ee5a3cb9a3f574ae4ee1e2687a2504460/README.md">DeGAUSS pm README.md (another container than the one of the heat example)</a>, Using</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A source-native unit and its packing are instance-layer decode details; CODATA's conceptual/represented layers do not carry per-run storage conventions.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
@@ -931,7 +1003,13 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 1 supporting, 4 not supporting</summary>
+<summary>Evidence: 2 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Use a DefinedTerm (rather than a plain string) whenever a value comes from a known vocabulary.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/datatypes.md">CDIF handbook, metadata/datatypes.md</a>, DefinedTerm</div>
+<div class="envar-cov-note">A DefinedTerm names the vocabulary a code comes from. Missing: a health-data target vocabulary binding.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
 <div class="envar-cov-row"><span class="k">field</span> <code>concept.vocabulary_id</code></div>
@@ -955,10 +1033,6 @@
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
 <div class="envar-cov-note">No indicator is bound to a concept of a health-data vocabulary. Nothing close was found in Documentation.md or README.md.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">Binding to a downstream health-data layer is an instance/target concern; CODATA aligns concepts across standards but names no single target vocabulary.</div>
 </div>
 </details>
 <details class="envar-why">
@@ -989,7 +1063,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 1 supporting, 4 not supporting</summary>
+<summary>Evidence: 2 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Correspondence between concepts in a correspondence table.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/ConceptMap.html">DDI-CDI 1.0, ConceptMap</a>, ConceptMap, definition</div>
+<div class="envar-cov-note">A concept map relates a concept to a concept of another system, with the kind of correspondence. Missing: nothing is about a health vocabulary.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “References to concepts that this variable measures or represents.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, cdif:uses</div>
+<div class="envar-cov-note">Links a variable to concept identifiers, possibly several. Missing: a concept id in a named downstream health vocabulary with a null reason.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
 <div class="envar-cov-row"><span class="k">field</span> <code>external_exposure.exposure_concept_id</code></div>
@@ -1019,10 +1105,6 @@
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
 <div class="envar-cov-note">No indicator is bound to a concept of a health-data vocabulary. Nothing close was found in Documentation.md or README.md.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A concrete concept id in a target vocabulary is instance-layer; CODATA names the concept, not this run's downstream id.</div>
 </div>
 </details>
 <details class="envar-why">
@@ -1054,10 +1136,17 @@
 </div>
 <details class="envar-cov-details">
 <summary>Evidence: 3 supporting, 3 not supporting</summary>
-<div class="envar-cov st-partial">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-partial">unverified, to be reviewed</span><span class="envar-cov-extent">partial coverage (old verdict)</span></div>
-<div class="envar-cov-row envar-cov-where"><span class="k">where</span> I-ADOPT Constraint on the Property; DDI-CDI value-domain bounds</div>
-<div class="envar-cov-note">Plausible domain bounds are naturally an I-ADOPT Constraint on the property / a CDI value-domain restriction at the conceptual layer.</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>ValueAndConceptDescription.minimumValueInclusive</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Representations/ValueAndConceptDescription.html">DDI-CDI 1.0, ValueAndConceptDescription</a>, ValueAndConceptDescription, attributes</div>
+<div class="envar-cov-note">A value domain can state its minimum valid value. Missing: a validity bound, not a plausibility signal.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “The minimum valid value, inclusive or exclusive respectively”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, class--cdi:ValueAndConceptDescription</div>
+<div class="envar-cov-note">Lower bound of the valid value domain. Missing: CDIF bounds define validity, while the slot is a soft plausibility signal.</div>
 </div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
@@ -1119,10 +1208,17 @@
 </div>
 <details class="envar-cov-details">
 <summary>Evidence: 3 supporting, 3 not supporting</summary>
-<div class="envar-cov st-partial">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-partial">unverified, to be reviewed</span><span class="envar-cov-extent">partial coverage (old verdict)</span></div>
-<div class="envar-cov-row envar-cov-where"><span class="k">where</span> I-ADOPT Constraint on the Property; DDI-CDI value-domain bounds</div>
-<div class="envar-cov-note">Plausible domain bounds are naturally an I-ADOPT Constraint on the property / a CDI value-domain restriction at the conceptual layer.</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>ValueAndConceptDescription.maximumValueInclusive</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Representations/ValueAndConceptDescription.html">DDI-CDI 1.0, ValueAndConceptDescription</a>, ValueAndConceptDescription, attributes</div>
+<div class="envar-cov-note">A value domain can state its maximum valid value. Missing: a validity bound, not a plausibility signal.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “The maximum valid value, inclusive or exclusive respectively”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, class--cdi:ValueAndConceptDescription</div>
+<div class="envar-cov-note">Upper bound of the valid value domain. Missing: CDIF bounds define validity, while the slot is a soft plausibility signal.</div>
 </div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>

@@ -371,7 +371,25 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<summary>Evidence: 6 supporting, 0 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>CatalogDetails.title</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/CatalogDetails.html">DDI-CDI 1.0, CatalogDetails</a>, CatalogDetails, attributes</div>
+<div class="envar-cov-note">The full authoritative title of a catalog entry, which a DataSet can carry.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “should be sufficient to uniquely identify the resource for a human user.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/contentmodel.md">CDIF handbook, metadata/contentmodel.md</a>, Required / Title</div>
+<div class="envar-cov-note">Title of the described resource. Missing: CDIF titles the described resource, not its upstream source (a source named in prov:wasDerivedFrom can carry schema:name).</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “or CreativeWork objects with name and URL.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/coreSchemaImplementationNew.md">CDIF handbook, metadata/coreSchemaImplementationNew.md</a>, Provenance (input datasets)</div>
+<div class="envar-cov-note">An input dataset can carry a name. Missing: it is optional.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Identifies the original publisher and source dataset.”</div>
@@ -408,11 +426,6 @@
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Geomarker Data</div>
 <div class="envar-cov-note">The README says the weather data are downloaded from Daymet. Missing: the product is named as Daymet only, without its full name, and the name is not written to the output.</div>
 </div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-row envar-cov-where"><span class="k">where</span> DDI-CDI dataset-level description (conceptual layer)</div>
-<div class="envar-cov-note">Dataset identity sits above the DDI-CDI InstanceVariable layer CODATA scores; conceptual, excluded from instance-layer scoring.</div>
-</div>
 </details>
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
@@ -445,7 +458,25 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>InternationalRegistrationDataIdentifier.versionIdentifier</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/InternationalRegistrationDataIdentifier.html">DDI-CDI 1.0, InternationalRegistrationDataIdentifier</a>, InternationalRegistrationDataIdentifier</div>
+<div class="envar-cov-note">A registered object, a DataSet included, has a version identifier. Missing: it is the version of the registered object; a source product is only versioned this way if it is itself described in DDI-CDI.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>CatalogDetails.date</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/CatalogDetails.html">DDI-CDI 1.0, CatalogDetails</a>, CatalogDetails, attributes</div>
+<div class="envar-cov-note">A catalog entry has dates typed as Version, Publication and so on. Missing: a date, not a version label.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “If the resource is versioned, specify the label for this version.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/contentmodel.md">CDIF handbook, metadata/contentmodel.md</a>, Recommended / Version</div>
+<div class="envar-cov-note">Version label of the described resource. Missing: CDIF does not version the upstream source separately.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “The version notes identify it as a direct pull from the 2024 Census TIGER state data.”</div>
@@ -475,10 +506,6 @@
 <div class="envar-cov-row"><span class="k">quote</span> “IPUMS National Historical Geographic Information System: Version 15.0”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/census_block_group/f99207afc68e3f5824deb6e8cd5073ba2f0af23f/README.md">DeGAUSS census_block_group README.md (another container than the one of the heat example)</a>, References</div>
 <div class="envar-cov-note">The README of the `census_block_group` container names the version of its source. Missing: in the README only, not in the output.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">Product version is a discovery/lineage concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different concept</span></div>
@@ -567,7 +594,13 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 3 supporting, 3 not supporting</summary>
+<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>CatalogDetails.alternativeTitle</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/CatalogDetails.html">DDI-CDI 1.0, CatalogDetails</a>, CatalogDetails, attributes</div>
+<div class="envar-cov-note">An alternative title can be an abbreviation of the title. Missing: it is not a key into a registry.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “The organization and dataset segments use approved abbreviations”</div>
@@ -589,10 +622,6 @@
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
 <div class="envar-cov-note">There is no code for the source product. Closest: the container itself is called `daymet`.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A registry short code is a catalogue/discovery concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
@@ -624,7 +653,25 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 3 supporting, 3 not supporting</summary>
+<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>CatalogDetails.identifier</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/CatalogDetails.html">DDI-CDI 1.0, CatalogDetails</a>, CatalogDetails, attributes</div>
+<div class="envar-cov-note">The identifier of a catalog entry is an international identifier with its managing agency, for example a DOI.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “used to express a structured identifier when a plain resolvable URI does not make the identifier scheme or resolution process clear.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/datatypes.md">CDIF handbook, metadata/datatypes.md</a>, PropertyValue (identifier)</div>
+<div class="envar-cov-note">The example identifier is a DOI with scheme, value and URL. Missing: this identifies the described resource, not its source dataset.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Identify datasets that were inputs to the content of the described resource.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/coreSchemaImplementationNew.md">CDIF handbook, metadata/coreSchemaImplementationNew.md</a>, Provenance (input datasets)</div>
+<div class="envar-cov-note">Input datasets are given by URI; the example uses DOI URLs. Missing: a dedicated DOI field.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
 <div class="envar-cov-row"><span class="k">field</span> <code>data_SEDAC_population.doi</code></div>
@@ -649,10 +696,6 @@
 <div class="envar-cov-row"><span class="k">closest</span> </div>
 <div class="envar-cov-row"><span class="k">quote</span> “Connects a formally published resource to persistent or institutional records.”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.2.2, p. 10</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">Source-dataset DOI is a discovery/citation concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
@@ -690,7 +733,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>Population.timePeriodOfPopulation</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/Population.html">DDI-CDI 1.0, Population</a>, Population, attributes</div>
+<div class="envar-cov-note">A population has a time period, a date range. Missing: it is the period of the units described, not of a product; the catalog date is explicitly not the coverage period.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Calendar date or clock time interval using ISO 8601 encoding.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/discovery.md">CDIF handbook, metadata/discovery.md</a>, Calendar date / clock time interval</div>
+<div class="envar-cov-note">Temporal coverage as an ISO 8601 interval string, the same encoding as the slot. Missing: it covers the described resource, not the upstream product.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Temporal extent is the period covered by the resource and is recorded as a start date and”</div>
@@ -720,10 +775,6 @@
 <div class="envar-cov-row"><span class="k">quote</span> “over continental North America and Hawaii from 1980 and over Puerto Rico from 1950 through the end of the most recent full calendar year”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Background</div>
 <div class="envar-cov-note">The README gives the years the product covers. Missing: the end is relative (the most recent full year), and the coverage is not written to the output.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">Product temporal coverage is a discovery-layer concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
@@ -761,7 +812,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Universe with time and geography specified.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Conceptual/Population.html">DDI-CDI 1.0, Population</a>, Population, definition</div>
+<div class="envar-cov-note">A population is specified by its geography, in words (for example persons residing in Canada). Missing: it is the geography of the units, not the extent of a product.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “To specify location with place names.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/discovery.md">CDIF handbook, metadata/discovery.md</a>, Named place</div>
+<div class="envar-cov-note">Spatial extent given as place names. Missing: it covers the described resource, not the upstream product.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Spatial extent describes the geographic area covered by a resource”</div>
@@ -785,10 +848,6 @@
 <div class="envar-cov-row"><span class="k">quote</span> “produced on a 1 km x 1 km gridded surface over continental North America and Hawaii”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Background</div>
 <div class="envar-cov-note">The README gives the extent of the product: continental North America, Hawaii and Puerto Rico.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">Product spatial extent is a discovery-layer concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
@@ -823,7 +882,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<summary>Evidence: 6 supporting, 0 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>CatalogDetails.creator</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/CatalogDetails.html">DDI-CDI 1.0, CatalogDetails</a>, CatalogDetails, attributes</div>
+<div class="envar-cov-note">The creator of a catalog entry: the person, corporate body or agency responsible for its content. The publisher is a separate field.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “One or more parties (person or organisation) that have a role related to the origin of the resource, e.g., author or editor.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/contentmodel.md">CDIF handbook, metadata/contentmodel.md</a>, Recommended / Originators</div>
+<div class="envar-cov-note">Originators of the described resource, persons or organisations with identifiers. Missing: the producer of the upstream source.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Identifies the original publisher and source dataset.”</div>
@@ -866,10 +937,6 @@
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/census_block_group/f99207afc68e3f5824deb6e8cd5073ba2f0af23f/README.md">DeGAUSS census_block_group README.md (another container than the one of the heat example)</a>, Geomarker Data</div>
 <div class="envar-cov-note">The README of the `census_block_group` container says whom its source data were obtained from (the U.S. Census Bureau, and NHGIS for earlier years). Missing: only in other containers. For Daymet the README points to NASA Earthdata and the ORNL DAAC for data and documentation without naming a producer.</div>
 </div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">Producer institution is a discovery/attribution concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
-</div>
 </details>
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
@@ -896,7 +963,13 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>CatalogDetails.publisher</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/CatalogDetails.html">DDI-CDI 1.0, CatalogDetails</a>, CatalogDetails, attributes</div>
+<div class="envar-cov-note">A catalog entry has the parts of a citation: creator, title, publisher, dates and identifier. Missing: no formatted citation.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “any attribution or credit requirements that users must follow”</div>
@@ -928,10 +1001,6 @@
 <div class="envar-cov-row"><span class="k">field</span> <code>data_source.date_published</code></div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, backbone.data_source</div>
 </div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A formatted citation is a discovery/attribution concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
-</div>
 </details>
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
@@ -961,7 +1030,25 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 2 supporting, 4 not supporting</summary>
+<summary>Evidence: 3 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>LicenseInformation.licenseReference</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/LicenseInformation.html">DDI-CDI 1.0, LicenseInformation</a>, LicenseInformation, attributes</div>
+<div class="envar-cov-note">License information points to published license terms, such as a Creative Commons license. Missing: a reference, not an SPDX identifier.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “URL to license document or text explanation of restrictions on use.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/coreSchemaImplementationNew.md">CDIF handbook, metadata/coreSchemaImplementationNew.md</a>, Rights</div>
+<div class="envar-cov-note">Licence is mandatory (license or conditionsOfAccess). Missing: an SPDX identifier convention.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “For interoperability, it is recommended to use canonical IRIs of well-known licenses such as those defined by Creative Commons.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/dcat.md">CDIF handbook, metadata/dcat.md</a>, Rights (dcterms:license)</div>
+<div class="envar-cov-note">CDIF recommends canonical licence IRIs. Missing: SPDX identifiers, and the licence is that of the described resource.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Records licensing, redistribution, attribution, or other use conditions.”</div>
@@ -995,10 +1082,6 @@
 <div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
 <div class="envar-cov-note">No licence or terms of use of Daymet are passed on. Nothing close was found in the daymet README or entrypoint.R.</div>
 </div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">License is a discovery/rights concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
-</div>
 </details>
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
@@ -1028,7 +1111,25 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>Reference.location</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/Reference.html">DDI-CDI 1.0, Reference</a>, Reference, attributes</div>
+<div class="envar-cov-note">A reference to a resource outside the description has a location for retrieval and a URI. Missing: nothing says it is the landing page of the source product.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “This URL is generally expected to GET an HTML landing page about the resource.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/coreSchemaImplementationNew.md">CDIF handbook, metadata/coreSchemaImplementationNew.md</a>, Distribution / Landing page URL</div>
+<div class="envar-cov-note">Landing-page URL of the described resource. Missing: it belongs to the described resource, not the upstream source.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “In general, a resource should have only one landing page.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/dcat.md">CDIF handbook, metadata/dcat.md</a>, Distribution (dcat:landingPage)</div>
+<div class="envar-cov-note">DCAT landing page, distinct from the download URL. Missing: source vs described resource.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “Climatology Lab GridMet”</div>
@@ -1065,10 +1166,6 @@
 <div class="envar-cov-row"><span class="k">closest</span> </div>
 <div class="envar-cov-row"><span class="k">quote</span> “and where users can find the authoritative rights statement”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.2.2, p. 11</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">A source landing-page URL is a discovery concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
 </div>
 </details>
 <details class="envar-why">
@@ -1109,7 +1206,19 @@
 </div>
 </div>
 <details class="envar-cov-details">
-<summary>Evidence: 4 supporting, 2 not supporting</summary>
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>DataStore.dataStoreType</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/FormatDescription/DataStore.html">DDI-CDI 1.0, DataStore</a>, DataStore, attributes</div>
+<div class="envar-cov-note">The type of a data store: delimited file, fixed record length file, relational database and so on. Missing: it is the store of the described data, not of the source product, and no list for formats such as NetCDF.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “The Distribution object SHOULD include dcat:mediaType to specify the media type for the actual resource representation”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/dcat.md">CDIF handbook, metadata/dcat.md</a>, Distribution (dcat:downloadURL)</div>
+<div class="envar-cov-note">Each distribution states its media type. Missing: the format of the upstream source rather than the delivered file.</div>
+</div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
 <div class="envar-cov-row"><span class="k">quote</span> “State the broad type of resource and how the resource is encoded or stored.”</div>
@@ -1133,10 +1242,6 @@
 <div class="envar-cov-row"><span class="k">quote</span> “as NetCDF file(s) using the”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Geomarker Data</div>
 <div class="envar-cov-note">The README says the source data are downloaded as NetCDF files.</div>
-</div>
-<div class="envar-cov st-absent">
-<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified, to be reviewed</span><span class="envar-cov-extent">out of layer (old verdict)</span></div>
-<div class="envar-cov-note">Native shipping format is a packaging/discovery concern above the DDI-CDI InstanceVariable layer CODATA scores.</div>
 </div>
 <div class="envar-cov st-absent">
 <div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different concept</span></div>
