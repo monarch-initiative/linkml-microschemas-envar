@@ -145,7 +145,11 @@ slots:
       Where the 24-hour day window starts. **Mandatory.** Daymet =
       `local_midnight`; PRISM = `24h_ending_1200_GMT`; NARR / ERA5 sub-daily =
       `utc_midnight`. The single most-omitted slot in the literature and a
-      known source of cross-study disagreement.
+      known source of cross-study disagreement. The slot describes the days
+      of the values in the record. Daily values that a pipeline computed
+      itself from sub-daily source data have the window the pipeline used,
+      not one of the source product: ERA5 hourly temperature aggregated at
+      local midnight of each residence is `local_midnight`.
     examples:
     - value: local_midnight
       description: Daymet convention — day starts at local midnight.
@@ -374,7 +378,9 @@ enums:
       local_midnight:
         description: >-
           Day starts at local midnight at the target location. Daymet
-          convention.
+          convention. When the target is the residence of a person, each
+          subject has the window of the time zone of that residence, so the
+          window in UTC differs between subjects.
       utc_midnight:
         description: >-
           Day starts at 00:00 UTC. NARR / ERA5 sub-daily are computed against
