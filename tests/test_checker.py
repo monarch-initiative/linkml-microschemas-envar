@@ -211,8 +211,29 @@ def test_heat_metric_module_only_counts_when_present(checker):
     with_metric = checker.check({"derived_heat_metric": {"heat_metric_family": "heat_index"}})
     names = {s.name: s for s in with_metric.slots}
     assert "heat_metric_family" in names
-    # equation slots switch to Core in the derived-metric context
+    # equation slots switch to Core for the equation-based families
     assert names["equation_variant"].effective_tier == "core"
+
+
+@pytest.mark.parametrize("family", ["tmax", "tmin", "tmean", "land_surface_temperature"])
+def test_equation_slots_are_core_only_for_equation_families(checker, family):
+    """A metric that is not computed from an equation leaves the equation slots empty (#91)."""
+    record = yaml.safe_load((VALID_DIR / "EnvironmentalExposureRecord-tmax_core.yaml").read_text())
+    equation_slots = {"equation_variant", "equation_inputs", "equation_validity_range"}
+    record["derived_heat_metric"] = {
+        "heat_metric_family": family,
+        "indoor_outdoor": "outdoor",
+        "equation_variant_missing_reason": "not_applicable",
+    }
+    report = checker.check(record)
+    assert report.valid, report.validation_messages
+    assert not report.blocking
+    assert "equation_variant" in report.explained_null
+    # the reason does not stand in for the variant where the rule requires it
+    record["derived_heat_metric"]["heat_metric_family"] = "utci"
+    report = checker.check(record)
+    assert not report.valid
+    assert equation_slots <= set(report.blocking)
 
 
 def test_participant_coverage_is_not_grid_completeness(checker):
