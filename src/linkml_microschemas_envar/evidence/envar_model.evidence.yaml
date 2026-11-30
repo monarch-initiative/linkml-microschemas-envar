@@ -182,6 +182,111 @@ exposure_model_inputs:
       status: verified
     status: unverified
 
+exposure_model_spatial_detail_basis:
+  supported_by:
+  - source: chel
+    support:
+    - type: documentation
+      document: chel-documentation
+      locator: "§4.6.1"
+      snippet: >-
+        When within-tract heterogeneity is high, hex-level values approximate tract averages
+        rather than local micro-patterns.
+      match: partial
+      explanation: >-
+        CHEL says that a hexagon value is an average of tract values and does not show what
+        varies inside a tract (the value `finer_data_aggregated`). Missing: said once in prose
+        for the whole product, not a field, and nothing says what the tract values themselves
+        rest on.
+      status: verified
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: "§3.3.2"
+      snippet: >-
+        EPA indoor radon estimates were not spatially downscaled, and all hexes within a county
+        had the same value
+      match: partial
+      explanation: >-
+        For the radon zones the paper says that the hexagons carry the county value and no
+        detail below the county (the value `coarser_data_only`). Missing: one dataset, in the
+        paper, not a metadata field.
+      status: verified
+    - type: documentation
+      document: cher-metadata-overview
+      locator: "§2.2.3, p. 11"
+      snippet: County values aggregated to H3 cells
+      match: partial
+      explanation: >-
+        The lineage notes of a resource say how it was made from its parent, in the example
+        that county values were put on H3 cells. Missing: free text with no controlled value,
+        and nothing about the model behind a source.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaiadb-readme
+      locator: "Point Sources: Voronoi Cells and Nearest-Point Joins"
+      snippet: >-
+        as a new polygon table with the same attributes (the series of each monitor stays with
+        its cell)
+      match: partial
+      explanation: >-
+        The README of gaiaDB says that a source made with `backbone.create_voronoi_source` has
+        cells that each hold the values of one monitor (the value `coarser_data_only`).
+        Missing: only for this derived kind of source. The catalogue has no field that says
+        what the cell values of a raster or of a modelled dataset rest on.
+      status: verified
+  not_supported_by:
+  - source: amadeus
+    reason: not_recorded
+    explanation: >-
+      No help page or vignette says what the cell values of a downloaded product rest on.
+      Closest: the NARR vignette (another dataset than gridMET) remarks that the 32 km grid
+      shows little variation across H3 resolution 8 hexagons, which is about the cell size.
+    closest:
+    - type: documentation
+      document: amadeus-narr-vignette
+      snippet: >-
+        NARR is fairly coarse spatial resolution at ~32sq-km, so we don't see much spatial
+        variability
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: not_recorded
+    explanation: >-
+      No container README says what the cell values of its product rest on. The daymet README
+      gives the grid size only. The README of the `pm` container refers to the model
+      repository and the paper for the model.
+    closest:
+    - type: documentation
+      document: degauss-daymet-readme
+      locator: Background
+      snippet: produced on a 1 km x 1 km gridded surface over continental North America and Hawaii
+      status: verified
+    - type: documentation
+      document: degauss-pm-readme
+      locator: Geomarker Methods
+      snippet: More information on the development of the spatial model can be found at the
+      status: verified
+    status: unverified
+  - source: codata
+    reason: not_recorded
+    explanation: >-
+      Nothing in DDI-CDI, the CDIF handbook or I-ADOPT says what the cell values of a gridded
+      dataset rest on. Closest: the CDIF geography chapter asks for a description of how the
+      values are laid out in space (grid definition, precision, spacing).
+    closest:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Geography
+      snippet: >-
+        Say something about the spatial distribution and representation of values within a
+        dataset (e.g. grid definition, point-cloud, precision, spacing)
+      status: verified
+    status: unverified
+
 exposure_model_paper_doi:
   supported_by:
   - source: codata

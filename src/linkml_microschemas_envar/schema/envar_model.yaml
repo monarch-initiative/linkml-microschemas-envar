@@ -38,6 +38,7 @@ classes:
     slots:
     - exposure_model_type
     - exposure_model_inputs
+    - exposure_model_spatial_detail_basis
     - exposure_model_paper_doi
     - exposure_model_paper_doi_missing_reason
     - exposure_model_cross_validation_r2
@@ -124,6 +125,39 @@ slots:
         A model is only as good as what you feed it. This lists the raw
         ingredients — station readings, satellite images, other datasets —
         that went into cooking up the final numbers.
+  exposure_model_spatial_detail_basis:
+    title: Basis of Spatial Detail
+    range: SpatialDetailBasisEnum
+    description: >-
+      Where the differences between neighbouring cells of the source product
+      come from: an observation of each cell, finer data that were averaged,
+      or a model, and then the most detailed kind of information about the
+      cell that the model uses. The cell size says how fine the grid is; this
+      slot says whether the values carry information at that scale. PRISM at
+      800 m is `terrain`: a park and a car park in neighbouring cells with
+      the same terrain get nearly the same value. Read from the product
+      documentation, and the same for every record of a product. Left out
+      for station data, which have no cells.
+    examples:
+    - value: terrain
+      description: Daymet V4 (station observations and a digital elevation model)
+    see_also:
+    - https://doi.org/10.1007/s40572-026-00553-7
+
+    annotations:
+      tier: optional
+      justification: >-
+        Two products with the same cell size can differ in whether their
+        values follow the land surface at that scale. Gause et al. 2026 report
+        that interpolation products without land surface inputs understate
+        temperature differences within cities. Without this slot a consumer
+        has to read the methods paper of each product to find out.
+      explanation: >-
+        A map with small tiles is not always a detailed map. If the values
+        were spread out from a few weather stations, tiles next to each other
+        get nearly the same number, even when one is a park and the other a
+        car park. This field says where the differences between tiles come
+        from.
   exposure_model_paper_doi:
     title: Methods Paper DOI
     range: string
@@ -345,6 +379,63 @@ enums:
         description: Derived analytically from other variables via an equation.
       satellite_retrieval:
         description: Satellite-based retrieval algorithm.
+
+  SpatialDetailBasisEnum:
+    title: Basis of Spatial Detail
+    description: >-
+      Where the differences between neighbouring cells of a product come from.
+      For a modelled product the value names the most detailed kind of
+      information about the cell that the model uses, in the order
+      `urban_form`, `land_cover`, `terrain`, `coarser_data_only`. For a blend
+      of products, the component that gives the spatial pattern counts.
+    permissible_values:
+      cell_observation:
+        description: >-
+          Each cell holds an observation of that cell, such as a satellite
+          pixel (MODIS land surface temperature at 1 km).
+        see_also:
+        - https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod11a1-061
+      finer_data_aggregated:
+        description: >-
+          Each cell summarises data of finer resolution, so the variation
+          inside a cell was in the input and is averaged out (CHEL: census
+          tract values on H3 resolution 3 hexagons).
+        see_also:
+        - https://github.com/cladteam/CHEL/blob/main/Documentation.md
+      urban_form:
+        description: >-
+          Modelled with building or street geometry: an urban canopy scheme in
+          a numerical model (WRF with UCM, BEP or BEM) or covariates such as
+          building height.
+        see_also:
+        - https://www2.mmm.ucar.edu/wrf/users/wrf_users_guide/build/html/physics.html
+      land_cover:
+        description: >-
+          Modelled with the land cover, land use, vegetation or imperviousness
+          of the cell and no building geometry: as covariates (Di et al. 2019
+          PM2.5) or through the land surface scheme of a numerical weather
+          model or reanalysis (HRRR, ERA5, ERA5-Land).
+        see_also:
+        - https://doi.org/10.1016/j.envint.2019.104909
+        - https://doi.org/10.5194/gmd-18-9237-2025
+        - https://doi.org/10.5194/essd-13-4349-2021
+      terrain:
+        description: >-
+          Interpolated or downscaled with elevation or other terrain
+          covariates and no land cover (Daymet, PRISM; gridMET takes its
+          spatial pattern from PRISM).
+        see_also:
+        - https://daymet.ornl.gov/overview
+        - https://prism.oregonstate.edu/documents/PRISM_datasets.pdf
+        - https://www.climatologylab.org/gridmet.html
+      coarser_data_only:
+        description: >-
+          No information about the cell: values are interpolated from
+          stations, or interpolated or copied from coarser cells or areas, by
+          distance or overlap alone (C-HER: the county radon zone on every H3
+          resolution 8 hexagon of the county).
+        see_also:
+        - https://arxiv.org/abs/2511.03750
 
   BiasCorrectionAppliedEnum:
     title: Bias Correction Method
