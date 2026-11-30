@@ -325,7 +325,7 @@
 <p><span class="envar-classname">VariableIdentity</span></p>
 <p class="envar-lead">The identity and semantics of an environmental exposure variable — what physical quantity is being captured, in what units, and how it binds to community vocabularies. One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">18 fields</span>
+<p><span class="envar-metachip">19 fields</span>
 <span class="envar-metachip">5 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/VariableIdentity">envar:class/VariableIdentity</a></span></p>
 </div>
@@ -828,7 +828,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Recommended</span>
 <span class="envar-groupnote">Strongly encouraged</span>
-<span class="envar-groupcount">6 fields</span>
+<span class="envar-groupcount">7 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card recommended">
@@ -1117,6 +1117,111 @@
 </div>
 <div class="envar-whyblock">
 <p><strong>See also:</strong> <a href="https://athena.ohdsi.org/">https://athena.ohdsi.org/</a></p>
+</div>
+</details>
+</div>
+<div class="envar-card recommended">
+<div class="envar-cardhead"><span class="envar-cardtitle">Spatial Extensivity</span><span class="envar-cardbadges"><span class="envar-tierbadge recommended">recommended</span></span></div>
+<div class="envar-cardmeta">
+<p><code>spatial_extensivity</code> · range <a href="../../enums/SpatialExtensivityEnum/">SpatialExtensivityEnum</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Some numbers add up when areas are merged (people, tonnes emitted), some do not (temperature, concentration), and some are labels (forest, water). This says which kind the variable is.</p>
+</div>
+<div class="envar-desc">
+<p>Whether the variable, as stored in the companion data file, is intensive, extensive or categorical with respect to area. This fixes which spatial aggregations make sense: an intensive variable is averaged, an extensive one is summed, a categorical one is given as the share of each class. The slot is about area only: a daily precipitation total in mm is intensive here, although it adds up over time.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>intensive</code> — <span class="egdesc">Daymet Tmax and ACAG PM2.5 concentration</span></p>
+</div>
+<div class="envar-eg">
+<p><code>extensive</code> — <span class="egdesc">population count per census tract</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="The value does not depend on the size of the area, e.g. temperature, concentration, population density, a rate or a percentage. Over a larger area it is averaged. In sf: spatially intensive, the mean is preserved."><code>intensive</code> <span class="vdesc">The value does not depend on the size of the area, e</span></span>
+<span class="envar-value" title="The value grows with the size of the area, e.g. population count, emitted mass, road length. Over a larger area it is summed. In sf: spatially extensive, the sum is preserved."><code>extensive</code> <span class="vdesc">The value grows with the size of the area, e</span></span>
+<span class="envar-value" title="The value names a class, e.g. forest or open water in NLCD. It is neither summed nor averaged. tobler returns the share of the area that each class covers."><code>categorical</code> <span class="vdesc">The value names a class, e</span></span>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “It offers intensive, extensive, and categorical options for interpolating”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://arxiv.org/pdf/2511.03750v1">Hanson et al., Centralized Health and Exposomic Resource (C-HER): Analytic and AI-Ready Data for External Exposomic Research (arXiv:2511.03750)</a>, Supplement 1</div>
+<div class="envar-cov-note">The paper names the three kinds as the options of the areal interpolation tool (Tobler) tried for the conversion to H3. Missing: the kind is a choice in the pipeline, not a field of a resource.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">argument</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “counts, averages, and per-capita values are structurally similar but require different H3 conversion strategies.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://arxiv.org/pdf/2511.03750v1">Hanson et al., Centralized Health and Exposomic Resource (C-HER): Analytic and AI-Ready Data for External Exposomic Research (arXiv:2511.03750)</a>, Supplement 1</div>
+<div class="envar-cov-note">The paper says a conversion has to know which of these a variable is.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “CHEL uses the simplest transparent operator that is consistent with the semantics of each variable.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §3.10</div>
+<div class="envar-cov-note">§3.10 sorts variables by what the aggregation has to preserve: mean intensity (modeled concentration, prevalence) or totals (population counts). Missing: stated in the text per group of variables, not as a field per variable; categorical variables are not named.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “For variables representing totals (e.g., population), aggregation must approximate conservation.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §4.3.1</div>
+<div class="envar-cov-note">Totals are a kind of variable with a validation rule of their own. Missing: no field says which variables are totals.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Populated from the variable_source record when the variable is categorical.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/GIS/636ed0d5958e6450f0a027dc6097f7ca81a61675/inst/csv/Gaia_Field_Level.csv">OHDSI/GIS inst/csv/Gaia_Field_Level.csv (field-level documentation of the Gaia tables)</a>, external_exposure.value_as_concept_id</div>
+<div class="envar-cov-note">A categorical variable gets its value in `value_as_concept_id`, a numeric one in `value_as_number`. Missing: nothing tells an intensive numeric variable from an extensive one.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “categorical rasters: one row per class present in the buffer”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/README.md">gaiaDB README.md</a>, Raster Sources</div>
+<div class="envar-cov-note">The raster join of gaiaDB has a method of its own for categorical rasters (`class_fraction`). Missing: the caller picks the method, the catalogue does not say that a raster is categorical, and there is no method that sums.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Köppen-Geiger outputs are categorical climate classes, so treat the raster values as class codes instead of a continuous climate surface.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/vignettes/koppen_workflow.Rmd">amadeus vignettes/koppen_workflow.Rmd</a>, Available inputs and data availability</div>
+<div class="envar-cov-note">The vignette of another dataset (Köppen-Geiger) says that its values are categorical. Missing: said in the text for one dataset, not recorded with the output, and intensive and extensive variables are not told apart. The list for version 3 has "Being explicit about `intensive` vs `extensive` variable calculations" (NIEHS/amadeus#249).</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>ValueAndConceptDescription.classificationLevel</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/Representations/ValueAndConceptDescription.html">DDI-CDI 1.0, ValueAndConceptDescription</a>, ValueAndConceptDescription, attributes</div>
+<div class="envar-cov-note">The level of measurement of a value domain (nominal, ordinal, interval, ratio, continuous) tells a categorical variable from a numeric one. Missing: whether a numeric variable is intensive or extensive. Nothing on that was found in DDI-CDI, the CDIF handbook or I-ADOPT.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “The measurement/relationship type of the representation: nominal, ordinal, interval, ratio, or continuous.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/datadescriptionprofile.md">CDIF handbook, data_description/datadescriptionprofile.md</a>, cdi:classificationLevel</div>
+<div class="envar-cov-note">CDIF takes over the level of measurement. Missing: intensive or extensive.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">No field says the kind of a variable. It follows from what each container returns: an average within a buffer (`greenspace`) or a length within a buffer (`roads`). Closest: the column descriptions in the two READMEs.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “average enhanced vegetation index within a 500 meter buffer radius”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/greenspace/77faceef327081f09d09a02264bb13d77b66601d/README.md">DeGAUSS greenspace README.md (another container than the one of the heat example)</a>, Using</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “length (meters) of S1100 roads within a 400 m buffer”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/roads/b843cbd32ac1cbf05274cff3529c846adf36aadb/README.md">DeGAUSS roads README.md (another container than the one of the heat example)</a>, Using</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>The mean of a population count over a buffer and the sum of a concentration are numbers without meaning. Without the kind of the variable, a consumer cannot tell whether the aggregation in the record fits it.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods">https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods</a></p>
 </div>
 </details>
 </div>
@@ -1547,6 +1652,13 @@
 <td>The data type of the stored exposure value</td>
 </tr>
 <tr>
+<td><strong>Spatial Extensivity</strong></td>
+<td><code>spatial_extensivity</code></td>
+<td>recommended</td>
+<td>0..1 <br/> <a href="../../enums/SpatialExtensivityEnum/">SpatialExtensivityEnum</a></td>
+<td>Whether the variable, as stored in the companion data file, is intensive, ext...</td>
+</tr>
+<tr>
 <td><strong>Plausible Minimum Value</strong></td>
 <td><code>value_range_plausible_min</code></td>
 <td>recommended</td>
@@ -1625,6 +1737,17 @@
       VariableIdentity : native_value_offset
 
       VariableIdentity : native_value_scale_factor
+
+      VariableIdentity : spatial_extensivity
+
+
+
+
+
+        VariableIdentity --&gt; "0..1" SpatialExtensivityEnum : spatial_extensivity
+        click SpatialExtensivityEnum href "../../enums/SpatialExtensivityEnum/"
+
+
 
       VariableIdentity : standard_name
 
@@ -2253,6 +2376,41 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VariableIdentity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataTypeEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">spatial_extensivity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_extensivity</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recommended</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The mean of a population count over a buffer and the sum of a concentration</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">are numbers without meaning. Without the kind of the variable, a consumer</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">cannot tell whether the aggregation in the record fits it.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Some numbers add up when areas are merged (people, tonnes emitted),</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">some do not (temperature, concentration), and some are labels (forest, water).</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">This says which kind the variable is.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Whether</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">variable,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">stored</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">companion</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">file,</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">intensive,</span>
+<span class="w">      </span><span class="s">extensive</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">categorical</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">respect</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">area.</span><span class="nv"> </span><span class="s">This</span><span class="nv"> </span><span class="s">fixes</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">spatial</span><span class="nv"> </span><span class="s">aggregations</span>
+<span class="w">      </span><span class="s">make</span><span class="nv"> </span><span class="s">sense:</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">intensive</span><span class="nv"> </span><span class="s">variable</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">averaged,</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">extensive</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">summed,</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">categorical</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">share</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">class.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">area</span>
+<span class="w">      </span><span class="s">only:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">precipitation</span><span class="nv"> </span><span class="s">total</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">mm</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">intensive</span><span class="nv"> </span><span class="s">here,</span><span class="nv"> </span><span class="s">although</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">adds</span>
+<span class="w">      </span><span class="s">up</span><span class="nv"> </span><span class="s">over</span><span class="nv"> </span><span class="s">time.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Spatial Extensivity</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">intensive</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Daymet Tmax and ACAG PM2.5 concentration</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extensive</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population count per census tract</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VariableIdentity</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VariableIdentity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialExtensivityEnum</span>
 <span class="w">  </span><span class="nt">value_range_plausible_min</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value_range_plausible_min</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>

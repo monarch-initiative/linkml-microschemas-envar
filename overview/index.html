@@ -722,6 +722,13 @@ name and value type in small print), then four columns:</p>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
+<td><strong>Spatial Extensivity</strong><br><small><code>spatial_extensivity</code> · <a href="#spatial-extensivity">Spatial Extensivity</a> value</small></td>
+<td>Whether the variable, as stored in the companion data file, is intensive, extensive or categorical with respect to area. This fixes which spatial aggregations make sense: an intensive variable is averaged, an extensive one is summed, a categorical one is given as the share of each class. The slot is about area only: a daily precipitation total in mm is intensive here, although it adds up over time.<br>💡 <em>Some numbers add up when areas are merged (people, tonnes emitted), some do not (temperature, concentration), and some are labels (forest, water). This says which kind the variable is.</em><br>↗ <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods">CF cell_methods</a></td>
+<td>The mean of a population count over a buffer and the sum of a concentration are numbers without meaning. Without the kind of the variable, a consumer cannot tell whether the aggregation in the record fits it.</td>
+<td><code>intensive</code> — Daymet Tmax and ACAG PM2.5 concentration<br><code>extensive</code> — population count per census tract</td>
+<td>🟨 Recommended</td>
+</tr>
+<tr>
 <td><strong>Plausible Minimum Value</strong><br><small><code>value_range_plausible_min</code> · number</small></td>
 <td>Physical / domain lower bound for plausible values (e.g. -50 °C for ambient Tmax). Not a hard validation bound; sanity-check signal.<br>💡 <em>The lowest value that would still make physical sense — for example -50 °C for outdoor air temperature. Anything below it is probably an error; this is a warning signal, not a hard rule.</em></td>
 <td>Gives automated quality checks a sanity band: without it, unit mix-ups and corrupted values (e.g. a Tmax of 350 from unconverted Kelvin) pass silently into downstream analyses.</td>
@@ -734,6 +741,31 @@ name and value type in small print), then four columns:</p>
 <td>Together with the plausible minimum, this gives automated quality checks a sanity band: without it, unit mix-ups and corrupted values slip silently past validation into exposure analyses.</td>
 <td><code>60</code> — plausible upper bound for ambient Tmax in °C</td>
 <td>🟨 Recommended</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spatial-extensivity">Spatial Extensivity<a class="headerlink" href="#spatial-extensivity" title="Permanent link">¶</a></h3>
+<p>How the value of a variable relates to the size of the area it describes. The three kinds are the ones areal interpolation tools ask for: sf <code>st_interpolate_aw</code> (argument <code>extensive</code>) and tobler <code>area_interpolate</code> (<code>extensive_variables</code>, <code>intensive_variables</code>, <code>categorical_variables</code>).</p>
+<p><strong>Standards &amp; references:</strong> <a href="https://r-spatial.github.io/sf/reference/interpolate_aw.html">r-spatial.github.io</a> · <a href="https://pysal.org/tobler/stable/generated/tobler.area_weighted.area_interpolate.html">pysal.org</a></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>intensive</strong></td>
+<td>The value does not depend on the size of the area, e.g. temperature, concentration, population density, a rate or a percentage. Over a larger area it is averaged. In sf: spatially intensive, the mean is preserved.</td>
+</tr>
+<tr>
+<td><strong>extensive</strong></td>
+<td>The value grows with the size of the area, e.g. population count, emitted mass, road length. Over a larger area it is summed. In sf: spatially extensive, the sum is preserved.</td>
+</tr>
+<tr>
+<td><strong>categorical</strong></td>
+<td>The value names a class, e.g. forest or open water in NLCD. It is neither summed nor averaged. tobler returns the share of the area that each class covers.</td>
 </tr>
 </tbody>
 </table>

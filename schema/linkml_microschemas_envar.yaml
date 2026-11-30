@@ -464,6 +464,33 @@ enums:
         text: not_evaluated
         description: Nobody has searched the target vocabulary for this variable yet,
           so it is not known whether a concept exists. HEW Catalog Data Model `not_evaluated`.
+  SpatialExtensivityEnum:
+    name: SpatialExtensivityEnum
+    description: 'How the value of a variable relates to the size of the area it describes.
+      The three kinds are the ones areal interpolation tools ask for: sf `st_interpolate_aw`
+      (argument `extensive`) and tobler `area_interpolate` (`extensive_variables`,
+      `intensive_variables`, `categorical_variables`).'
+    title: Spatial Extensivity
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://r-spatial.github.io/sf/reference/interpolate_aw.html
+    - https://pysal.org/tobler/stable/generated/tobler.area_weighted.area_interpolate.html
+    permissible_values:
+      intensive:
+        text: intensive
+        description: 'The value does not depend on the size of the area, e.g. temperature,
+          concentration, population density, a rate or a percentage. Over a larger
+          area it is averaged. In sf: spatially intensive, the mean is preserved.'
+      extensive:
+        text: extensive
+        description: 'The value grows with the size of the area, e.g. population count,
+          emitted mass, road length. Over a larger area it is summed. In sf: spatially
+          extensive, the sum is preserved.'
+      categorical:
+        text: categorical
+        description: The value names a class, e.g. forest or open water in NLCD. It
+          is neither summed nor averaged. tobler returns the share of the area that
+          each class covers.
   TableOrientationEnum:
     name: TableOrientationEnum
     description: How variables map onto columns in the companion data file.
@@ -2201,6 +2228,40 @@ slots:
     domain_of:
     - VariableIdentity
     range: DataTypeEnum
+  spatial_extensivity:
+    name: spatial_extensivity
+    annotations:
+      tier:
+        tag: tier
+        value: recommended
+      justification:
+        tag: justification
+        value: The mean of a population count over a buffer and the sum of a concentration
+          are numbers without meaning. Without the kind of the variable, a consumer
+          cannot tell whether the aggregation in the record fits it.
+      explanation:
+        tag: explanation
+        value: Some numbers add up when areas are merged (people, tonnes emitted),
+          some do not (temperature, concentration), and some are labels (forest, water).
+          This says which kind the variable is.
+    description: 'Whether the variable, as stored in the companion data file, is intensive,
+      extensive or categorical with respect to area. This fixes which spatial aggregations
+      make sense: an intensive variable is averaged, an extensive one is summed, a
+      categorical one is given as the share of each class. The slot is about area
+      only: a daily precipitation total in mm is intensive here, although it adds
+      up over time.'
+    title: Spatial Extensivity
+    examples:
+    - value: intensive
+      description: Daymet Tmax and ACAG PM2.5 concentration
+    - value: extensive
+      description: population count per census tract
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods
+    domain_of:
+    - VariableIdentity
+    range: SpatialExtensivityEnum
   value_range_plausible_min:
     name: value_range_plausible_min
     annotations:
@@ -8035,6 +8096,7 @@ classes:
     - concept_status
     - concept_mappings
     - value_data_type
+    - spatial_extensivity
     - value_range_plausible_min
     - value_range_plausible_max
     slot_usage:
@@ -8622,6 +8684,41 @@ classes:
         - VariableIdentity
         range: DataTypeEnum
         required: true
+      spatial_extensivity:
+        name: spatial_extensivity
+        annotations:
+          tier:
+            tag: tier
+            value: recommended
+          justification:
+            tag: justification
+            value: The mean of a population count over a buffer and the sum of a concentration
+              are numbers without meaning. Without the kind of the variable, a consumer
+              cannot tell whether the aggregation in the record fits it.
+          explanation:
+            tag: explanation
+            value: Some numbers add up when areas are merged (people, tonnes emitted),
+              some do not (temperature, concentration), and some are labels (forest,
+              water). This says which kind the variable is.
+        description: 'Whether the variable, as stored in the companion data file,
+          is intensive, extensive or categorical with respect to area. This fixes
+          which spatial aggregations make sense: an intensive variable is averaged,
+          an extensive one is summed, a categorical one is given as the share of each
+          class. The slot is about area only: a daily precipitation total in mm is
+          intensive here, although it adds up over time.'
+        title: Spatial Extensivity
+        examples:
+        - value: intensive
+          description: Daymet Tmax and ACAG PM2.5 concentration
+        - value: extensive
+          description: population count per census tract
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods
+        owner: VariableIdentity
+        domain_of:
+        - VariableIdentity
+        range: SpatialExtensivityEnum
       value_range_plausible_min:
         name: value_range_plausible_min
         annotations:
