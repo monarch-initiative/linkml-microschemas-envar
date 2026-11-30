@@ -910,3 +910,78 @@ source_native_format:
       snippet: "Input | Native Geometry | Role in CHEL | Source Link"
       status: verified
     status: unverified
+
+source_known_discontinuities:
+  supported_by:
+  - source: codata
+    support:
+    - type: documentation
+      document: ddi-cdi-revision
+      locator: Revision, definition
+      snippet: Algorithm applied to produce a revised datum.
+      match: partial
+      explanation: >-
+        In a dimensional data set a datum can point to the revision that produced it
+        (`RevisableDatum correspondsTo Revision`), so the corrected part of a series is marked
+        value by value. Missing: a change of convention, instrument or input from a date on,
+        which revises no value; only for dimensional data.
+      status: verified
+  - source: amadeus
+    support:
+    - type: documentation
+      document: amadeus-download-merra2
+      locator: Details
+      snippet: Published stream and revision prefixes are retained
+      match: partial
+      explanation: >-
+        The MERRA-2 download keeps the run identifier at the start of each file name as
+        published (`MERRA2_` and three digits), which gives the production stream and the
+        reprocessing version of each date. Missing: only for MERRA-2 and only in file names;
+        the dates at which the streams change and what a reprocessing changed are not stated.
+      status: verified
+  - source: chel
+    support:
+    - type: documentation
+      document: chel-documentation
+      locator: "§5.4"
+      snippet: Differences may reflect updated modeling at the source dataset level.
+      match: partial
+      explanation: >-
+        CHEL warns that a difference between its 2022 and 2024 releases can come from a
+        change of method in a source and not from the environment (§5.3.1 lists the kinds of
+        change for EJI). Missing: prose for the two releases as a whole; which input changed
+        what, and from when, is not listed.
+      status: verified
+  not_supported_by:
+  - source: cher
+    reason: different_granularity
+    explanation: >-
+      A version note says what a new version of a C-HER resource corrected. That is about the
+      resource as a whole. Dated changes inside the series of a source have no field.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, Table 2.1, p. 6
+      snippet: Distinguishes otherwise identical resources and explains the change.
+      status: verified
+    status: unverified
+  - source: omop_gaia
+    reason: not_recorded
+    explanation: >-
+      Neither gaiaDB nor the catalogue has a field for dated changes in a source record, and
+      none was found in the entries of the catalogue. Closest: the date a data source was last
+      modified (`data_source.date_modified`), without what changed or for which part of the
+      period.
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: backbone.data_source
+      source_slot: data_source.date_modified
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: not_recorded
+    explanation: >-
+      No README or output names a dated change in a source record. Nothing close was found in
+      the READMEs of the daymet, narr, pm, habre_pm, schwartz, greenspace and nlcd containers.
+    status: unverified
