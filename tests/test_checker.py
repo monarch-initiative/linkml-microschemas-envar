@@ -152,6 +152,16 @@ def test_declared_native_units_require_conversion_formula(checker):
     assert "unit_conversion_formula" not in checker.check(undeclared).blocking
 
 
+def test_vertical_level_requires_its_type(checker):
+    """A level makes its type Core (#76); without a level the type is not asked for."""
+    report = checker.check({"spatial_reference": {"vertical_level": 850}})
+    assert "vertical_level_type" in report.blocking
+    assert any("'vertical_level_type' is a required property" in m for m in report.validation_messages)
+    typed = checker.check({"spatial_reference": {"vertical_level": 850, "vertical_level_type": "pressure"}})
+    assert not any("vertical_level" in m for m in typed.validation_messages)
+    assert "vertical_level_type" not in checker.check({"spatial_reference": {}}).blocking
+
+
 def test_cf_cell_methods_core_only_for_cf_products(checker):
     """A CF:-prefixed standard_name makes cf_cell_methods Core; ENVAR does not."""
     cf_product = {"variable_identity": {"standard_name": "CF:air_temperature"}}
