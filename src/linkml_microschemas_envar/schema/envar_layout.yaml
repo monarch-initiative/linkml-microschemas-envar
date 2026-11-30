@@ -51,6 +51,7 @@ classes:
     - null_semantics_column
     - null_semantics_column_missing_reason
     - value_status_column
+    - vertical_level_column
     slot_usage:
       table_orientation:
         required: true
@@ -433,6 +434,33 @@ slots:
         Some values are published fast and checked later. This names the
         column that says, for each value, whether it is still preliminary,
         has been checked, is a forecast, or has been replaced.
+  vertical_level_column:
+    title: Vertical Level Column
+    range: string
+    description: >-
+      Name of the column that holds the vertical level of each row, for files
+      with values at several levels, e.g. `level` in an amadeus NARR extract
+      with one row per location, date and pressure level. The column holds
+      numbers in the unit that `SpatialReference.vertical_level_type` fixes,
+      and the type is mandatory when this column is given. Leave
+      `SpatialReference.vertical_level` empty if the record describes the rows
+      of all levels. If it is given as well, the record describes only the
+      rows of that level.
+    examples:
+    - value: level
+      description: amadeus `calculate_narr` output for a pressure level variable
+    see_also:
+    - https://niehs.github.io/amadeus/reference/calculate_narr.html
+    annotations:
+      tier: optional
+      justification: >-
+        Without the column, a file with several levels needs one record per
+        level, and the only slots that can select the rows of one level are
+        `variable_column` and `variable_key`, which then cannot name the
+        variable.
+      explanation: >-
+        Some files give the same measurement at several heights, one row per
+        height. This names the column that says which height each row is for.
 
 #────────────────────────────────────────────────────────────────
 # ENUMS

@@ -624,3 +624,91 @@ value_status_column:
       No column says the status of a value. Nothing close was found in the daymet README and
       output or the pm README.
     status: unverified
+
+vertical_level_column:
+  supported_by:
+  - source: amadeus
+    support:
+    - type: documentation
+      document: amadeus-calculate-narr
+      locator: Description
+      snippet: date, vertical pressure level, and meteorological variable
+      match: full
+      explanation: >-
+        For NARR pressure level variables the result has one row per location, date and
+        level, with the level in a column of its own. The help pages of `calculate_merra2`
+        and `calculate_geos` describe the same column.
+      status: verified
+    - type: schema
+      document: amadeus-utils-calculate
+      locator: calc_worker
+      source_slot: calc_worker.level
+      match: full
+      explanation: >-
+        `calc_worker` takes the level from the layer name and writes it to a column named
+        `level`, between `time` and the value column.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Dimension component
+      snippet: Role given to a represented variable that acts as a coordinate axis in a multidimensional
+        structure.
+      match: partial
+      explanation: >-
+        A level column is a coordinate axis of the values, which a dimension component
+        marks. Missing: only in a dimensional data structure, and nothing says that the
+        axis is the vertical one.
+      status: verified
+    - type: output
+      document: cdif-example-buoy
+      locator: schema:variableMeasured
+      field: schema:name
+      value: depth
+      match: partial
+      explanation: >-
+        In the buoy example the depth of each value is a variable of the dataset next to
+        the measured ones. Missing: no property marks it as the level of the other
+        variables; that follows from the CF attributes of the source file only.
+      status: verified
+  not_supported_by:
+  - source: cher
+    reason: not_recorded
+    explanation: >-
+      The column tags that locate a row cover the geographic unit and the time. No tag marks
+      a column as the vertical level of a value. Closest: the Spatial - Primary tag.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.3.2, p. 13
+      snippet: Most specific spatial identifier used to locate the record.
+      status: verified
+    status: unverified
+  - source: omop_gaia
+    reason: not_recorded
+    explanation: >-
+      `external_exposure` and the attribute tables have fixed columns for place, time and
+      value and none for a vertical level. A level can only be part of the variable name.
+      Closest: the variable name of an ERA5 temperature raster in gaiaCatalog.
+    closest:
+    - type: output
+      document: gaiacatalog-era5-jsonld
+      locator: variableMeasured
+      field: name
+      value: 2m_temperature
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: different_granularity
+    explanation: >-
+      The narr container returns one column per variable and height (`air.2m`, `uwnd.10m`),
+      so the level is given per column, in its name, and no column holds it per row.
+      Closest: the column definitions in the narr README.
+    closest:
+    - type: documentation
+      document: degauss-narr-readme
+      locator: Using
+      snippet: air temperature at 2m
+      status: verified
+    status: unverified

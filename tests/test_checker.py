@@ -162,6 +162,16 @@ def test_vertical_level_requires_its_type(checker):
     assert "vertical_level_type" not in checker.check({"spatial_reference": {}}).blocking
 
 
+def test_vertical_level_column_requires_the_level_type(checker):
+    """A level column in data_layout makes the type Core across classes (#105)."""
+    column = {"data_layout": {"vertical_level_column": "level"}}
+    report = checker.check(column)
+    assert "vertical_level_type" in report.blocking
+    assert not any("vertical_level_column" in m for m in report.validation_messages)
+    typed = {**column, "spatial_reference": {"vertical_level_type": "pressure"}}
+    assert "vertical_level_type" not in checker.check(typed).blocking
+
+
 def test_cf_cell_methods_core_only_for_cf_products(checker):
     """A CF:-prefixed standard_name makes cf_cell_methods Core; ENVAR does not."""
     cf_product = {"variable_identity": {"standard_name": "CF:air_temperature"}}

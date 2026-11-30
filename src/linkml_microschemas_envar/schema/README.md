@@ -145,7 +145,7 @@ order inside the slot definition:
      machine-read by the completeness checker (SPEC.md §3).
    - `tier_context` — only on the few `conditionally_core` slots whose
      context is *not* encoded in the schema itself: the cross-class
-     context evaluated in the checker's `RESIDUAL_CONTEXT_PREDICATES`, and
+     contexts evaluated in the checker's `RESIDUAL_CONTEXT_PREDICATES`, and
      the not-machine-decidable case (`source_homogenisation_status`). All
      other conditionally-core contexts are LinkML class `rules` on the
      owning class (preconditions limited to `equals_string` /

@@ -555,7 +555,7 @@ slots:
       Kind of vertical coordinate `vertical_level` is given in. It also fixes
       the unit of the level: hPa for `pressure`, metres for
       `height_above_ground`, a layer number for `model_level`. Mandatory when
-      `vertical_level` is given.
+      `vertical_level` or `DataLayout.vertical_level_column` is given.
     examples:
     - value: height_above_ground
       description: Daymet tmax is the air temperature 2 m above the ground
@@ -566,6 +566,11 @@ slots:
 
     annotations:
       tier: conditionally_core
+      tier_context: >-
+        cross-module: also Core iff data_layout.vertical_level_column is
+        given. The column is in another class, so this is not expressible as
+        a class rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.
+        Core iff vertical_level is given is a class rule on SpatialReference.
       justification: >-
         A level number alone is ambiguous. MERRA-2 has a pressure level at
         50 hPa and a model layer number 50, at very different heights, so
@@ -582,7 +587,9 @@ slots:
       `vertical_level_type` fixes: 850 for the 850 hPa pressure level, 2 for
       air temperature 2 m above the ground, 72 for the lowest of 72 model
       layers. One level per record. Leave empty for values that belong to no
-      single level (column totals, precipitation, land cover).
+      single level (column totals, precipitation, land cover). A file with
+      rows at several levels names its level column in
+      `DataLayout.vertical_level_column`.
     examples:
     - value: "2"
       description: Daymet tmax, 2 m above the ground
