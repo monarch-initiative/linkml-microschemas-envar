@@ -143,6 +143,18 @@ def test_population_weighting_context_is_cross_module(checker):
     assert "population_weighting_source" not in checker.check(neither).blocking
 
 
+@pytest.mark.parametrize("unit", ["census_block_group", "census_tract", "zcta", "county"])
+def test_census_target_geography_requires_its_vintage(checker, unit):
+    """A census unit needs its boundary vintage; a point or a hexagon does not (#46)."""
+    census = {"spatial_reference": {"target_geography_type": unit}}
+    assert "target_geography_vintage" in checker.check(census).blocking
+    census["spatial_reference"]["target_geography_vintage"] = "2020"
+    assert "target_geography_vintage" not in checker.check(census).blocking
+    for other in ("point_residence", "h3_hex"):
+        report = checker.check({"spatial_reference": {"target_geography_type": other}})
+        assert "target_geography_vintage" not in report.blocking
+
+
 def test_declared_native_units_require_conversion_formula(checker):
     """Declaring native units (value_presence rule) makes the conversion
     formula Core; products with no conversion stay untouched."""
