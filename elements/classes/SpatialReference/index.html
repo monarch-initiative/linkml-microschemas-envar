@@ -325,7 +325,7 @@
 <p><span class="envar-classname">SpatialReference</span></p>
 <p class="envar-lead">Spatial provenance of an environmental exposure value: the native grid / footprint of the source product, the CRS, the geographic extent, the extraction rule that reduces the source to one value per <code>target_geography_type</code> unit, and that target geography type. One per record. No patient is involved: a field belongs here if it can be filled without a patient, and in <code>LinkageMethod</code> if it needs an address or a clinical date.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">12 fields</span>
+<p><span class="envar-metachip">14 fields</span>
 <span class="envar-metachip">4 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/SpatialReference">envar:class/SpatialReference</a></span></p>
 </div>
@@ -723,7 +723,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Conditionally core</span>
 <span class="envar-groupnote">Required in specific contexts</span>
-<span class="envar-groupcount">1 field</span>
+<span class="envar-groupcount">2 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card conditionally_core">
@@ -751,6 +751,99 @@
 </div>
 <div class="envar-whyblock">
 <p><strong>See also:</strong> <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html">https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html</a>, <a href="https://www.climatologylab.org/gridmet.html">https://www.climatologylab.org/gridmet.html</a></p>
+</div>
+</details>
+</div>
+<div class="envar-card conditionally_core">
+<div class="envar-cardhead"><span class="envar-cardtitle">Vertical Level Type</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span></span></div>
+<div class="envar-cardmeta">
+<p><code>vertical_level_type</code> · range <a href="../../enums/VerticalLevelTypeEnum/">VerticalLevelTypeEnum</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Height in the air can be counted in several ways: by air pressure, in metres above the ground, or by the layer number of a weather model. This field says which way of counting the level number uses.</p>
+</div>
+<div class="envar-desc">
+<p>Kind of vertical coordinate <code>vertical_level</code> is given in. It also fixes the unit of the level: hPa for <code>pressure</code>, metres for <code>height_above_ground</code>, a layer number for <code>model_level</code>. Mandatory when <code>vertical_level</code> is given.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>height_above_ground</code> — <span class="egdesc">Daymet tmax is the air temperature 2 m above the ground</span></p>
+</div>
+<div class="envar-eg">
+<p><code>pressure</code> — <span class="egdesc">NARR air temperature at 850 hPa</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="Pressure level in hPa (CF standard name `air_pressure`). NARR has 29 pressure levels from 1000 to 100 hPa, MERRA-2 has 42 and GEOS-CF 23."><code>pressure</code> <span class="vdesc">Pressure level in hPa (CF standard name `air_pressure`)</span></span>
+<span class="envar-value" title="Height above the ground in metres (CF standard name `height`). Daymet and NARR give air temperature at 2 m, NARR gives wind at 10 m."><code>height_above_ground</code> <span class="vdesc">Height above the ground in metres (CF standard name `height`)</span></span>
+<span 72."="" are="" class="envar-value" concentrations="" layer="" of="" surface"="" those="" title="Number of a model layer, counted the way the product counts it (CF standard name `model_level_number`). MERRA-2 and GEOS-CF have 72 layers and count from the top, so layer 72 is the one next to the ground; the GEOS-CF "><code>model_level</code> <span class="vdesc">Number of a model layer, counted the way the product counts it (CF standard n...</span></span>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 2 supporting, 4 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “monolevel or pressure level variable”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/narr_variable.Rd">amadeus man/narr_variable.Rd</a>, Description</div>
+<div class="envar-cov-note">amadeus sorts each NARR variable into monolevel or pressure level. Missing: used to choose the download folder and not written to the result, whose level column is described as a pressure level for NARR, MERRA-2 and GEOS-CF alike.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>download_hrrr.product</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/download_hrrr.Rd">amadeus man/download_hrrr.Rd</a>, arguments</div>
+<div class="envar-cov-note">The `product` argument of the HRRR download chooses between the files on pressure levels, on native model levels and of the 2D surface fields. Missing: an argument of the download of another dataset, not recorded with the values.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Some CRS are three-dimensional, including elevation.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/universals/univgeography.md">CDIF handbook, universals/univgeography.md</a>, Coordinate reference system</div>
+<div class="envar-cov-note">A three-dimensional CRS fixes the vertical axis together with the horizontal ones. Missing: pressure levels and model layers are not CRS axes, and no property names the kind of vertical coordinate.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">output, partial match</span></div>
+<div class="envar-cov-row"><span class="k">output</span> <code>schema:name</code> = <code>depth</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/examples/SDO-CDIF-OIH-BuoySeaSurfaceTemp.json">CDIF handbook, examples/SDO-CDIF-OIH-BuoySeaSurfaceTemp.json</a>, schema:variableMeasured</div>
+<div class="envar-cov-note">In the buoy example the vertical coordinate is a variable of its own, named depth, with the unit m and the attribute positive = down. Missing: these are the CF attributes of the source file passed on; CDIF has no property or vocabulary for the kind of vertical coordinate.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">CHEL states no level for its air indicators, so no kind of level either. Closest: the description of the air pollution indicators.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “These measures are typically modeled and reported at census tract level or fine modeled grids.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §2.3.1</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">No field for the kind of level in gaiaDB or gaiaCatalog. Closest: the variable description of an ERA5 temperature raster in gaiaCatalog, which names the ERA5 single levels product.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">output</span> <code>description</code> = <code>Average yearly 2m temperature in Kelvin from Copernicus reanalysis era5 single levels</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/tz_1984_copernicus_avg_temp/meta_json-ld_tz_1984_copernicus_avg_temp.json">gaiaCatalog JSON-LD record of tz_1984_copernicus_avg_temp</a>, variableMeasured</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">The narr container gives heights (2m, 10m) and one surface variable (`pres.sfc`) and does not say what kind of level they are; that 2m is a height above the ground must be inferred. Closest: the variable definitions in the narr README.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “U wind speed at 10m”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/narr/c6272cac2e5a55c1724e53cc7a2bd92be52eac23/README.md">DeGAUSS narr README.md (another container than the one of the heat example)</a>, Optional Argument</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">No field for a level or its kind. A column record has a name, description, tag and unit, and the tags cover space and time. Closest: the column metadata of the report.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Some columns identify the scope of a row, such as a geographic unit or date”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.3, p. 12</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>A level number alone is ambiguous. MERRA-2 has a pressure level at 50 hPa and a model layer number 50, at very different heights, so without the type a value cannot be placed in the atmosphere.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate">https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate</a></p>
 </div>
 </details>
 </div>
@@ -1083,7 +1176,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Optional</span>
 <span class="envar-groupnote">Include when available</span>
-<span class="envar-groupcount">2 fields</span>
+<span class="envar-groupcount">3 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card optional">
@@ -1151,6 +1244,82 @@
 <summary>Why it matters &amp; mappings</summary>
 <div class="envar-whyblock">
 <p>A blank weighting source is ambiguous between "no weighting was applied" and "the source was not recorded". Recording the reason keeps unweighted products from looking like incompletely documented weighted ones and lets automated checks pass legitimately null records.</p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Vertical Level</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>vertical_level</code> · range <a href="../../types/Float/">Float</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Weather models give temperature, wind and pollution at many heights, from just above the ground to the top of the atmosphere. This number says which height the values come from.</p>
+</div>
+<div class="envar-desc">
+<p>Vertical level the values of this file were taken from, in the unit that <code>vertical_level_type</code> fixes: 850 for the 850 hPa pressure level, 2 for air temperature 2 m above the ground, 72 for the lowest of 72 model layers. One level per record. Leave empty for values that belong to no single level (column totals, precipitation, land cover).</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>2</code> — <span class="egdesc">Daymet tmax, 2 m above the ground</span></p>
+</div>
+<div class="envar-eg">
+<p><code>850</code> — <span class="egdesc">NARR air temperature at 850 hPa</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “date, vertical pressure level, and meteorological variable”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/calculate_narr.Rd">amadeus man/calculate_narr.Rd</a>, Description</div>
+<div class="envar-cov-note">For NARR pressure level variables the result has a column with the level of each value, in hPa. `calculate_merra2` and `calculate_geos` return the same column. It is given per row, so one file can hold several levels.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Air temperature at 2 m”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/download_narr.Rd">amadeus man/download_narr.Rd</a>, Available NARR Variables</div>
+<div class="envar-cov-note">For single-level variables the height is part of the variable name (`air.2m`) and of its description. Missing: not a field of its own.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “air temperature at 2m”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/narr/c6272cac2e5a55c1724e53cc7a2bd92be52eac23/README.md">DeGAUSS narr README.md (another container than the one of the heat example)</a>, Using</div>
+<div class="envar-cov-note">The narr container has the height in the column name and its definition (`air.2m`, `uwnd.10m`). Missing: not a field of its own, and in the narr container; the daymet README gives no height for `tmax`.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">output, partial match</span></div>
+<div class="envar-cov-row"><span class="k">output</span> <code>name</code> = <code>2m_temperature</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/tz_1984_copernicus_avg_temp/meta_json-ld_tz_1984_copernicus_avg_temp.json">gaiaCatalog JSON-LD record of tz_1984_copernicus_avg_temp</a>, variableMeasured</div>
+<div class="envar-cov-note">The gaiaCatalog entry of an ERA5 temperature raster has the height in the variable name and in its description. Missing: not a field of its own; gaiaDB has no field for a level.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “total ground-level PM2.5 for September 2020”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://arxiv.org/pdf/2511.03750v1">Hanson et al., Centralized Health and Exposomic Resource (C-HER): Analytic and AI-Ready Data for External Exposomic Research (arXiv:2511.03750)</a>, Figure 2</div>
+<div class="envar-cov-note">The paper calls its PM2.5 values ground-level. Missing: in a figure caption, in words; the metadata report has no field for a level.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Dry-bulb air temperature measured 2 m above ground.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/dataStructureSchemaImplementationNew.md">CDIF handbook, data_description/dataStructureSchemaImplementationNew.md</a>, Represented variable</div>
+<div class="envar-cov-note">The example of a represented variable gives the height in its definition. Missing: free text; no property for the level of a variable.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">CHEL has PM2.5, ozone and extreme heat indicators, which are values of the air near the ground, and states no level or height for them. Closest: the description of the air pollution indicators.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “These measures are typically modeled and reported at census tract level or fine modeled grids.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §2.3.1</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>The same variable at two levels is two quantities: NARR air temperature at 850 hPa is taken about 1.5 km above sea level and is not the 2 m temperature a person is exposed to. Without the level, values from different levels of one product cannot be told apart.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://daymet.ornl.gov/overview">https://daymet.ornl.gov/overview</a>, <a href="https://psl.noaa.gov/data/gridded/data.narr.html">https://psl.noaa.gov/data/gridded/data.narr.html</a></p>
 </div>
 </details>
 </div>
@@ -1253,6 +1422,20 @@
 <td>0..1 <br/> <a href="../../enums/SpatialAggregationPreservationEnum/">SpatialAggregationPreservationEnum</a></td>
 <td>What quantity the spatial-aggregation operator is meant to <em>preserve</em> when a ...</td>
 </tr>
+<tr>
+<td><strong>Vertical Level Type</strong></td>
+<td><code>vertical_level_type</code></td>
+<td>conditionally core</td>
+<td>0..1 <br/> <a href="../../enums/VerticalLevelTypeEnum/">VerticalLevelTypeEnum</a></td>
+<td>Kind of vertical coordinate <code>vertical_level</code> is given in</td>
+</tr>
+<tr>
+<td><strong>Vertical Level</strong></td>
+<td><code>vertical_level</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../types/Float/">Float</a></td>
+<td>Vertical level the values of this file were taken from, in the unit that `ver...</td>
+</tr>
 </tbody>
 </table>
 </details>
@@ -1272,6 +1455,23 @@
 <td>slot_conditions</td>
 <td><code>{'spatial_aggregation_preserves': {'equals_string': 'population_weighted_mean_intensity'}}</code></td>
 <td><code>{'population_weighting_source': {'required': True}}</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<table>
+<thead>
+<tr>
+<th>Rule Applied</th>
+<th>Preconditions</th>
+<th>Postconditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slot_conditions</td>
+<td><code>{'vertical_level': {'value_presence': 'PRESENT'}}</code></td>
+<td><code>{'vertical_level_type': {'required': True}}</code></td>
 </tr>
 </tbody>
 </table>
@@ -1356,6 +1556,19 @@
 
         SpatialReference --&gt; "1" TargetGeographyTypeEnum : target_geography_type
         click TargetGeographyTypeEnum href "../../enums/TargetGeographyTypeEnum/"
+
+
+
+      SpatialReference : vertical_level
+
+      SpatialReference : vertical_level_type
+
+
+
+
+
+        SpatialReference --&gt; "0..1" VerticalLevelTypeEnum : vertical_level_type
+        click VerticalLevelTypeEnum href "../../enums/VerticalLevelTypeEnum/"
 
 
 
@@ -1791,6 +2004,74 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialAggregationPreservationEnum</span>
+<span class="w">  </span><span class="nt">vertical_level_type</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vertical_level_type</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conditionally_core</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A level number alone is ambiguous. MERRA-2 has a pressure level at</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">50 hPa and a model layer number 50, at very different heights, so without</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the type a value cannot be placed in the atmosphere.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'Height</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">air</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">counted</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">ways:</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">air</span><span class="nv"> </span><span class="s">pressure,</span>
+<span class="w">          </span><span class="s">in</span><span class="nv"> </span><span class="s">metres</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ground,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">layer</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">weather</span><span class="nv"> </span><span class="s">model.</span><span class="nv"> </span><span class="s">This</span>
+<span class="w">          </span><span class="s">field</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">way</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">counting</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">uses.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">vertical</span><span class="nv"> </span><span class="s">coordinate</span><span class="nv"> </span><span class="s">`vertical_level`</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">in.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">also</span>
+<span class="w">      </span><span class="s">fixes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level:</span><span class="nv"> </span><span class="s">hPa</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`pressure`,</span><span class="nv"> </span><span class="s">metres</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`height_above_ground`,</span>
+<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">layer</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`model_level`.</span><span class="nv"> </span><span class="s">Mandatory</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">`vertical_level`</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Vertical Level Type</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">height_above_ground</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Daymet tmax is the air temperature 2 m above the ground</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pressure</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NARR air temperature at 850 hPa</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VerticalLevelTypeEnum</span>
+<span class="w">  </span><span class="nt">vertical_level</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vertical_level</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">variable</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">levels</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">quantities:</span><span class="nv"> </span><span class="s">NARR</span><span class="nv"> </span><span class="s">air</span><span class="nv"> </span><span class="s">temperature</span>
+<span class="w">          </span><span class="s">at</span><span class="nv"> </span><span class="s">850</span><span class="nv"> </span><span class="s">hPa</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">1.5</span><span class="nv"> </span><span class="s">km</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">sea</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">m</span><span class="nv"> </span><span class="s">temperature</span>
+<span class="w">          </span><span class="s">a</span><span class="nv"> </span><span class="s">person</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">exposed</span><span class="nv"> </span><span class="s">to.</span><span class="nv"> </span><span class="s">Without</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level,</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">levels</span>
+<span class="w">          </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">cannot</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">told</span><span class="nv"> </span><span class="s">apart.'</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Weather models give temperature, wind and pollution at many heights,</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">from just above the ground to the top of the atmosphere. This number says</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">which height the values come from.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Vertical</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">file</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">from,</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit</span>
+<span class="w">      </span><span class="s">that</span><span class="nv"> </span><span class="s">`vertical_level_type`</span><span class="nv"> </span><span class="s">fixes:</span><span class="nv"> </span><span class="s">850</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">850</span><span class="nv"> </span><span class="s">hPa</span><span class="nv"> </span><span class="s">pressure</span><span class="nv"> </span><span class="s">level,</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">for</span>
+<span class="w">      </span><span class="s">air</span><span class="nv"> </span><span class="s">temperature</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">m</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ground,</span><span class="nv"> </span><span class="s">72</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">lowest</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">72</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">layers.</span>
+<span class="w">      </span><span class="s">One</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Leave</span><span class="nv"> </span><span class="s">empty</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">belong</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">single</span><span class="nv"> </span><span class="s">level</span>
+<span class="w">      </span><span class="s">(column</span><span class="nv"> </span><span class="s">totals,</span><span class="nv"> </span><span class="s">precipitation,</span><span class="nv"> </span><span class="s">land</span><span class="nv"> </span><span class="s">cover).'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Vertical Level</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'2'</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Daymet tmax, 2 m above the ground</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'850'</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NARR air temperature at 850 hPa</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://daymet.ornl.gov/overview</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://psl.noaa.gov/data/gridded/data.narr.html</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
 <span class="nt">rules</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">preconditions</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
@@ -1804,6 +2085,19 @@
 <span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A population-weighted mean needs its weights (tier conditionally_core</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">context "population-weighted products").</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">preconditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">vertical_level</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vertical_level</span>
+<span class="w">        </span><span class="nt">value_presence</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PRESENT</span>
+<span class="w">  </span><span class="nt">postconditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">vertical_level_type</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vertical_level_type</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">needs</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">type:</span><span class="nv"> </span><span class="s">50</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">pressure</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">hPa,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">height</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">metres</span>
+<span class="w">    </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">layer</span><span class="nv"> </span><span class="s">(tier</span><span class="nv"> </span><span class="s">conditionally_core</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">"vertical</span><span class="nv"> </span><span class="s">level</span>
+<span class="w">    </span><span class="s">given").'</span>
 </code></pre></div>
 </details>
 <h2 id="see-also">See Also</h2>

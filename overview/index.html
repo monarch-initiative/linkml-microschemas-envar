@@ -972,6 +972,20 @@ name and value type in small print), then four columns:</p>
 <td><code>mean_intensity</code> — area-weighted interpolation of a modeled concentration preserves the area-mean intensity (CHEL tract-to-hex concentration case)<br><code>total_mass_conservation</code> — population-weighted / area-proportional allocation of a count preserves the total (CHEL population-count case)<br><code>population_weighted_mean_intensity</code> — county mean temperature weighted by a gridded population dataset (Gause et al. 2026)</td>
 <td>🟨 Recommended</td>
 </tr>
+<tr>
+<td><strong>Vertical Level Type</strong><br><small><code>vertical_level_type</code> · <a href="#vertical-level-type">Vertical Level Type</a> value</small></td>
+<td>Kind of vertical coordinate <code>vertical_level</code> is given in. It also fixes the unit of the level: hPa for <code>pressure</code>, metres for <code>height_above_ground</code>, a layer number for <code>model_level</code>. Mandatory when <code>vertical_level</code> is given.<br>💡 <em>Height in the air can be counted in several ways: by air pressure, in metres above the ground, or by the layer number of a weather model. This field says which way of counting the level number uses.</em><br>↗ <a href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate">CF Conventions</a></td>
+<td>A level number alone is ambiguous. MERRA-2 has a pressure level at 50 hPa and a model layer number 50, at very different heights, so without the type a value cannot be placed in the atmosphere.</td>
+<td><code>height_above_ground</code> — Daymet tmax is the air temperature 2 m above the ground<br><code>pressure</code> — NARR air temperature at 850 hPa</td>
+<td>🟧 Core (conditional)</td>
+</tr>
+<tr>
+<td><strong>Vertical Level</strong><br><small><code>vertical_level</code> · number</small></td>
+<td>Vertical level the values of this file were taken from, in the unit that <code>vertical_level_type</code> fixes: 850 for the 850 hPa pressure level, 2 for air temperature 2 m above the ground, 72 for the lowest of 72 model layers. One level per record. Leave empty for values that belong to no single level (column totals, precipitation, land cover).<br>💡 <em>Weather models give temperature, wind and pollution at many heights, from just above the ground to the top of the atmosphere. This number says which height the values come from.</em><br>↗ <a href="https://daymet.ornl.gov/overview">Daymet</a> · <a href="https://psl.noaa.gov/data/gridded/data.narr.html">NARR</a></td>
+<td>The same variable at two levels is two quantities: NARR air temperature at 850 hPa is taken about 1.5 km above sea level and is not the 2 m temperature a person is exposed to. Without the level, values from different levels of one product cannot be told apart.</td>
+<td><code>2</code> — Daymet tmax, 2 m above the ground<br><code>850</code> — NARR air temperature at 850 hPa</td>
+<td>⬜ Optional</td>
+</tr>
 </tbody>
 </table>
 <h3 id="source-geometry">Source Geometry<a class="headerlink" href="#source-geometry" title="Permanent link">¶</a></h3>
@@ -1174,6 +1188,31 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>public water system</strong></td>
 <td>Public water system service area polygon.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vertical-level-type">Vertical Level Type<a class="headerlink" href="#vertical-level-type" title="Permanent link">¶</a></h3>
+<p>Kind of vertical coordinate a level is given in. Each value fixes the unit of <code>vertical_level</code>.</p>
+<p><strong>Standards &amp; references:</strong> <a href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate">CF Conventions</a></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pressure</strong></td>
+<td>Pressure level in hPa (CF standard name <code>air_pressure</code>). NARR has 29 pressure levels from 1000 to 100 hPa, MERRA-2 has 42 and GEOS-CF 23.</td>
+</tr>
+<tr>
+<td><strong>height above ground</strong></td>
+<td>Height above the ground in metres (CF standard name <code>height</code>). Daymet and NARR give air temperature at 2 m, NARR gives wind at 10 m.</td>
+</tr>
+<tr>
+<td><strong>model level</strong></td>
+<td>Number of a model layer, counted the way the product counts it (CF standard name <code>model_level_number</code>). MERRA-2 and GEOS-CF have 72 layers and count from the top, so layer 72 is the one next to the ground; the GEOS-CF "surface" concentrations are those of layer 72.</td>
 </tr>
 </tbody>
 </table>

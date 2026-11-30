@@ -587,6 +587,37 @@ enums:
       public_water_system:
         text: public_water_system
         description: Public water system service area polygon.
+  VerticalLevelTypeEnum:
+    name: VerticalLevelTypeEnum
+    description: Kind of vertical coordinate a level is given in. Each value fixes
+      the unit of `vertical_level`.
+    title: Vertical Level Type
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate
+    permissible_values:
+      pressure:
+        text: pressure
+        description: Pressure level in hPa (CF standard name `air_pressure`). NARR
+          has 29 pressure levels from 1000 to 100 hPa, MERRA-2 has 42 and GEOS-CF
+          23.
+        see_also:
+        - https://psl.noaa.gov/data/gridded/data.narr.html
+      height_above_ground:
+        text: height_above_ground
+        description: Height above the ground in metres (CF standard name `height`).
+          Daymet and NARR give air temperature at 2 m, NARR gives wind at 10 m.
+        see_also:
+        - https://daymet.ornl.gov/overview
+      model_level:
+        text: model_level
+        description: Number of a model layer, counted the way the product counts it
+          (CF standard name `model_level_number`). MERRA-2 and GEOS-CF have 72 layers
+          and count from the top, so layer 72 is the one next to the ground; the GEOS-CF
+          "surface" concentrations are those of layer 72.
+        see_also:
+        - https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf
+        - https://gmao.gsfc.nasa.gov/pubs/docs/Knowland1204.pdf
   TemporalResolutionEnum:
     name: TemporalResolutionEnum
     description: Native temporal grain of the source product.
@@ -3110,6 +3141,72 @@ slots:
     domain_of:
     - SpatialReference
     range: SpatialAggregationPreservationEnum
+  vertical_level_type:
+    name: vertical_level_type
+    annotations:
+      tier:
+        tag: tier
+        value: conditionally_core
+      justification:
+        tag: justification
+        value: A level number alone is ambiguous. MERRA-2 has a pressure level at
+          50 hPa and a model layer number 50, at very different heights, so without
+          the type a value cannot be placed in the atmosphere.
+      explanation:
+        tag: explanation
+        value: 'Height in the air can be counted in several ways: by air pressure,
+          in metres above the ground, or by the layer number of a weather model. This
+          field says which way of counting the level number uses.'
+    description: 'Kind of vertical coordinate `vertical_level` is given in. It also
+      fixes the unit of the level: hPa for `pressure`, metres for `height_above_ground`,
+      a layer number for `model_level`. Mandatory when `vertical_level` is given.'
+    title: Vertical Level Type
+    examples:
+    - value: height_above_ground
+      description: Daymet tmax is the air temperature 2 m above the ground
+    - value: pressure
+      description: NARR air temperature at 850 hPa
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate
+    domain_of:
+    - SpatialReference
+    range: VerticalLevelTypeEnum
+  vertical_level:
+    name: vertical_level
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: 'The same variable at two levels is two quantities: NARR air temperature
+          at 850 hPa is taken about 1.5 km above sea level and is not the 2 m temperature
+          a person is exposed to. Without the level, values from different levels
+          of one product cannot be told apart.'
+      explanation:
+        tag: explanation
+        value: Weather models give temperature, wind and pollution at many heights,
+          from just above the ground to the top of the atmosphere. This number says
+          which height the values come from.
+    description: 'Vertical level the values of this file were taken from, in the unit
+      that `vertical_level_type` fixes: 850 for the 850 hPa pressure level, 2 for
+      air temperature 2 m above the ground, 72 for the lowest of 72 model layers.
+      One level per record. Leave empty for values that belong to no single level
+      (column totals, precipitation, land cover).'
+    title: Vertical Level
+    examples:
+    - value: '2'
+      description: Daymet tmax, 2 m above the ground
+    - value: '850'
+      description: NARR air temperature at 850 hPa
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://daymet.ornl.gov/overview
+    - https://psl.noaa.gov/data/gridded/data.narr.html
+    domain_of:
+    - SpatialReference
+    range: float
   temporal_resolution:
     name: temporal_resolution
     annotations:
@@ -9135,6 +9232,8 @@ classes:
     - population_weighting_source_missing_reason
     - target_geography_type
     - spatial_aggregation_preserves
+    - vertical_level_type
+    - vertical_level
     slot_usage:
       crs:
         name: crs
@@ -9558,6 +9657,74 @@ classes:
         domain_of:
         - SpatialReference
         range: SpatialAggregationPreservationEnum
+      vertical_level_type:
+        name: vertical_level_type
+        annotations:
+          tier:
+            tag: tier
+            value: conditionally_core
+          justification:
+            tag: justification
+            value: A level number alone is ambiguous. MERRA-2 has a pressure level
+              at 50 hPa and a model layer number 50, at very different heights, so
+              without the type a value cannot be placed in the atmosphere.
+          explanation:
+            tag: explanation
+            value: 'Height in the air can be counted in several ways: by air pressure,
+              in metres above the ground, or by the layer number of a weather model.
+              This field says which way of counting the level number uses.'
+        description: 'Kind of vertical coordinate `vertical_level` is given in. It
+          also fixes the unit of the level: hPa for `pressure`, metres for `height_above_ground`,
+          a layer number for `model_level`. Mandatory when `vertical_level` is given.'
+        title: Vertical Level Type
+        examples:
+        - value: height_above_ground
+          description: Daymet tmax is the air temperature 2 m above the ground
+        - value: pressure
+          description: NARR air temperature at 850 hPa
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate
+        owner: SpatialReference
+        domain_of:
+        - SpatialReference
+        range: VerticalLevelTypeEnum
+      vertical_level:
+        name: vertical_level
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: 'The same variable at two levels is two quantities: NARR air temperature
+              at 850 hPa is taken about 1.5 km above sea level and is not the 2 m
+              temperature a person is exposed to. Without the level, values from different
+              levels of one product cannot be told apart.'
+          explanation:
+            tag: explanation
+            value: Weather models give temperature, wind and pollution at many heights,
+              from just above the ground to the top of the atmosphere. This number
+              says which height the values come from.
+        description: 'Vertical level the values of this file were taken from, in the
+          unit that `vertical_level_type` fixes: 850 for the 850 hPa pressure level,
+          2 for air temperature 2 m above the ground, 72 for the lowest of 72 model
+          layers. One level per record. Leave empty for values that belong to no single
+          level (column totals, precipitation, land cover).'
+        title: Vertical Level
+        examples:
+        - value: '2'
+          description: Daymet tmax, 2 m above the ground
+        - value: '850'
+          description: NARR air temperature at 850 hPa
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://daymet.ornl.gov/overview
+        - https://psl.noaa.gov/data/gridded/data.narr.html
+        owner: SpatialReference
+        domain_of:
+        - SpatialReference
+        range: float
     rules:
     - preconditions:
         slot_conditions:
@@ -9571,6 +9738,19 @@ classes:
             required: true
       description: A population-weighted mean needs its weights (tier conditionally_core
         context "population-weighted products").
+    - preconditions:
+        slot_conditions:
+          vertical_level:
+            name: vertical_level
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          vertical_level_type:
+            name: vertical_level_type
+            required: true
+      description: 'A level needs its type: 50 is a pressure in hPa, a height in metres
+        or the number of a model layer (tier conditionally_core context "vertical
+        level given").'
   Geometry:
     name: Geometry
     annotations:
