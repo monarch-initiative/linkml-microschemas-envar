@@ -344,7 +344,21 @@ enums:
       minimum:
         description: "Minimum over the window. `time: minimum` in CF."
       sum:
-        description: Sum over the window.
+        description: >-
+          Sum over the window. Also covers counts of indicator values, e.g.
+          smoke-day counts in amadeus `calculate_hms`.
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/man/calculate_hms.Rd
+      median:
+        description: "Median over the window. `time: median` in CF."
+        see_also:
+        - https://cfconventions.org/cf-conventions/cf-conventions.html#appendix-cell-methods
+      mode:
+        description: >-
+          Most common value over the window, for categorical values.
+          `time: mode` in CF.
+        see_also:
+        - https://cfconventions.org/cf-conventions/cf-conventions.html#appendix-cell-methods
       percentile:
         description: A percentile of the values in the window.
       point_in_time:
