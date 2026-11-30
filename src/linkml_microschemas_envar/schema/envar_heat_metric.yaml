@@ -660,13 +660,13 @@ slots:
         it is.
   percentile_reference_geographic_scope:
     title: Percentile Reference Geographic Scope
-    range: string
+    range: PercentileReferenceGeographicScopeEnum
     description: >-
-      Geographic scope over which the reference distribution was computed.
-      One of `local_tract`, `local_county`, `local_climate_region`,
-      `national`.
+      Geographic scope over which the reference distribution was computed:
+      the history of one place for a local heat threshold, or the set of
+      units a percentile rank is computed against (an ADI or SVI rank).
     examples:
-    - value: "local_county"
+    - value: "county"
       description: reference distribution computed over Maricopa County
 
     annotations:
@@ -883,3 +883,36 @@ enums:
         description: National Weather Service Heat Advisory criteria.
       etccdi_warm_spell_duration_index:
         description: ETCCDI Warm Spell Duration Index.
+
+  PercentileReferenceGeographicScopeEnum:
+    title: Percentile Reference Geographic Scope
+    description: >-
+      Geographic scope of the reference distribution behind a percentile
+      threshold or percentile rank.
+    permissible_values:
+      tract:
+        description: >-
+          The history of the census tract (or grid cell) itself, as in a
+          location-specific heat threshold.
+      county:
+        description: >-
+          The history of the county itself, as in a county-specific heat
+          threshold.
+      climate_region:
+        description: >-
+          The history of the climate region that contains the location.
+      state:
+        description: >-
+          All units in the same state. The state-based CDC/ATSDR SVI database
+          and the state ranking of the Area Deprivation Index use this scope.
+        see_also:
+        - https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html
+        - https://www.neighborhoodatlas.medicine.wisc.edu/
+      national:
+        description: >-
+          All units in the nation. The US-based CDC/ATSDR SVI database, the
+          national ranking of the Area Deprivation Index and the CHEL EJI
+          indicator ranks use this scope.
+        see_also:
+        - https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html
+        - https://www.neighborhoodatlas.medicine.wisc.edu/
