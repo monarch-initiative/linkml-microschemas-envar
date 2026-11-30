@@ -751,3 +751,194 @@ spatial_aggregation_preserves:
       snippet: the mean of the cells whose centre is within
       status: verified
     status: unverified
+
+vertical_level_type:
+  supported_by:
+  - source: amadeus
+    support:
+    - type: documentation
+      document: amadeus-narr-variable
+      locator: Description
+      snippet: monolevel or pressure level variable
+      match: partial
+      explanation: >-
+        amadeus sorts each NARR variable into monolevel or pressure level. Missing: used to
+        choose the download folder and not written to the result, whose level column is
+        described as a pressure level for NARR, MERRA-2 and GEOS-CF alike.
+      status: verified
+    - type: schema
+      document: amadeus-download-hrrr
+      locator: arguments
+      source_slot: download_hrrr.product
+      match: partial
+      explanation: >-
+        The `product` argument of the HRRR download chooses between the files on pressure
+        levels, on native model levels and of the 2D surface fields. Missing: an argument of
+        the download of another dataset, not recorded with the values.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Coordinate reference system
+      snippet: Some CRS are three-dimensional, including elevation.
+      match: partial
+      explanation: >-
+        A three-dimensional CRS fixes the vertical axis together with the horizontal ones.
+        Missing: pressure levels and model layers are not CRS axes, and no property names
+        the kind of vertical coordinate.
+      status: verified
+    - type: output
+      document: cdif-example-buoy
+      locator: schema:variableMeasured
+      field: schema:name
+      value: depth
+      match: partial
+      explanation: >-
+        In the buoy example the vertical coordinate is a variable of its own, named depth,
+        with the unit m and the attribute positive = down. Missing: these are the CF
+        attributes of the source file passed on; CDIF has no property or vocabulary for the
+        kind of vertical coordinate.
+      status: verified
+  not_supported_by:
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      CHEL states no level for its air indicators, so no kind of level either. Closest: the
+      description of the air pollution indicators.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.3.1"
+      snippet: >-
+        These measures are typically modeled and reported at census tract level or fine
+        modeled grids.
+      status: verified
+    status: unverified
+  - source: omop_gaia
+    reason: not_recorded
+    explanation: >-
+      No field for the kind of level in gaiaDB or gaiaCatalog. Closest: the variable
+      description of an ERA5 temperature raster in gaiaCatalog, which names the ERA5 single
+      levels product.
+    closest:
+    - type: output
+      document: gaiacatalog-era5-jsonld
+      locator: variableMeasured
+      field: description
+      value: >-
+        Average yearly 2m temperature in Kelvin from Copernicus reanalysis era5 single levels
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: implicit
+    explanation: >-
+      The narr container gives heights (2m, 10m) and one surface variable (`pres.sfc`) and
+      does not say what kind of level they are; that 2m is a height above the ground must be
+      inferred. Closest: the variable definitions in the narr README.
+    closest:
+    - type: documentation
+      document: degauss-narr-readme
+      locator: Optional Argument
+      snippet: U wind speed at 10m
+      status: verified
+    status: unverified
+  - source: cher
+    reason: not_recorded
+    explanation: >-
+      No field for a level or its kind. A column record has a name, description, tag and
+      unit, and the tags cover space and time. Closest: the column metadata of the report.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.3, p. 12
+      snippet: Some columns identify the scope of a row, such as a geographic unit or date
+      status: verified
+    status: unverified
+
+vertical_level:
+  supported_by:
+  - source: amadeus
+    support:
+    - type: documentation
+      document: amadeus-calculate-narr
+      locator: Description
+      snippet: date, vertical pressure level, and meteorological variable
+      match: full
+      explanation: >-
+        For NARR pressure level variables the result has a column with the level of each
+        value, in hPa. `calculate_merra2` and `calculate_geos` return the same column. It is
+        given per row, so one file can hold several levels.
+      status: verified
+    - type: documentation
+      document: amadeus-download-narr
+      locator: Available NARR Variables
+      snippet: Air temperature at 2 m
+      match: partial
+      explanation: >-
+        For single-level variables the height is part of the variable name (`air.2m`) and
+        of its description. Missing: not a field of its own.
+      status: verified
+  - source: degauss
+    support:
+    - type: documentation
+      document: degauss-narr-readme
+      locator: Using
+      snippet: air temperature at 2m
+      match: partial
+      explanation: >-
+        The narr container has the height in the column name and its definition (`air.2m`,
+        `uwnd.10m`). Missing: not a field of its own, and in the narr container; the daymet
+        README gives no height for `tmax`.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: output
+      document: gaiacatalog-era5-jsonld
+      locator: variableMeasured
+      field: name
+      value: 2m_temperature
+      match: partial
+      explanation: >-
+        The gaiaCatalog entry of an ERA5 temperature raster has the height in the variable
+        name and in its description. Missing: not a field of its own; gaiaDB has no field
+        for a level.
+      status: verified
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: Figure 2
+      snippet: total ground-level PM2.5 for September 2020
+      match: partial
+      explanation: >-
+        The paper calls its PM2.5 values ground-level. Missing: in a figure caption, in
+        words; the metadata report has no field for a level.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-datastructureschemaimplementationnew
+      locator: Represented variable
+      snippet: Dry-bulb air temperature measured 2 m above ground.
+      match: partial
+      explanation: >-
+        The example of a represented variable gives the height in its definition. Missing:
+        free text; no property for the level of a variable.
+      status: verified
+  not_supported_by:
+  - source: chel
+    reason: implicit
+    explanation: >-
+      CHEL has PM2.5, ozone and extreme heat indicators, which are values of the air near
+      the ground, and states no level or height for them. Closest: the description of the
+      air pollution indicators.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.3.1"
+      snippet: >-
+        These measures are typically modeled and reported at census tract level or fine
+        modeled grids.
+      status: verified
+    status: unverified
