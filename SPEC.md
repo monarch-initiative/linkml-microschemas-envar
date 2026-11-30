@@ -71,7 +71,7 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `variable_label` | Recommended | string | Human-readable label. Disambiguates for a reader; not machine-critical. | — |
 | `standard_name` | Core | CURIE | The cross-agency identifier for the physical quantity, as a prefixed CURIE so no single naming authority is baked into the slot. Use a CF Standard Name where one exists (`CF:air_temperature`); for health-relevant quantities CF never defined (Heat Index, WBGT) mint a project term (`ENVAR:heat_index`) or reuse an ontology term. The prefix carries the authority. Without it the variable is not interoperable. | [CF] |
 | `cf_cell_methods` | Conditionally-Core | CF cell_methods | How the value summarises sub-period values; `time: maximum` is what makes this *Tmax* rather than Tmean. **Mandatory for CF-based products** (`standard_name` uses the `CF:` prefix — the same context as rule 5); a non-CF product has no verbatim `cell_methods` string to preserve, and its aggregation semantics live in the required `temporal_aggregation_method`. | [CF] |
-| `units_ucum` | Core | UCUM | Units in UCUM syntax (`Cel`). A number without units is uninterpretable; UCUM is what OMOP's `unit_concept_id` aligns to. | [UCUM] |
+| `units_ucum` | Core | UCUM | Units in UCUM syntax (`Cel`). A number without units is uninterpretable; UCUM is what OMOP's `unit_concept_id` aligns to. There is no canonical unit per variable: the producer declares the unit of the delivered values, and a consumer who needs another unit converts. | [UCUM] |
 | `units_display` | Optional | string | Pretty-printed units (`°C`). Cosmetic. | — |
 | `native_units_ucum` | Recommended | UCUM | Unit the *source* stores, when it differs from `units_ucum` (gridMET stores K, the file carries Cel). Absence means "no conversion happened". Added by the reverse gap survey — all three worked pipelines lose the native unit today. | [UCUM]; survey |
 | `native_value_scale_factor` / `native_value_offset` | Optional | float | CF packing decode (`physical = stored × scale + offset`; gridMET: 0.1 / 220.0). Mis-decoding gives plausible but wrong temperatures. | [CF]; survey |
@@ -144,7 +144,6 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `exposure_model_paper_doi` | Recommended | DOI | The methods paper (Daymet [Thornton2022]; GridMET [Abatzoglou2013]; NARR [Mesinger2006]; ERA5 [Hersbach2020]). The reproducibility anchor for *how* the value was made. | producer |
 | `exposure_model_cross_validation_r2` | Recommended | number (null+reason) | Reported cross-validation R² (how well the model predicts held-out observations). The single most useful one-number quality signal for a modeled product. | producer |
 | `exposure_model_known_biases` | Recommended | list | Free-text-with-optional-tag flags (e.g. Daymet warm-season warm bias; NLDAS-2 coastal Tmax underestimation). The field reviewers care about most; bites coastal and sparse-station analyses. | producer; [Xia2012] |
-| `exposure_model_uncertainty_field` | Recommended | string (null+reason) | Name of any per-value uncertainty column. Daymet ships a per-cell SE that most pipelines drop (`available_but_not_extracted`). | producer |
 | `exposure_model_ensemble_member_count` | Conditionally-Core | integer (null+reason) | **Mandatory for ensemble products**; `not_applicable` for single-realisation. | producer |
 | `bias_correction_applied` | Recommended | enum (null+reason) | `none` \| `quantile_mapping` \| `linear_scaling` \| `delta_method` \| `other`. Pooling bias-corrected and raw values silently mixes apples and oranges. | EnVar |
 
@@ -172,10 +171,10 @@ Present only when the variable is a derived heat metric. For plain Tmax the modu
 
 | Element | Tier | Type / vocab | Definition & why it matters | Ref |
 |---|---|---|---|---|
-| `per_value_uncertainty_field_name` | Recommended | string (null+reason) | Column carrying per-value uncertainty. | producer |
+| `per_value_uncertainty_units_ucum` | Recommended | UCUM (null+reason) | Units of the per-value uncertainty. The column itself is bound in `DataLayout.value_uncertainty_column` (§4.11). | producer |
 | `per_value_uncertainty_type` | Recommended | enum (null) | `standard_error` \| `prediction_interval_<n>_pct` \| `ensemble_std_dev` \| `monte_carlo_std_dev`. | EnVar |
 | `model_aggregate_uncertainty` | Recommended | object (null) | Whole-model summary (`cv_r2`, `cv_rmse`, `reported_in`). | producer |
-| `quality_flag_field_name` / `quality_flag_vocabulary` | Optional | string (null) | Per-value QA flag column + its vocabulary (CF `ancillary_variables` analogue). | producer |
+| `quality_flag_vocabulary` | Optional | string (null+reason) | Vocabulary of the per-value QA flags. The flag column is bound in `DataLayout.quality_flag_column` (§4.11). | producer |
 | `missing_data_handling_method` | Recommended | enum (null) | `none` \| `spatiotemporal_interpolation` \| `forward_fill` \| `nearest_neighbour`. How gaps (snow-covered Daymet pixels) were filled — often invisible downstream. | producer |
 | `missing_value_sentinel` | Optional | string | The stored value that means "missing" in the source files (gridMET `_FillValue` 32767; Daymet nodata −9999). The policy slot says *how* gaps were handled; this says *which number encodes a gap*. Added by the reverse gap survey. | [CF]; survey |
 | `data_completeness_pct` | Recommended | number (null) | Percent of (location, date) cells with a non-missing value. | run |
@@ -224,6 +223,10 @@ The block is Conditionally-Core: required unless the record declares `subject_ty
 The linkage hooks privilege no single health-data model: the target is named
 in `health_layer_target` rather than baked into slot names. `phi_status` is a
 record-root assertion (it applies to the whole sidecar, not just linkage).
+
+Worked examples: [`omop_gaia_daymet_tmax.yaml`](examples/scenarios/standards/omop_gaia_daymet_tmax.yaml) is translated from a GAIA/OMOP run in which `external_exposure.exposure_source_value` holds the `provenance_id` and `exposure_concept_id` holds the concept in `target_concept_id`; [`EnvironmentalExposureRecord-tmax_ideal.yaml`](tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml) fills both blocks, with an illustrative Zenodo DOI.
+
+Recommended practice: deposit the input datasets, the output dataset and model outputs in a repository that assigns DOIs, such as Zenodo. `deposit_doi` holds the DOI of the deposited output, `source_dataset_doi` (§4.4) the DOI of a deposited input or model output the values come from.
 
 | Element | Tier | Type / vocab | Definition & why it matters | Ref |
 |---|---|---|---|---|

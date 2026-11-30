@@ -333,6 +333,9 @@ slots:
     description: >-
       Geocoder score (0-1) propagated from the upstream geocoder so the
       exposure record knows the spatial precision of its anchor.
+      The score is the geocoder's own measure (DeGAUSS: the share of the
+      address text that matched), so scores of different geocoders are not on
+      one scale. The geocoder is the `ToolRun` step in `provenance_chain`.
     examples:
     - value: "0.95"
     see_also:
@@ -657,8 +660,8 @@ enums:
         description: >-
           Give the patient the value already attached to whichever
           administrative or service-area polygon their residence falls in — for
-          instance a census tract, a ZIP code, or a public water system's
-          service area. Everyone inside the polygon inherits its single value
+          instance a census tract, a ZIP Code Tabulation Area (ZCTA), or a public water
+          system's service area. Everyone inside the polygon inherits its single value
           regardless of where in it they live. Appropriate when the exposure is
           genuinely defined at the area level (such as a regulated water
           supply) rather than varying continuously across space. Requires a
