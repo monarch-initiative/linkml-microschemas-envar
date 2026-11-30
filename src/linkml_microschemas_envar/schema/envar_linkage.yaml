@@ -55,6 +55,8 @@ classes:
     - geocoding_score_propagated
     - geocoding_score_propagated_missing_reason
     - geocoding_database_version
+    - address_type
+    - address_source
     - address_period_alignment
     - clinical_date_assignment_convention
     - clinical_date_assignment_convention_missing_reason
@@ -307,7 +309,15 @@ slots:
     range: GeocodingPrecisionEnum
     description: >-
       Quality category propagated from the upstream geocoder (DeGAUSS
-      `precision` column).
+      `precision` column): the level the geocoder ended at. It does not say
+      whether the address was only given to that level or whether a finer
+      match failed and the geocoder fell back to it; the DeGAUSS output has
+      no column that tells the two apart. What was done with coarse
+      geocodes is part of the geocoding `ToolRun` step in
+      `provenance_chain`: by default DeGAUSS returns no coordinates for
+      `intersection`, `zip` and `city`, or for a score under its
+      `score_threshold` argument (`run_arguments`). Persons left without a
+      value count in `participant_coverage_pct`.
     examples:
     - value: range
       description: street-centerline point interpolated within an address-range segment
@@ -389,6 +399,51 @@ slots:
         Software that turns an address into map coordinates looks it up in a
         reference list of streets and addresses. This names that list and
         its edition.
+  address_type:
+    title: Address Type
+    range: AddressTypeEnum
+    description: >-
+      Whether the person addresses that were geocoded are physical
+      addresses, mailing addresses (PO boxes, care-of addresses) or both,
+      in the codes of FHIR `Address.type`.
+    examples:
+    - value: both
+      description: street addresses of homes, which can be visited and receive mail
+    see_also:
+    - https://hl7.org/fhir/R4/datatypes.html#Address
+    annotations:
+      tier: optional
+      justification: >-
+        A geocoded PO box is the location of a post office, not of the
+        person, so the value linked to it is not the exposure at the
+        residence. Records that geocoded residences and records that
+        geocoded mailing addresses are not comparable, even at the same
+        geocoding precision.
+      explanation: >-
+        An address can be the place where a person lives or only the place
+        where their mail goes, such as a post office box. This says which
+        kind was turned into map coordinates.
+  address_source:
+    title: Address Source
+    range: AddressSourceEnum
+    description: >-
+      The kind of record the person addresses were taken from. How the
+      addresses were laid out over time is `address_period_alignment`.
+    examples:
+    - value: ehr
+      description: addresses from the patient registration of the health record
+    - value: survey
+      description: addresses the participants gave in a study questionnaire
+    annotations:
+      tier: optional
+      justification: >-
+        A health record, a questionnaire and a commercial residential
+        history can hold different addresses for the same person and date,
+        and each is kept up to date in its own way. The source tells a
+        consumer how well the address stands for where the person was.
+      explanation: >-
+        Where the addresses came from, for example the hospital's patient
+        file or a form the participants filled in.
   address_period_alignment:
     title: Address Period Alignment
     range: AddressPeriodAlignmentEnum
@@ -726,6 +781,8 @@ enums:
     title: Geocoding Precision
     description: >-
       Geocoder precision category, mirroring DeGAUSS `geocoder.precision`.
+      A value is the level the geocoder ended at, whether it matched the
+      address at that level or fell back to it from a finer one.
     see_also:
     - https://degauss.org/
     permissible_values:
@@ -743,6 +800,63 @@ enums:
         description: City centroid; lowest precision.
       unknown:
         description: Precision is unknown.
+
+  AddressTypeEnum:
+    title: Address Type
+    description: >-
+      Kind of address, with the codes and definitions of the FHIR
+      `AddressType` code system (`Address.type`).
+    permissible_values:
+      physical:
+        description: A physical address that can be visited.
+        see_also:
+        - https://hl7.org/fhir/R4/codesystem-address-type.html#address-type-physical
+      postal:
+        description: >-
+          A mailing address: a PO box or a care-of address. It does not
+          locate the person.
+        see_also:
+        - https://hl7.org/fhir/R4/codesystem-address-type.html#address-type-postal
+      both:
+        description: >-
+          An address that is both physical and postal, as most home street
+          addresses are. Not for a batch that mixes physical and postal
+          addresses.
+        see_also:
+        - https://hl7.org/fhir/R4/codesystem-address-type.html#address-type-both
+
+  AddressSourceEnum:
+    title: Address Source
+    description: >-
+      Kind of record a person address was taken from. `ehr`, `registry` and
+      `survey` are named after the OMOP Type Concepts for the provenance of
+      a record.
+    permissible_values:
+      ehr:
+        description: >-
+          An electronic health (or medical) record, for example the address
+          in the patient registration. OMOP Type Concept `EHR`.
+        see_also:
+        - https://github.com/OHDSI/Vocabulary-v5.0/wiki/Vocab.-TYPE_CONCEPT
+      registry:
+        description: >-
+          A disease registry, for example a cancer registry. OMOP Type
+          Concept `Registry`.
+        see_also:
+        - https://github.com/OHDSI/Vocabulary-v5.0/wiki/Vocab.-TYPE_CONCEPT
+      survey:
+        description: >-
+          A survey or questionnaire in which the person gave the address.
+          OMOP Type Concept `Survey`.
+        see_also:
+        - https://github.com/OHDSI/Vocabulary-v5.0/wiki/Vocab.-TYPE_CONCEPT
+      commercial_database:
+        description: >-
+          A residential history database kept by a company, for example
+          the LexisNexis residential histories that SEER linked to cancer
+          registry patients and C-HER geocoded.
+        see_also:
+        - https://arxiv.org/abs/2511.03750v1
 
   AddressPeriodAlignmentEnum:
     title: Address Period Alignment
