@@ -115,6 +115,9 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `temporal_coverage_start`/`end` | Recommended | ISO 8601 | The product's full coverage. Distinguishes out-of-coverage from missing. | source |
 | `extraction_window_start`/`end` | Recommended | ISO 8601 | The dates this run actually extracted. | run |
 | `calendar` | Recommended | CF calendar | `gregorian` (default) \| `noleap` \| `day_360` (CF `360_day`). Matters when the source (climate-model output) uses a non-standard calendar; misalignment shifts daily values. | [CF] |
+| `time_zone` | Optional | string | Time zone of the timestamps and date labels: an IANA name (`UTC`, `America/Phoenix`), a fixed offset (`-07:00`), or `local_standard_time` \| `local_civil_time` \| `local_solar_time` when each location is in its own zone. Says which local time a `local_` day boundary means. | IANA tz database; ISO 8601 |
+| `temporal_sampling_interval_seconds` | Optional | integer | Time between the source values that are summarised into one value (3600 for a daily mean of hourly data). With the window it gives the number of source values per value. | EnVar |
+| `months_covered` | Optional | list of integer | Months (1 to 12) the values cover when part of the year is left out by design (`[6, 7, 8]`). Months and not season names, which depend on the hemisphere. The step between values stays in `temporal_resolution`. | EnVar |
 
 > **`lag_alignment_applied` was relocated to §4.8 `LinkageMethod`.** It documents how an exposure value is attached to a clinical event (a linkage concern), not an intrinsic property of the temporal grain. `day_boundary_convention` stays here — it *is* intrinsic to the data, and it is the exposure-side half of the day-boundary cross-check now completed by `clinical_date_assignment_convention` in §4.8 (validation rule §7.8).
 

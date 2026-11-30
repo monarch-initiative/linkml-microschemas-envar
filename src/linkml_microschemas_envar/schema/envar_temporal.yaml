@@ -49,6 +49,9 @@ classes:
     - extraction_window_start
     - extraction_window_end
     - calendar
+    - time_zone
+    - temporal_sampling_interval_seconds
+    - months_covered
     slot_usage:
       temporal_resolution:
         required: true
@@ -304,6 +307,113 @@ slots:
         simplify — for example pretending every year has exactly 365 days (no
         leap days) or twelve 30-day months. If you line those dates up against
         a real calendar without converting, they slowly drift out of sync.
+  time_zone:
+    title: Time Zone
+    range: string
+    pattern: "^(UTC|[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+|local_standard_time|local_civil_time|local_solar_time)$"
+    description: >-
+      Time zone of the timestamps and date labels of the values. An IANA time
+      zone name when all values are in one zone (`UTC`, `America/Phoenix`), or
+      a fixed offset from UTC written `+hh:mm` or `-hh:mm`. When each location
+      is in its own zone: `local_standard_time` (no daylight saving time),
+      `local_civil_time` (daylight saving time where it is observed) or
+      `local_solar_time` (UTC plus the longitude in degrees / 15, in hours).
+      For daily values it says which local time a `local_` value of
+      `day_boundary_convention` means.
+    examples:
+    - value: UTC
+      description: ERA5, whose valid times are in UTC.
+    - value: local_standard_time
+      description: US EPA AQS hourly files, columns `Date Local` and `Time Local`.
+    - value: local_solar_time
+      description: MODIS MOD11A1 `Day_view_time` and `Night_view_time`.
+    see_also:
+    - https://www.iana.org/time-zones
+    - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+    - https://aqs.epa.gov/aqsweb/airdata/FileFormats.html
+    - https://modis-land.gsfc.nasa.gov/pdf/MOD11_User_Guide_V61.pdf
+    annotations:
+      tier: optional
+      justification: >-
+        An hourly value stamped 14:00 is a different hour in UTC, in local
+        standard time and in local time with daylight saving time, and
+        `local_midnight` alone does not say whether the day follows daylight
+        saving time.
+      explanation: >-
+        Says which clock the times and dates in the data are read on: world
+        time (UTC), one named zone, or the local clock of each place.
+  temporal_sampling_interval_seconds:
+    title: Sampling Interval (seconds)
+    range: integer
+    minimum_value: 1
+    description: >-
+      Time between the successive source values that
+      `temporal_aggregation_method` summarises into one value: 3600 for a
+      daily mean computed from hourly data, 21600 for a daily value built
+      from four 6-hourly analyses. Equal to
+      `temporal_aggregation_window_seconds` when each value comes from one
+      source value. Leave out when the source values are not evenly spaced.
+      How the source values were made (reanalysis, interpolation) is in
+      `exposure_model_type`.
+    examples:
+    - value: "3600"
+      description: Daily mean computed from ERA5 hourly data.
+    - value: "86400"
+      description: >-
+        gaiaCatalog monthly PM2.5 per US county, computed from daily CDC
+        predictions.
+    see_also:
+    - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+    - https://github.com/OHDSI/gaiaCatalog
+    annotations:
+      tier: optional
+      justification: >-
+        A daily mean of 24 hourly values and a daily mean of 4 values six
+        hours apart are both `daily` and can differ. The window divided by
+        this interval gives the number of source values behind each value.
+      explanation: >-
+        A daily number can be built from 24 hourly readings or from 4 readings
+        six hours apart. This says how far apart the readings were.
+  months_covered:
+    title: Months Covered
+    range: MonthOfYear
+    multivalued: true
+    description: >-
+      Calendar months (1 to 12) that the values cover, when part of the year
+      is left out by design: `[6, 7, 8]` for a June to August mean,
+      `[11, 12, 1, 2, 3]` for a November to March season. Months and not
+      season names, because summer is other months in the southern
+      hemisphere. Leave out when the values cover all twelve months.
+      `temporal_resolution` and `temporal_aggregation_window_seconds` still
+      give the step between values: one warm-season mean per year is `annual`
+      with `[5, 6, 7, 8, 9]`, a daily series kept only for the warm season is
+      `daily` with the same list.
+    examples:
+    - value: "6"
+      description: >-
+        DeGAUSS greenspace EVI, a composite of images from 10 to 25 June 2018.
+    see_also:
+    - https://degauss.org/greenspace/
+    annotations:
+      tier: optional
+      justification: >-
+        A June to August mean and an annual mean of the same variable are
+        different exposures, and a series without the winter cannot support
+        a whole-year analysis. The extraction window gives only the first and
+        the last date.
+      explanation: >-
+        Some values only count part of the year, such as the summer. This
+        lists the months that are counted, by number, so that it reads the
+        same north and south of the equator.
+
+types:
+
+  MonthOfYear:
+    typeof: integer
+    description: A calendar month as a number, 1 (January) to 12 (December).
+    minimum_value: 1
+    maximum_value: 12
+
 #────────────────────────────────────────────────────────────────
 # ENUMS
 #────────────────────────────────────────────────────────────────
