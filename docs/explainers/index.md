@@ -19,6 +19,6 @@ Plain-language explainers of schema changes and decisions, each with a worked ex
 | `temporal_sampling_interval_seconds` | [#14](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/14) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) | [comment](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/14#issuecomment-7293310575) |
 | `months_covered` | [#28](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/28) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) | [comment](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/28#issuecomment-7293311735) |
 | `concept_mappings` holds exposure identifiers only | [#77](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/77) | [#119](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/119) | PR description |
-| Does the clock of the source get a slot? (decided: two slots) | [#107](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/107) |  | [page](source-clock-decision.html) |
+| Does the clock of the source get a slot? (decided: two slots) | [#107](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/107) | [#120](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/120) | [page](source-clock-decision.html) |
 
 A new explainer gets a row here. A new page is copied into this folder with a doctype line in front.
