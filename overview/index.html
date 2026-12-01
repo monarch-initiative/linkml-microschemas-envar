@@ -998,6 +998,13 @@ name and value type in small print), then four columns:</p>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
+<td><strong>Target Geography Boundary Vintage</strong><br><small><code>target_geography_vintage</code> · text</small></td>
+<td>Edition of the boundaries the <code>target_geography_type</code> units follow. For units drawn once per decennial census (tract, block group, ZCTA) the census year, e.g. <code>2020</code>; otherwise the named boundary release, e.g. <code>TIGER/Line 2022</code>. Mandatory for <code>census_block_group</code>, <code>census_tract</code>, <code>zcta</code> and <code>county</code>. This is not the version of the source dataset (<code>source_dataset_version</code>).<br>💡 <em>The outlines of census areas are redrawn from time to time, so the same code can stand for a different area in different years. This field says which year's map the values are on.</em><br>↗ <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html">US Census Geographies</a> · <a href="https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2022/TGRSHP2022_TechDoc.pdf">US Census Geographies</a></td>
+<td>Census units are redrawn. A 2010 and a 2020 tract, block group or ZCTA can have the same code for different polygons, and county equivalents change between releases (Connecticut has nine since the 2022 TIGER/Line Shapefiles, eight before). Two tables both labelled <code>zcta</code> can sit on different polygons, and a join by code then mixes areas without an error.</td>
+<td><code>2010</code> — 2010 Census tracts, used for 2019 values (ACAG PM2.5 tract scenario)<br><code>TIGER/Line 2022</code> — counties as in the 2022 TIGER/Line Shapefiles</td>
+<td>🟧 Core (conditional)</td>
+</tr>
+<tr>
 <td><strong>Spatial Aggregation Preserved Quantity</strong><br><small><code>spatial_aggregation_preserves</code> · <a href="#spatial-aggregation-preserved-quantity">Spatial Aggregation Preserved Quantity</a> value</small></td>
 <td>What quantity the spatial-aggregation operator is meant to <em>preserve</em> when a value on a source spatial support is re-expressed on the target support — not the mechanics of the operator (that is <code>extraction_method</code>), but the invariant it holds fixed (mean intensity, total mass, occurrence density, or areal coverage). Adopted from CHEL's §3.10 "aggregation must match meaning" preservation table.<br>💡 <em>Turning map data measured on one set of shapes into values on another set of shapes can aim to keep different things unchanged — the average level of something, the total amount of it, how densely it occurs, or how much of an area it covers. This records which of those the conversion was designed to keep true, because the same input handled two different ways produces two different numbers.</em></td>
 <td>Recording <em>what quantity the operator preserves</em> — not just the operator name — is what makes two datasets' spatial values comparable and poolable: an area-weighted mean and a mass-conserving allocation applied to the same input give different numbers, and only the preserved-quantity tag tells a downstream analyst which one a value is, so two supports can be reconciled rather than silently mixed.</td>
@@ -1207,7 +1214,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>zcta</strong></td>
-<td>ZIP Code Tabulation Area.</td>
+<td>ZIP Code Tabulation Area, a Census Bureau polygon built from census blocks. Not a USPS ZIP Code, which is assigned to mail delivery routes and has no polygon of its own.</td>
 </tr>
 <tr>
 <td><strong>county</strong></td>

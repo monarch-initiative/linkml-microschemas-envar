@@ -611,7 +611,11 @@ enums:
         description: US Census Tract.
       zcta:
         text: zcta
-        description: ZIP Code Tabulation Area.
+        description: ZIP Code Tabulation Area, a Census Bureau polygon built from
+          census blocks. Not a USPS ZIP Code, which is assigned to mail delivery routes
+          and has no polygon of its own.
+        see_also:
+        - https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html
       county:
         text: county
         description: US County (FIPS).
@@ -3276,6 +3280,42 @@ slots:
     domain_of:
     - SpatialReference
     range: TargetGeographyTypeEnum
+  target_geography_vintage:
+    name: target_geography_vintage
+    annotations:
+      tier:
+        tag: tier
+        value: conditionally_core
+      justification:
+        tag: justification
+        value: Census units are redrawn. A 2010 and a 2020 tract, block group or ZCTA
+          can have the same code for different polygons, and county equivalents change
+          between releases (Connecticut has nine since the 2022 TIGER/Line Shapefiles,
+          eight before). Two tables both labelled `zcta` can sit on different polygons,
+          and a join by code then mixes areas without an error.
+      explanation:
+        tag: explanation
+        value: The outlines of census areas are redrawn from time to time, so the
+          same code can stand for a different area in different years. This field
+          says which year's map the values are on.
+    description: Edition of the boundaries the `target_geography_type` units follow.
+      For units drawn once per decennial census (tract, block group, ZCTA) the census
+      year, e.g. `2020`; otherwise the named boundary release, e.g. `TIGER/Line 2022`.
+      Mandatory for `census_block_group`, `census_tract`, `zcta` and `county`. This
+      is not the version of the source dataset (`source_dataset_version`).
+    title: Target Geography Boundary Vintage
+    examples:
+    - value: '2010'
+      description: 2010 Census tracts, used for 2019 values (ACAG PM2.5 tract scenario)
+    - value: TIGER/Line 2022
+      description: counties as in the 2022 TIGER/Line Shapefiles
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html
+    - https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2022/TGRSHP2022_TechDoc.pdf
+    domain_of:
+    - SpatialReference
+    range: string
   spatial_aggregation_preserves:
     name: spatial_aggregation_preserves
     annotations:
@@ -9704,6 +9744,7 @@ classes:
     - population_weighting_source
     - population_weighting_source_missing_reason
     - target_geography_type
+    - target_geography_vintage
     - spatial_aggregation_preserves
     - vertical_level_type
     - vertical_level
@@ -10086,6 +10127,44 @@ classes:
         - SpatialReference
         range: TargetGeographyTypeEnum
         required: true
+      target_geography_vintage:
+        name: target_geography_vintage
+        annotations:
+          tier:
+            tag: tier
+            value: conditionally_core
+          justification:
+            tag: justification
+            value: Census units are redrawn. A 2010 and a 2020 tract, block group
+              or ZCTA can have the same code for different polygons, and county equivalents
+              change between releases (Connecticut has nine since the 2022 TIGER/Line
+              Shapefiles, eight before). Two tables both labelled `zcta` can sit on
+              different polygons, and a join by code then mixes areas without an error.
+          explanation:
+            tag: explanation
+            value: The outlines of census areas are redrawn from time to time, so
+              the same code can stand for a different area in different years. This
+              field says which year's map the values are on.
+        description: Edition of the boundaries the `target_geography_type` units follow.
+          For units drawn once per decennial census (tract, block group, ZCTA) the
+          census year, e.g. `2020`; otherwise the named boundary release, e.g. `TIGER/Line
+          2022`. Mandatory for `census_block_group`, `census_tract`, `zcta` and `county`.
+          This is not the version of the source dataset (`source_dataset_version`).
+        title: Target Geography Boundary Vintage
+        examples:
+        - value: '2010'
+          description: 2010 Census tracts, used for 2019 values (ACAG PM2.5 tract
+            scenario)
+        - value: TIGER/Line 2022
+          description: counties as in the 2022 TIGER/Line Shapefiles
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html
+        - https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2022/TGRSHP2022_TechDoc.pdf
+        owner: SpatialReference
+        domain_of:
+        - SpatialReference
+        range: string
       spatial_aggregation_preserves:
         name: spatial_aggregation_preserves
         annotations:
@@ -10224,6 +10303,22 @@ classes:
       description: 'A level needs its type: 50 is a pressure in hPa, a height in metres
         or the number of a model layer (tier conditionally_core context "vertical
         level given").'
+    - preconditions:
+        slot_conditions:
+          target_geography_type:
+            name: target_geography_type
+            equals_string_in:
+            - census_block_group
+            - census_tract
+            - zcta
+            - county
+      postconditions:
+        slot_conditions:
+          target_geography_vintage:
+            name: target_geography_vintage
+            required: true
+      description: Census units are redrawn, so their code alone does not say which
+        polygon a value sits on (tier conditionally_core context "census target geography").
   Geometry:
     name: Geometry
     annotations:
