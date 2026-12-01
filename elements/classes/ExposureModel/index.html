@@ -325,7 +325,7 @@
 <p><span class="envar-classname">ExposureModel</span></p>
 <p class="envar-lead">The model class that produced the values (interpolation, reanalysis, ML, statistical blend, equation), its inputs, its methods-paper DOI, its cross-validation skill, known biases, and any bias correction. One per record; may be null for direct observation.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">11 fields</span>
+<p><span class="envar-metachip">12 fields</span>
 <span class="envar-metachip">1 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/ExposureModel">envar:class/ExposureModel</a></span></p>
 </div>
@@ -886,9 +886,98 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Optional</span>
 <span class="envar-groupnote">Include when available</span>
-<span class="envar-groupcount">4 fields</span>
+<span class="envar-groupcount">5 fields</span>
 </div>
 <div class="envar-cards">
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Basis of Spatial Detail</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>exposure_model_spatial_detail_basis</code> · range <a href="../../enums/SpatialDetailBasisEnum/">SpatialDetailBasisEnum</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>A map with small tiles is not always a detailed map. If the values were spread out from a few weather stations, tiles next to each other get nearly the same number, even when one is a park and the other a car park. This field says where the differences between tiles come from.</p>
+</div>
+<div class="envar-desc">
+<p>Where the differences between neighbouring cells of the source product come from: an observation of each cell, finer data that were averaged, or a model, and then the most detailed kind of information about the cell that the model uses. The cell size says how fine the grid is; this slot says whether the values hold information at that scale. PRISM at 800 m is <code>terrain</code>: a park and a car park in neighbouring cells with the same terrain get nearly the same value. Read from the product documentation, and the same for every record of a product. Left out for station data, which have no cells.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Example</p>
+<div class="envar-eg">
+<p><code>terrain</code> — <span class="egdesc">Daymet V4 (station observations and a digital elevation model)</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="Each cell holds an observation of that cell, such as a satellite pixel (MODIS land surface temperature at 1 km)."><code>cell_observation</code> <span class="vdesc">Each cell holds an observation of that cell, such as a satellite pixel (MODIS...</span></span>
+<span class="envar-value" title="Each cell summarises data of finer resolution, so the variation inside a cell was in the input and is averaged out (CHEL: census tract values on H3 resolution 3 hexagons)."><code>finer_data_aggregated</code> <span class="vdesc">Each cell summarises data of finer resolution, so the variation inside a cell...</span></span>
+<span class="envar-value" title="Modelled with building or street geometry: an urban canopy scheme in a numerical model (WRF with UCM, BEP or BEM) or covariates such as building height."><code>urban_form</code> <span class="vdesc">Modelled with building or street geometry: an urban canopy scheme in a numeri...</span></span>
+<span class="envar-value" title="Modelled with the land cover, land use, vegetation or imperviousness of the cell and no building geometry: as covariates (Di et al. 2019 PM2.5) or through the land surface scheme of a numerical weather model or reanalysis (HRRR, ERA5, ERA5-Land)."><code>land_cover</code> <span class="vdesc">Modelled with the land cover, land use, vegetation or imperviousness of the c...</span></span>
+<span class="envar-value" title="Interpolated or downscaled with elevation or other terrain covariates and no land cover (Daymet, PRISM; gridMET takes its spatial pattern from PRISM)."><code>terrain</code> <span class="vdesc">Interpolated or downscaled with elevation or other terrain covariates and no ...</span></span>
+<span class="envar-value" title="No information about the cell: values are interpolated from stations, or interpolated or copied from coarser cells or areas, by distance or overlap alone (C-HER: the county radon zone on every H3 resolution 8 hexagon of the county)."><code>coarser_data_only</code> <span class="vdesc">No information about the cell: values are interpolated from stations, or inte...</span></span>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 3 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “When within-tract heterogeneity is high, hex-level values approximate tract averages rather than local micro-patterns.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §4.6.1</div>
+<div class="envar-cov-note">CHEL says that a hexagon value is an average of tract values and does not show what varies inside a tract (the value `finer_data_aggregated`). Missing: said once in prose for the whole product, not a field, and nothing says what the tract values themselves rest on.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “EPA indoor radon estimates were not spatially downscaled, and all hexes within a county had the same value”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://arxiv.org/pdf/2511.03750v1">Hanson et al., Centralized Health and Exposomic Resource (C-HER): Analytic and AI-Ready Data for External Exposomic Research (arXiv:2511.03750)</a>, §3.3.2</div>
+<div class="envar-cov-note">For the radon zones the paper says that the hexagons carry the county value and no detail below the county (the value `coarser_data_only`). Missing: one dataset, in the paper, not a metadata field.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “County values aggregated to H3 cells”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.2.3, p. 11</div>
+<div class="envar-cov-note">The lineage notes of a resource say how it was made from its parent, in the example that county values were put on H3 cells. Missing: free text with no controlled value, and nothing about the model behind a source.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “as a new polygon table with the same attributes (the series of each monitor stays with its cell)”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/README.md">gaiaDB README.md</a>, Point Sources: Voronoi Cells and Nearest-Point Joins</div>
+<div class="envar-cov-note">The README of gaiaDB says that a source made with `backbone.create_voronoi_source` has cells that each hold the values of one monitor (the value `coarser_data_only`). Missing: only for this derived kind of source. The catalogue has no field that says what the cell values of a raster or of a modelled dataset rest on.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">No help page or vignette says what the cell values of a downloaded product rest on. Closest: the NARR vignette (another dataset than gridMET) remarks that the 32 km grid shows little variation across H3 resolution 8 hexagons, which is about the cell size.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “NARR is fairly coarse spatial resolution at ~32sq-km, so we don't see much spatial variability”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/vignettes/narr_workflow.Rmd">amadeus vignettes/narr_workflow.Rmd (another dataset than the one of the heat example)</a></div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">No container README says what the cell values of its product rest on. The daymet README gives the grid size only. The README of the `pm` container refers to the model repository and the paper for the model.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “produced on a 1 km x 1 km gridded surface over continental North America and Hawaii”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Background</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “More information on the development of the spatial model can be found at the”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/pm/3093955ee5a3cb9a3f574ae4ee1e2687a2504460/README.md">DeGAUSS pm README.md (another container than the one of the heat example)</a>, Geomarker Methods</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">Nothing in DDI-CDI, the CDIF handbook or I-ADOPT says what the cell values of a gridded dataset rest on. Closest: the CDIF geography chapter asks for a description of how the values are laid out in space (grid definition, precision, spacing).</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Say something about the spatial distribution and representation of values within a dataset (e.g. grid definition, point-cloud, precision, spacing)”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/universals/univgeography.md">CDIF handbook, universals/univgeography.md</a>, Geography</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>Two products with the same cell size can differ in whether their values follow the land surface at that scale. Gause et al. 2026 report that interpolation products without land surface inputs understate temperature differences within cities. Without this slot a consumer has to read the methods paper of each product to find out.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://doi.org/10.1007/s40572-026-00553-7">https://doi.org/10.1007/s40572-026-00553-7</a></p>
+</div>
+</details>
+</div>
 <div class="envar-card optional">
 <div class="envar-cardhead"><span class="envar-cardtitle">Reason Methods Paper DOI Is Missing</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
 <div class="envar-cardmeta">
@@ -1055,6 +1144,13 @@
 <td>Inputs to the model</td>
 </tr>
 <tr>
+<td><strong>Basis of Spatial Detail</strong></td>
+<td><code>exposure_model_spatial_detail_basis</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../enums/SpatialDetailBasisEnum/">SpatialDetailBasisEnum</a></td>
+<td>Where the differences between neighbouring cells of the source product come f...</td>
+</tr>
+<tr>
 <td><strong>Methods Paper DOI</strong></td>
 <td><code>exposure_model_paper_doi</code></td>
 <td>recommended</td>
@@ -1210,6 +1306,17 @@
 
 
 
+      ExposureModel : exposure_model_spatial_detail_basis
+
+
+
+
+
+        ExposureModel --&gt; "0..1" SpatialDetailBasisEnum : exposure_model_spatial_detail_basis
+        click SpatialDetailBasisEnum href "../../enums/SpatialDetailBasisEnum/"
+
+
+
       ExposureModel : exposure_model_type
 
 
@@ -1310,6 +1417,44 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExposureModel</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">exposure_model_spatial_detail_basis</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exposure_model_spatial_detail_basis</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Two products with the same cell size can differ in whether their values</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">follow the land surface at that scale. Gause et al. 2026 report that interpolation</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">products without land surface inputs understate temperature differences</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">within cities. Without this slot a consumer has to read the methods paper</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">of each product to find out.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A map with small tiles is not always a detailed map. If the values</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">were spread out from a few weather stations, tiles next to each other get</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">nearly the same number, even when one is a park and the other a car park.</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">This field says where the differences between tiles come from.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Where</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">differences</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">neighbouring</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">product</span>
+<span class="w">      </span><span class="s">come</span><span class="nv"> </span><span class="s">from:</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">observation</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">cell,</span><span class="nv"> </span><span class="s">finer</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">averaged,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">model,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">then</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">detailed</span><span class="nv"> </span><span class="s">kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">model</span><span class="nv"> </span><span class="s">uses.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">size</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">how</span><span class="nv"> </span><span class="s">fine</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">grid</span><span class="nv"> </span><span class="s">is;</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">whether</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">hold</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">scale.</span><span class="nv"> </span><span class="s">PRISM</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">800</span><span class="nv"> </span><span class="s">m</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`terrain`:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">park</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">car</span><span class="nv"> </span><span class="s">park</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">neighbouring</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">terrain</span><span class="nv"> </span><span class="s">get</span><span class="nv"> </span><span class="s">nearly</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span>
+<span class="w">      </span><span class="s">value.</span><span class="nv"> </span><span class="s">Read</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">documentation,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">of</span>
+<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">product.</span><span class="nv"> </span><span class="s">Left</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">station</span><span class="nv"> </span><span class="s">data,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">have</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">cells.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Basis of Spatial Detail</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">terrain</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Daymet V4 (station observations and a digital elevation model)</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1007/s40572-026-00553-7</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExposureModel</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExposureModel</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialDetailBasisEnum</span>
 <span class="w">  </span><span class="nt">exposure_model_paper_doi</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exposure_model_paper_doi</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>

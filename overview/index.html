@@ -1838,6 +1838,13 @@ name and value type in small print), then four columns:</p>
 <td>🟨 Recommended</td>
 </tr>
 <tr>
+<td><strong>Basis of Spatial Detail</strong><br><small><code>exposure_model_spatial_detail_basis</code> · <a href="#basis-of-spatial-detail">Basis of Spatial Detail</a> value</small></td>
+<td>Where the differences between neighbouring cells of the source product come from: an observation of each cell, finer data that were averaged, or a model, and then the most detailed kind of information about the cell that the model uses. The cell size says how fine the grid is; this slot says whether the values hold information at that scale. PRISM at 800 m is <code>terrain</code>: a park and a car park in neighbouring cells with the same terrain get nearly the same value. Read from the product documentation, and the same for every record of a product. Left out for station data, which have no cells.<br>💡 <em>A map with small tiles is not always a detailed map. If the values were spread out from a few weather stations, tiles next to each other get nearly the same number, even when one is a park and the other a car park. This field says where the differences between tiles come from.</em><br>↗ <a href="https://doi.org/10.1007/s40572-026-00553-7">DOI Foundation</a></td>
+<td>Two products with the same cell size can differ in whether their values follow the land surface at that scale. Gause et al. 2026 report that interpolation products without land surface inputs understate temperature differences within cities. Without this slot a consumer has to read the methods paper of each product to find out.</td>
+<td><code>terrain</code> — Daymet V4 (station observations and a digital elevation model)</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
 <td><strong>Methods Paper DOI</strong><br><small><code>exposure_model_paper_doi</code> · text</small></td>
 <td>DOI of the methods paper describing the model (Thornton et al. 2022 for Daymet; Abatzoglou 2013 for GridMET).<br>💡 <em>Scientists publish a paper describing exactly how a model works, and a DOI is a permanent web address for that paper. Recording it here means anyone can look up the full recipe behind the numbers, even years later.</em><br>↗ <a href="https://www.doi.org/">DOI Foundation</a></td>
 <td>The reproducibility anchor for how the value was made. Without it, anyone auditing or reproducing the analysis must guess which of several versions of a method the values actually came from.</td>
@@ -1947,6 +1954,42 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>satellite retrieval</strong></td>
 <td>Satellite-based retrieval algorithm.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="basis-of-spatial-detail">Basis of Spatial Detail<a class="headerlink" href="#basis-of-spatial-detail" title="Permanent link">¶</a></h3>
+<p>Where the differences between neighbouring cells of a product come from. For a modelled product the value names the most detailed kind of information about the cell that the model uses, in the order <code>urban_form</code>, <code>land_cover</code>, <code>terrain</code>, <code>coarser_data_only</code>. For a blend of products, the component that gives the spatial pattern counts.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cell observation</strong></td>
+<td>Each cell holds an observation of that cell, such as a satellite pixel (MODIS land surface temperature at 1 km).</td>
+</tr>
+<tr>
+<td><strong>finer data aggregated</strong></td>
+<td>Each cell summarises data of finer resolution, so the variation inside a cell was in the input and is averaged out (CHEL: census tract values on H3 resolution 3 hexagons).</td>
+</tr>
+<tr>
+<td><strong>urban form</strong></td>
+<td>Modelled with building or street geometry: an urban canopy scheme in a numerical model (WRF with UCM, BEP or BEM) or covariates such as building height.</td>
+</tr>
+<tr>
+<td><strong>land cover</strong></td>
+<td>Modelled with the land cover, land use, vegetation or imperviousness of the cell and no building geometry: as covariates (Di et al. 2019 PM2.5) or through the land surface scheme of a numerical weather model or reanalysis (HRRR, ERA5, ERA5-Land).</td>
+</tr>
+<tr>
+<td><strong>terrain</strong></td>
+<td>Interpolated or downscaled with elevation or other terrain covariates and no land cover (Daymet, PRISM; gridMET takes its spatial pattern from PRISM).</td>
+</tr>
+<tr>
+<td><strong>coarser data only</strong></td>
+<td>No information about the cell: values are interpolated from stations, or interpolated or copied from coarser cells or areas, by distance or overlap alone (C-HER: the county radon zone on every H3 resolution 8 hexagon of the county).</td>
 </tr>
 </tbody>
 </table>
