@@ -80,6 +80,7 @@ RESIDUAL_CONTEXT_PREDICATES: dict[str, Callable[[dict], bool]] = {
         _block(r, "spatial_reference").get("extraction_method") == "population_weighted_mean"
         or _block(r, "linkage_method").get("linkage_strategy") == "population_weighted_area_to_residence"
     ),
+    "vertical_level_type": lambda r: bool(_block(r, "data_layout").get("vertical_level_column")),
 }
 
 # Modules that SPEC.md §2 marks as omissible when not applicable. When the
