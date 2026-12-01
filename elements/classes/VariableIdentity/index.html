@@ -1494,33 +1494,33 @@
 </details>
 </div>
 <div class="envar-card optional">
-<div class="envar-cardhead"><span class="envar-cardtitle">Concept Cross-References</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardhead"><span class="envar-cardtitle">Exposure Concepts</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
 <div class="envar-cardmeta">
 <p><code>concept_mappings</code> · range <a href="../../types/Uriorcurie/">Uriorcurie</a> · cardinality * · multivalued</p>
 </div>
 <div class="envar-explain">
-<p>Different scientific communities keep different dictionaries of concepts. This is a list of "also known as" links pointing to the matching entries in those dictionaries, so people searching any of them can still find this measurement.</p>
+<p>The catalogue number of the exposure in a shared dictionary of exposures, so that two datasets about the same exposure can be recognised as such.</p>
 </div>
 <div class="envar-desc">
-<p>Cross-references binding this variable to other vocabularies and ontologies, each as a CURIE. One generic list rather than a slot per standard, so adding a vocabulary is a new prefix, not a schema change. Examples: <code>ECTO:0000012</code> (Environmental Conditions, Treatments and Exposures Ontology — cross-Monarch / cross-CHORDS alignment), <code>ENVO:01000339</code> (Environment Ontology — material or process exposed to), <code>LOINC:...</code> / <code>SNOMED:...</code> (where the variable has clinical coverage). Note: the <em>primary</em> downstream health-data binding, with its <code>concept_status</code>, stays in the structured <code>target_concept_*</code> slots — this list is for additional, status-free cross-references.</p>
+<p>Identifiers of the exposure this variable measures, each as a CURIE. Exact matches only, at most one per vocabulary: no broader or related terms, and no entry when no vocabulary has the exposure. The term names the exposure and not the statistic, which is in <code>cf_cell_methods</code> and the temporal slots: daily maximum air temperature is <code>ECTO:0000980</code>. Not in this list: the material or quality exposed to (an ENVO term), the measured quantity (<code>standard_name</code>) and the concept in the health-data vocabulary (<code>target_concept_id</code>).</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Examples</p>
 <div class="envar-eg">
-<p><code>ECTO:0000012</code> — <span class="egdesc">exposure to temperature (ECTO) — one element of the cross-reference list for the Daymet daily Tmax scenario</span></p>
+<p><code>ECTO:0000980</code> — <span class="egdesc">exposure to temperature of air in surroundings (Daymet daily Tmax scenario)</span></p>
 </div>
 <div class="envar-eg">
-<p><code>ENVO:03000049</code> — <span class="egdesc">temperature of air (ENVO) — a second element of the same cross-reference list</span></p>
+<p><code>ECTO:7000117</code> — <span class="egdesc">exposure to fine respirable suspended particulate matter (PM2.5 scenario)</span></p>
 </div>
 </div>
 <div class="envar-cov-row"><span class="k">evidence</span> not yet reviewed against any source</div>
 <details class="envar-why">
 <summary>Why it matters &amp; mappings</summary>
 <div class="envar-whyblock">
-<p>Cross-references to ontologies (ECTO, ENVO) and clinical codes (LOINC, SNOMED) let the variable be found and aligned across projects and communities; without them, cross-study harmonisation has to be redone by hand. Enrichment only — not needed to reproduce the value.</p>
+<p>The exposure identifier lets records of the same exposure be found and grouped across projects. Enrichment only: not needed to reproduce the value.</p>
 </div>
 <div class="envar-whyblock">
-<p><strong>See also:</strong> <a href="https://obofoundry.org/ontology/ecto.html">https://obofoundry.org/ontology/ecto.html</a>, <a href="https://obofoundry.org/ontology/envo.html">https://obofoundry.org/ontology/envo.html</a>, <a href="https://loinc.org/">https://loinc.org/</a></p>
+<p><strong>See also:</strong> <a href="https://obofoundry.org/ontology/ecto.html">https://obofoundry.org/ontology/ecto.html</a></p>
 </div>
 </details>
 </div>
@@ -1638,11 +1638,11 @@
 <td>Status of this variable's coverage in the target health-data vocabulary (`exi...</td>
 </tr>
 <tr>
-<td><strong>Concept Cross-References</strong></td>
+<td><strong>Exposure Concepts</strong></td>
 <td><code>concept_mappings</code></td>
 <td>optional</td>
 <td>* <br/> <a href="../../types/Uriorcurie/">Uriorcurie</a></td>
-<td>Cross-references binding this variable to other vocabularies and ontologies, ...</td>
+<td>Identifiers of the exposure this variable measures, each as a CURIE</td>
 </tr>
 <tr>
 <td><strong>Value Data Type</strong></td>
@@ -2319,38 +2319,31 @@
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
 <span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
-<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cross-references to ontologies (ECTO, ENVO) and clinical codes (LOINC,</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">SNOMED) let the variable be found and aligned across projects and communities;</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">without them, cross-study harmonisation has to be redone by hand. Enrichment</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">only — not needed to reproduce the value.</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">identifier</span><span class="nv"> </span><span class="s">lets</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">found</span>
+<span class="w">          </span><span class="s">and</span><span class="nv"> </span><span class="s">grouped</span><span class="nv"> </span><span class="s">across</span><span class="nv"> </span><span class="s">projects.</span><span class="nv"> </span><span class="s">Enrichment</span><span class="nv"> </span><span class="s">only:</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">needed</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">reproduce</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">          </span><span class="s">value.'</span>
 <span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
-<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Different scientific communities keep different dictionaries of concepts.</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">This is a list of "also known as" links pointing to the matching entries</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">in those dictionaries, so people searching any of them can still find this</span>
-<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">measurement.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Cross-references</span><span class="nv"> </span><span class="s">binding</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">variable</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">vocabularies</span><span class="nv"> </span><span class="s">and</span>
-<span class="w">      </span><span class="s">ontologies,</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">CURIE.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">generic</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">standard,</span>
-<span class="w">      </span><span class="s">so</span><span class="nv"> </span><span class="s">adding</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">vocabulary</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">prefix,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">change.</span><span class="nv"> </span><span class="s">Examples:</span><span class="nv"> </span><span class="s">`ECTO:0000012`</span>
-<span class="w">      </span><span class="s">(Environmental</span><span class="nv"> </span><span class="s">Conditions,</span><span class="nv"> </span><span class="s">Treatments</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">Exposures</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">cross-Monarch</span>
-<span class="w">      </span><span class="s">/</span><span class="nv"> </span><span class="s">cross-CHORDS</span><span class="nv"> </span><span class="s">alignment),</span><span class="nv"> </span><span class="s">`ENVO:01000339`</span><span class="nv"> </span><span class="s">(Environment</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">material</span>
-<span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">exposed</span><span class="nv"> </span><span class="s">to),</span><span class="nv"> </span><span class="s">`LOINC:...`</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">`SNOMED:...`</span><span class="nv"> </span><span class="s">(where</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">variable</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">clinical</span>
-<span class="w">      </span><span class="s">coverage).</span><span class="nv"> </span><span class="s">Note:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">*primary*</span><span class="nv"> </span><span class="s">downstream</span><span class="nv"> </span><span class="s">health-data</span><span class="nv"> </span><span class="s">binding,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">`concept_status`,</span>
-<span class="w">      </span><span class="s">stays</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">structured</span><span class="nv"> </span><span class="s">`target_concept_*`</span><span class="nv"> </span><span class="s">slots</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">additional,</span>
-<span class="w">      </span><span class="s">status-free</span><span class="nv"> </span><span class="s">cross-references.'</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Concept Cross-References</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The catalogue number of the exposure in a shared dictionary of exposures,</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">so that two datasets about the same exposure can be recognised as such.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Identifiers</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">variable</span><span class="nv"> </span><span class="s">measures,</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">CURIE.</span>
+<span class="w">      </span><span class="s">Exact</span><span class="nv"> </span><span class="s">matches</span><span class="nv"> </span><span class="s">only,</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">vocabulary:</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">broader</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">related</span><span class="nv"> </span><span class="s">terms,</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">entry</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">vocabulary</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">exposure.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">exposure</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">statistic,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`cf_cell_methods`</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">temporal</span><span class="nv"> </span><span class="s">slots:</span>
+<span class="w">      </span><span class="s">daily</span><span class="nv"> </span><span class="s">maximum</span><span class="nv"> </span><span class="s">air</span><span class="nv"> </span><span class="s">temperature</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`ECTO:0000980`.</span><span class="nv"> </span><span class="s">Not</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">list:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">material</span>
+<span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">quality</span><span class="nv"> </span><span class="s">exposed</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">(an</span><span class="nv"> </span><span class="s">ENVO</span><span class="nv"> </span><span class="s">term),</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">measured</span><span class="nv"> </span><span class="s">quantity</span><span class="nv"> </span><span class="s">(`standard_name`)</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">concept</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">health-data</span><span class="nv"> </span><span class="s">vocabulary</span><span class="nv"> </span><span class="s">(`target_concept_id`).'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Exposure Concepts</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ECTO:0000012</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exposure to temperature (ECTO) — one element of the cross-reference</span>
-<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">list for the Daymet daily Tmax scenario</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ENVO:03000049</span>
-<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature of air (ENVO) — a second element of the same cross-reference</span>
-<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">list</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ECTO:0000980</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exposure to temperature of air in surroundings (Daymet daily Tmax</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">scenario)</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ECTO:7000117</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exposure to fine respirable suspended particulate matter (PM2.5</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">scenario)</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://obofoundry.org/ontology/ecto.html</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://obofoundry.org/ontology/envo.html</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://loinc.org/</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VariableIdentity</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VariableIdentity</span>
