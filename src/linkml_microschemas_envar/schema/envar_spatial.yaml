@@ -107,6 +107,9 @@ classes:
     title: Regular Grid
     description: >-
       Evenly spaced grid, projected or lat/lon, with one nominal cell size.
+      Includes grids with different x and y cell sizes and grids defined in
+      degrees; `native_spatial_resolution_m` states which single figure such
+      a grid gets.
     slots:
     - native_spatial_resolution_m
     slot_usage:
@@ -236,6 +239,13 @@ slots:
       Native spatial resolution of the source product in metres. Daymet = 1000,
       GridMET ≈ 4000, NARR ≈ 32000. Exists on `RegularGrid` only, where it is
       mandatory; other geometries have no single cell size in metres.
+      One number per grid. For a grid with different x and y cell sizes it is
+      the larger side. For a grid defined in degrees it is the nominal size
+      the producer states in metres or kilometres (gridMET, 1/24 degree:
+      about 4000); where the producer states none, the larger side converted
+      at the equator, where one degree is about 111 km. The exact cell size,
+      e.g. "0.625 x 0.5 degree (longitude by latitude)" for MERRA-2, goes in
+      `native_spatial_resolution_descriptor`.
     examples:
     - value: "1000"
       description: Daymet V4 1 km grid
@@ -243,6 +253,7 @@ slots:
     - https://daymet.ornl.gov/
     - https://www.climatologylab.org/gridmet.html
     - https://psl.noaa.gov/data/gridded/data.narr.html
+    - https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf
 
     annotations:
       tier: conditionally_core

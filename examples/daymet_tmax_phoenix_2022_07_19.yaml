@@ -24,7 +24,7 @@ variable_identity:
   target_concept_id_missing_reason: not_provided_by_source
   concept_status: gap
   concept_mappings:
-    - ECTO:0000012
+    - ECTO:0000980
   value_data_type: continuous_numeric
   spatial_extensivity: intensive
   value_range_plausible_min: -50
@@ -59,6 +59,7 @@ temporal_reference:
   extraction_window_start: "2018-05-01"
   extraction_window_end: "2022-09-30"
   calendar: daymet_365    # Daymet keeps Feb 29 but drops Dec 31 in leap years — not gregorian
+  months_covered: [5, 6, 7, 8, 9]    # warm season only: 1 May to 30 September
 
 exposure_model:
   exposure_model_type: spatial_interpolation

@@ -29,8 +29,8 @@ classes:
   TemporalReference:
     title: Temporal Reference
     description: >-
-      Temporal provenance of an environmental exposure value: native temporal
-      grain, aggregation rule, day-boundary convention, coverage of the source
+      Temporal provenance of an environmental exposure value: temporal grain
+      of the values and of the source product, aggregation rule, day-boundary convention, coverage of the source
       product, the extraction window the run actually pulled, and calendar.
       One per record.
     see_also:
@@ -49,6 +49,11 @@ classes:
     - extraction_window_start
     - extraction_window_end
     - calendar
+    - time_zone
+    - temporal_sampling_interval_seconds
+    - native_temporal_resolution
+    - native_time_zone
+    - months_covered
     slot_usage:
       temporal_resolution:
         required: true
@@ -66,7 +71,9 @@ slots:
   temporal_resolution:
     title: Temporal Resolution
     range: TemporalResolutionEnum
-    description: Native temporal grain of the values.
+    description: >-
+      Temporal grain of the values in the record. The grain of the source
+      product is `native_temporal_resolution`.
     examples:
     - value: daily
       description: Daymet Tmax — one value per day.
@@ -143,9 +150,17 @@ slots:
     range: DayBoundaryConventionEnum
     description: >-
       Where the 24-hour day window starts. **Mandatory.** Daymet =
-      `local_midnight`; PRISM = `24h_ending_1200_GMT`; NARR / ERA5 sub-daily =
-      `utc_midnight`. The single most-omitted slot in the literature and a
-      known source of cross-study disagreement.
+      `local_midnight`; PRISM = `ending_1200_gmt`; days cut at 00:00 UTC from
+      NARR or ERA5 sub-daily data = `utc_midnight`.
+      The single most-omitted slot in the literature and a
+      known source of cross-study disagreement. The slot describes the days
+      of the values in the record. Daily values that a pipeline computed
+      itself from sub-daily source data have the window the pipeline used,
+      not one of the source product: ERA5 hourly temperature aggregated at
+      local midnight of each residence is `local_midnight`. Values taken
+      from a daily source product keep the window of that product, since
+      daily data cannot be cut into other days: the two differ only for a
+      sub-daily source, which has timestamps and no day window.
     examples:
     - value: local_midnight
       description: Daymet convention — day starts at local midnight.
@@ -304,6 +319,174 @@ slots:
         simplify — for example pretending every year has exactly 365 days (no
         leap days) or twelve 30-day months. If you line those dates up against
         a real calendar without converting, they slowly drift out of sync.
+  time_zone:
+    title: Time Zone
+    range: string
+    pattern: "^(UTC|[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+|local_standard_time|local_civil_time|local_solar_time)$"
+    description: >-
+      Time zone of the timestamps and date labels of the values. An IANA time
+      zone name when all values are in one zone (`UTC`, `America/Phoenix`), or
+      a fixed offset from UTC written `+hh:mm` or `-hh:mm`. When each location
+      is in its own zone: `local_standard_time` (no daylight saving time),
+      `local_civil_time` (daylight saving time where it is observed) or
+      `local_solar_time` (UTC plus the longitude in degrees / 15, in hours).
+      For daily values it says which local time a `local_` value of
+      `day_boundary_convention` means.
+    examples:
+    - value: UTC
+      description: ERA5, whose valid times are in UTC.
+    - value: local_standard_time
+      description: US EPA AQS hourly files, columns `Date Local` and `Time Local`.
+    - value: local_solar_time
+      description: MODIS MOD11A1 `Day_view_time` and `Night_view_time`.
+    see_also:
+    - https://www.iana.org/time-zones
+    - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+    - https://aqs.epa.gov/aqsweb/airdata/FileFormats.html
+    - https://modis-land.gsfc.nasa.gov/pdf/MOD11_User_Guide_V61.pdf
+    annotations:
+      tier: optional
+      justification: >-
+        An hourly value stamped 14:00 is a different hour in UTC, in local
+        standard time and in local time with daylight saving time, and
+        `local_midnight` alone does not say whether the day follows daylight
+        saving time.
+      explanation: >-
+        Says which clock the times and dates in the data are read on: world
+        time (UTC), one named zone, or the local clock of each place.
+  temporal_sampling_interval_seconds:
+    title: Sampling Interval (seconds)
+    range: integer
+    minimum_value: 1
+    description: >-
+      Time between the successive source values that
+      `temporal_aggregation_method` summarises into one value: 3600 for a
+      daily mean computed from hourly data, 21600 for a daily value built
+      from four 6-hourly analyses. Equal to
+      `temporal_aggregation_window_seconds` when each value comes from one
+      source value. Leave out when the source values are not evenly spaced.
+      How the source values were made (reanalysis, interpolation) is in
+      `exposure_model_type`.
+    examples:
+    - value: "3600"
+      description: Daily mean computed from ERA5 hourly data.
+    - value: "86400"
+      description: >-
+        gaiaCatalog monthly PM2.5 per US county, computed from daily CDC
+        predictions.
+    see_also:
+    - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+    - https://github.com/OHDSI/gaiaCatalog
+    annotations:
+      tier: optional
+      justification: >-
+        A daily mean of 24 hourly values and a daily mean of 4 values six
+        hours apart are both `daily` and can differ. The window divided by
+        this interval gives the number of source values behind each value.
+      explanation: >-
+        A daily number can be built from 24 hourly readings or from 4 readings
+        six hours apart. This says how far apart the readings were.
+  native_temporal_resolution:
+    title: Native Temporal Resolution
+    range: TemporalResolutionEnum
+    description: >-
+      Temporal grain of the source product as published, before any step of
+      the pipeline: `hourly` for ERA5 hourly data, `daily` for Daymet. When it
+      is finer than `temporal_resolution`, the pipeline computed the values
+      in the record, and when it is also finer than a day, the pipeline chose
+      the day window in `day_boundary_convention`. When the two are equal,
+      grain and day window are those of the product. Not the same as
+      `temporal_sampling_interval_seconds` when the pipeline has more than
+      one step: a weekly mean of daily maxima computed from hourly data is
+      `hourly` here and 86400 there.
+    examples:
+    - value: hourly
+      description: ERA5 hourly data on single levels, delivered as a daily maximum.
+    - value: daily
+      description: Daymet, delivered as daily values.
+    see_also:
+    - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+    - https://daymet.ornl.gov/
+    annotations:
+      tier: optional
+      justification: >-
+        `temporal_resolution: daily` on ERA5 hourly data and on ERA5 daily
+        statistics looks the same. Only with the grain of the product is it
+        visible whether the producer or the pipeline cut the days.
+      explanation: >-
+        How often the original dataset has a number, before anyone summarised
+        it. If the original is hourly and the delivered values are daily, the
+        pipeline turned hours into days.
+  native_time_zone:
+    title: Native Time Zone
+    range: string
+    pattern: "^(UTC|[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+|local_standard_time|local_civil_time|local_solar_time)$"
+    description: >-
+      Time zone of the timestamps of the source product as published, written
+      as in `time_zone`: `UTC` for ERA5 hourly data. For a product finer than
+      a day. Leave out for a daily or coarser product, whose day window is in
+      `day_boundary_convention`. When it differs from `time_zone`, the
+      pipeline converted the timestamps before it cut the days.
+    examples:
+    - value: UTC
+      description: >-
+        ERA5 hourly data, delivered as daily maxima per local day in Phoenix
+        (`time_zone: America/Phoenix`).
+    - value: local_standard_time
+      description: US EPA AQS hourly files read by `Date Local` and `Time Local`.
+    see_also:
+    - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+    - https://aqs.epa.gov/aqsweb/airdata/FileFormats.html
+    annotations:
+      tier: optional
+      justification: >-
+        `time_zone` gives the clock of the delivered values. That hourly UTC
+        stamps were shifted by seven hours to get Phoenix days is visible
+        only when the clock of the source is recorded too.
+      explanation: >-
+        Which clock the original dataset used for its timestamps. If it is
+        not the clock of the delivered values, somebody converted the times
+        along the way.
+  months_covered:
+    title: Months Covered
+    range: MonthOfYear
+    multivalued: true
+    description: >-
+      Calendar months (1 to 12) that the values cover, when part of the year
+      is left out by design: `[6, 7, 8]` for a June to August mean,
+      `[11, 12, 1, 2, 3]` for a November to March season. Months and not
+      season names, because summer is other months in the southern
+      hemisphere. Leave out when the values cover all twelve months.
+      `temporal_resolution` and `temporal_aggregation_window_seconds` still
+      give the step between values: one warm-season mean per year is `annual`
+      with `[5, 6, 7, 8, 9]`, a daily series kept only for the warm season is
+      `daily` with the same list.
+    examples:
+    - value: "6"
+      description: >-
+        DeGAUSS greenspace EVI, a composite of images from 10 to 25 June 2018.
+    see_also:
+    - https://degauss.org/greenspace/
+    annotations:
+      tier: optional
+      justification: >-
+        A June to August mean and an annual mean of the same variable are
+        different exposures, and a series without the winter cannot support
+        a whole-year analysis. The extraction window gives only the first and
+        the last date.
+      explanation: >-
+        Some values only count part of the year, such as the summer. This
+        lists the months that are counted, by number, so that it reads the
+        same north and south of the equator.
+
+types:
+
+  MonthOfYear:
+    typeof: integer
+    description: A calendar month as a number, 1 (January) to 12 (December).
+    minimum_value: 1
+    maximum_value: 12
+
 #────────────────────────────────────────────────────────────────
 # ENUMS
 #────────────────────────────────────────────────────────────────
@@ -312,7 +495,7 @@ enums:
 
   TemporalResolutionEnum:
     title: Temporal Resolution
-    description: Native temporal grain of the source product.
+    description: A temporal grain, as the time between two successive values.
     permissible_values:
       instantaneous:
         description: Instantaneous snapshot at a timestamp.
@@ -374,11 +557,13 @@ enums:
       local_midnight:
         description: >-
           Day starts at local midnight at the target location. Daymet
-          convention.
+          convention. When the target is the residence of a person, each
+          subject has the window of the time zone of that residence, so the
+          window in UTC differs between subjects.
       utc_midnight:
         description: >-
-          Day starts at 00:00 UTC. NARR / ERA5 sub-daily are computed against
-          this.
+          Day starts at 00:00 UTC. Usual for daily values computed from NARR
+          or ERA5 sub-daily data, whose timestamps are in UTC.
       ending_1200_gmt:
         title: 24h ending 1200 GMT
         description: >-
