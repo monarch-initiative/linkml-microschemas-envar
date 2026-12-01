@@ -73,13 +73,30 @@ classes:
         required: true
       indoor_outdoor:
         required: true
-      equation_variant:
-        required: true
-      equation_inputs:
-        required: true
-      equation_validity_range:
-        required: true
     rules:
+    - description: >-
+        WBGT, Heat Index and UTCI records must state the equation variant, its
+        inputs and its validity range. For the other families the three slots
+        are optional. A metric that is not computed from an equation (tmax,
+        tmin, tmean, land_surface_temperature) leaves them empty and sets
+        `equation_variant_missing_reason` to `not_applicable` (tier
+        conditionally_core context "equation-based metrics").
+      preconditions:
+        slot_conditions:
+          heat_metric_family:
+            equals_string_in:
+            - heat_index
+            - wbgt_outdoor
+            - wbgt_indoor
+            - utci
+      postconditions:
+        slot_conditions:
+          equation_variant:
+            required: true
+          equation_inputs:
+            required: true
+          equation_validity_range:
+            required: true
     - description: >-
         Heat-wave-flag metrics must state which of the (at least seven,
         mutually unconvertible) heat-wave definitions was used and the
@@ -175,7 +192,10 @@ slots:
     description: >-
       For derived heat metrics, the equation variant used. Mandatory for
       WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same
-      inputs can differ by 2-3 °C.
+      inputs can differ by 2-3 °C. Empty, with
+      `equation_variant_missing_reason: not_applicable`, for a metric that is
+      not computed from an equation (tmax, tmin, tmean, land surface
+      temperature).
     examples:
     - value: "liljegren_2008"
       description: Liljegren et al. 2008 outdoor WBGT formulation
@@ -232,8 +252,9 @@ slots:
       sidecar referenced here and listed as a step in `provenance_chain`, so
       the divergence stays explicit and checkable.
 
-      Conditionally-Core: optional for a single-input metric, mandatory the
-      moment a metric has more than one input.
+      Conditionally-Core: optional for a single-input metric, mandatory for
+      the families that always have more than one input (WBGT, Heat Index,
+      UTCI).
     examples:
     - object:
         input_role: air_temperature
@@ -699,12 +720,14 @@ slots:
         it is.
   percentile_reference_seasonal_window:
     title: Percentile Reference Seasonal Window
-    range: string
+    range: PercentileReferenceSeasonalWindowEnum
     description: >-
-      Seasonal window over which the reference was computed. One of
-      `annual`, `warm_season_may_sep`, `calendar_month`.
+      Days of the year that are pooled into the reference distribution:
+      all days, the days of one season, the days of each calendar month
+      separately, or a window of days around each calendar day.
     examples:
     - value: "warm_season_may_sep"
+      description: 95th percentile of the 1 May to 30 September days
 
     annotations:
       tier: recommended
@@ -916,3 +939,40 @@ enums:
         see_also:
         - https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html
         - https://www.neighborhoodatlas.medicine.wisc.edu/
+
+  PercentileReferenceSeasonalWindowEnum:
+    title: Percentile Reference Seasonal Window
+    description: >-
+      Days of the year that are pooled into the reference distribution
+      behind a percentile threshold.
+    permissible_values:
+      annual:
+        description: >-
+          All days of the year, giving one threshold per location. The
+          Excess Heat Factor computes its 95th percentile of daily mean
+          temperature this way.
+        see_also:
+        - https://doi.org/10.3390/ijerph120100227
+      warm_season_may_sep:
+        description: >-
+          The days from 1 May to 30 September, giving one threshold per
+          location. Anderson and Bell 2011 and the CDC WONDER heat wave days
+          data use this window.
+        see_also:
+        - https://doi.org/10.1289/ehp.1002313
+        - https://wonder.cdc.gov/wonder/help/heatwavedays.html
+      calendar_month:
+        description: >-
+          The days of one calendar month, giving a separate threshold for
+          each month. The EuroHEAT heat-wave definition uses the 90th
+          percentile of the monthly distribution.
+        see_also:
+        - https://doi.org/10.1186/1476-069X-9-37
+      calendar_day_window:
+        description: >-
+          A separate reference distribution for each calendar day, pooled
+          from the days inside a window centred on that day in every year of
+          the reference period. ETCCDI TX90p and WSDI use a 5-day window. The
+          length of the window is not recorded.
+        see_also:
+        - http://etccdi.pacificclimate.org/list_27_indices.shtml

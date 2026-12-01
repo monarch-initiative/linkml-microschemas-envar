@@ -34,6 +34,9 @@ classes:
       they are the hooks the exposure record needs so a health-side row can
       resolve back to its provenance. The target layer is named in
       `health_layer_target`, so no single model is privileged. One per record.
+      Worked example: `examples/scenarios/standards/omop_gaia_daymet_tmax.yaml`,
+      translated from a GAIA/OMOP run in which
+      `external_exposure.exposure_source_value` holds the `provenance_id`.
     see_also:
     - https://ohdsi.github.io/CommonDataModel/
     - https://biodatacatalyst.nhlbi.nih.gov/
@@ -69,6 +72,12 @@ classes:
       published FAIR object (Zenodo / Dryad / C-HER / etc.). Most slots are
       pulled from other modules; this class names the required-for-deposit
       subset and adds a few deposit-specific slots.
+      Recommended practice: deposit the input datasets, the output dataset and
+      model outputs in a repository that assigns DOIs, such as Zenodo. The DOI
+      of the deposited output goes in `deposit_doi`; a deposited input or
+      model output the values come from is cited in `source_dataset_doi`.
+      Worked example with all slots filled (illustrative Zenodo DOI):
+      `tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml`.
     see_also:
     - https://www.go-fair.org/fair-principles/
     - https://zenodo.org/
