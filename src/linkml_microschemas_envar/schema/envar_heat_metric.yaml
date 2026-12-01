@@ -73,13 +73,30 @@ classes:
         required: true
       indoor_outdoor:
         required: true
-      equation_variant:
-        required: true
-      equation_inputs:
-        required: true
-      equation_validity_range:
-        required: true
     rules:
+    - description: >-
+        WBGT, Heat Index and UTCI records must state the equation variant, its
+        inputs and its validity range. For the other families the three slots
+        are optional. A metric that is not computed from an equation (tmax,
+        tmin, tmean, land_surface_temperature) leaves them empty and sets
+        `equation_variant_missing_reason` to `not_applicable` (tier
+        conditionally_core context "equation-based metrics").
+      preconditions:
+        slot_conditions:
+          heat_metric_family:
+            equals_string_in:
+            - heat_index
+            - wbgt_outdoor
+            - wbgt_indoor
+            - utci
+      postconditions:
+        slot_conditions:
+          equation_variant:
+            required: true
+          equation_inputs:
+            required: true
+          equation_validity_range:
+            required: true
     - description: >-
         Heat-wave-flag metrics must state which of the (at least seven,
         mutually unconvertible) heat-wave definitions was used and the
@@ -175,7 +192,10 @@ slots:
     description: >-
       For derived heat metrics, the equation variant used. Mandatory for
       WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same
-      inputs can differ by 2-3 °C.
+      inputs can differ by 2-3 °C. Empty, with
+      `equation_variant_missing_reason: not_applicable`, for a metric that is
+      not computed from an equation (tmax, tmin, tmean, land surface
+      temperature).
     examples:
     - value: "liljegren_2008"
       description: Liljegren et al. 2008 outdoor WBGT formulation
@@ -232,8 +252,9 @@ slots:
       sidecar referenced here and listed as a step in `provenance_chain`, so
       the divergence stays explicit and checkable.
 
-      Conditionally-Core: optional for a single-input metric, mandatory the
-      moment a metric has more than one input.
+      Conditionally-Core: optional for a single-input metric, mandatory for
+      the families that always have more than one input (WBGT, Heat Index,
+      UTCI).
     examples:
     - object:
         input_role: air_temperature
