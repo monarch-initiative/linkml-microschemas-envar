@@ -724,10 +724,13 @@ enums:
       local_midnight:
         text: local_midnight
         description: Day starts at local midnight at the target location. Daymet convention.
+          When the target is the residence of a person, each subject has the window
+          of the time zone of that residence, so the window in UTC differs between
+          subjects.
       utc_midnight:
         text: utc_midnight
-        description: Day starts at 00:00 UTC. NARR / ERA5 sub-daily are computed against
-          this.
+        description: Day starts at 00:00 UTC. Usual for daily values computed from
+          NARR or ERA5 sub-daily data, whose timestamps are in UTC.
       ending_1200_gmt:
         text: ending_1200_gmt
         description: 24-hour window ending 12:00 GMT, used by PRISM and historically
@@ -3428,9 +3431,16 @@ slots:
         value: When does "Tuesday" start and end for this dataset — midnight local
           time, midnight in London, or noon-to-noon? Different products genuinely
           disagree, which changes which hot afternoon lands on which day.
-    description: Where the 24-hour day window starts. **Mandatory.** Daymet = `local_midnight`;
-      PRISM = `24h_ending_1200_GMT`; NARR / ERA5 sub-daily = `utc_midnight`. The single
-      most-omitted slot in the literature and a known source of cross-study disagreement.
+    description: 'Where the 24-hour day window starts. **Mandatory.** Daymet = `local_midnight`;
+      PRISM = `ending_1200_gmt`; days cut at 00:00 UTC from NARR or ERA5 sub-daily
+      data = `utc_midnight`. The single most-omitted slot in the literature and a
+      known source of cross-study disagreement. The slot describes the days of the
+      values in the record. Daily values that a pipeline computed itself from sub-daily
+      source data have the window the pipeline used, not one of the source product:
+      ERA5 hourly temperature aggregated at local midnight of each residence is `local_midnight`.
+      Values taken from a daily source product keep the window of that product, since
+      daily data cannot be cut into other days: the two differ only for a sub-daily
+      source, which has timestamps and no day window.'
     title: Day-Boundary Convention
     examples:
     - value: local_midnight
@@ -10418,10 +10428,17 @@ classes:
             value: When does "Tuesday" start and end for this dataset — midnight local
               time, midnight in London, or noon-to-noon? Different products genuinely
               disagree, which changes which hot afternoon lands on which day.
-        description: Where the 24-hour day window starts. **Mandatory.** Daymet =
-          `local_midnight`; PRISM = `24h_ending_1200_GMT`; NARR / ERA5 sub-daily =
-          `utc_midnight`. The single most-omitted slot in the literature and a known
-          source of cross-study disagreement.
+        description: 'Where the 24-hour day window starts. **Mandatory.** Daymet =
+          `local_midnight`; PRISM = `ending_1200_gmt`; days cut at 00:00 UTC from
+          NARR or ERA5 sub-daily data = `utc_midnight`. The single most-omitted slot
+          in the literature and a known source of cross-study disagreement. The slot
+          describes the days of the values in the record. Daily values that a pipeline
+          computed itself from sub-daily source data have the window the pipeline
+          used, not one of the source product: ERA5 hourly temperature aggregated
+          at local midnight of each residence is `local_midnight`. Values taken from
+          a daily source product keep the window of that product, since daily data
+          cannot be cut into other days: the two differ only for a sub-daily source,
+          which has timestamps and no day window.'
         title: Day-Boundary Convention
         examples:
         - value: local_midnight

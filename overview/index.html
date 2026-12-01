@@ -1287,7 +1287,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Day-Boundary Convention</strong><br><small><code>day_boundary_convention</code> · <a href="#day-boundary-convention">Day-Boundary Convention</a> value</small></td>
-<td>Where the 24-hour day window starts. <strong>Mandatory.</strong> Daymet = <code>local_midnight</code>; PRISM = <code>24h_ending_1200_GMT</code>; NARR / ERA5 sub-daily = <code>utc_midnight</code>. The single most-omitted slot in the literature and a known source of cross-study disagreement.<br>💡 <em>When does "Tuesday" start and end for this dataset — midnight local time, midnight in London, or noon-to-noon? Different products genuinely disagree, which changes which hot afternoon lands on which day.</em><br>↗ <a href="https://daymet.ornl.gov/">Daymet</a> · <a href="https://prism.oregonstate.edu/">PRISM</a> · <a href="https://psl.noaa.gov/data/gridded/data.narr.html">NARR</a></td>
+<td>Where the 24-hour day window starts. <strong>Mandatory.</strong> Daymet = <code>local_midnight</code>; PRISM = <code>ending_1200_gmt</code>; days cut at 00:00 UTC from NARR or ERA5 sub-daily data = <code>utc_midnight</code>. The single most-omitted slot in the literature and a known source of cross-study disagreement. The slot describes the days of the values in the record. Daily values that a pipeline computed itself from sub-daily source data have the window the pipeline used, not one of the source product: ERA5 hourly temperature aggregated at local midnight of each residence is <code>local_midnight</code>. Values taken from a daily source product keep the window of that product, since daily data cannot be cut into other days: the two differ only for a sub-daily source, which has timestamps and no day window.<br>💡 <em>When does "Tuesday" start and end for this dataset — midnight local time, midnight in London, or noon-to-noon? Different products genuinely disagree, which changes which hot afternoon lands on which day.</em><br>↗ <a href="https://daymet.ornl.gov/">Daymet</a> · <a href="https://prism.oregonstate.edu/">PRISM</a> · <a href="https://psl.noaa.gov/data/gridded/data.narr.html">NARR</a></td>
 <td>The single most-omitted slot in the environmental-health literature and a known source of cross-study disagreement: Daymet's local-midnight day and PRISM's 24h-ending-1200-GMT day slice the same thermometer readings differently, so the "daily Tmax" for the same calendar date can differ between products and lagged analyses can shift by a whole day. It is also the exposure-side half of the day-boundary cross-check against the clinical-side <code>clinical_date_assignment_convention</code>.</td>
 <td><code>local_midnight</code> — Daymet convention — day starts at local midnight.<br><code>not_applicable</code> — Annual PM2.5 aggregate — no day boundary is meaningful.</td>
 <td>🟥 Core<br><em>(required)</em></td>
@@ -1433,11 +1433,11 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>local midnight</strong></td>
-<td>Day starts at local midnight at the target location. Daymet convention.</td>
+<td>Day starts at local midnight at the target location. Daymet convention. When the target is the residence of a person, each subject has the window of the time zone of that residence, so the window in UTC differs between subjects.</td>
 </tr>
 <tr>
 <td><strong>utc midnight</strong></td>
-<td>Day starts at 00:00 UTC. NARR / ERA5 sub-daily are computed against this.</td>
+<td>Day starts at 00:00 UTC. Usual for daily values computed from NARR or ERA5 sub-daily data, whose timestamps are in UTC.</td>
 </tr>
 <tr>
 <td><strong>24h ending 1200 GMT</strong></td>
