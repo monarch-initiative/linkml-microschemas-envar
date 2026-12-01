@@ -1,0 +1,24 @@
+# Explainers
+
+Plain-language explainers of schema changes and decisions, each with a worked example.
+
+| Explainer | Slots | Issue | PR |
+|---|---|---|---|
+| [Spatial extensivity](spatial-extensivity.md) | `spatial_extensivity` | [#73](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/73) | [#101](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101) |
+| [Basis of spatial detail](spatial-detail-basis.md) | `exposure_model_spatial_detail_basis` | [#64](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/64) | [#103](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/103) |
+| [Vintage of the target geography](target-geography-vintage.md) | `target_geography_vintage` | [#46](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/46) | [#109](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/109) |
+| [Equation slots of a heat metric](equation-slots.md) | `equation_variant`, `equation_inputs`, `equation_validity_range` | [#91](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/91) | [#110](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/110) |
+| [Seasonal window of the percentile reference](percentile-reference-season.md) | `percentile_reference_seasonal_window` | [#100](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/100) | [#111](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/111) |
+| [Day boundary of the delivered values](day-boundary-convention.md) | `day_boundary_convention` | [#83](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/83) | [#112](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/112) |
+| [Six questions answered in slot descriptions](scope-descriptions.md) | `exposure_model_known_biases`, `geocoding_score_propagated`, `exposure_model_cross_validation_r2`, `value_range_plausible_min`, `value_range_plausible_max`, `units_ucum`, `unit_conversion_formula`, `native_spatial_resolution_m` | [#19](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/19), [#32](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/32), [#33](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/33), [#38](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/38), [#39](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/39), [#106](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/106) | [#113](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/113) |
+| [Column of the vertical level](vertical-level-column.md) | `vertical_level_column` | [#105](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/105) | [#114](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/114) |
+| [Type and source of the address](address-type-and-source.md) | `address_type`, `address_source` | [#5](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/5) | [#116](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/116) |
+| [Fallback level of the geocoder](geocoding-fallback.md) | `geocoding_precision_propagated` | [#6](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/6) | [#116](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/116) |
+| [Known discontinuities of the source](source-known-discontinuities.md) | `source_known_discontinuities` | [#13](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/13) | [#117](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/117) |
+| [Time zone](time-zone.md) | `time_zone` | [#12](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/12) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) |
+| [Sampling interval](temporal-sampling-interval.md) | `temporal_sampling_interval_seconds` | [#14](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/14) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) |
+| [Months covered](months-covered.md) | `months_covered` | [#28](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/28) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) |
+| [Exposure concepts](concept-mappings.md) | `concept_mappings` | [#77](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/77) | [#119](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/119) |
+| [Grain and clock of the source product](source-clock.md) | `native_temporal_resolution`, `native_time_zone` | [#107](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/107) | [#120](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/120) |
+
+The slots link back to their explainer in `see_also`.
