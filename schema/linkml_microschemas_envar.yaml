@@ -4342,6 +4342,50 @@ slots:
     domain_of:
     - SourceDataset
     range: MissingReasonEnum
+  source_known_discontinuities:
+    name: source_known_discontinuities
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: A step at the date of a convention change or of a partial rerun is
+          an artefact of how the record was made. Without the date an analyst of a
+          multi-decade series reads it as a change in the environment, or has to find
+          it again in the producer's documentation.
+      explanation:
+        tag: explanation
+        value: Long records are not made the same way from start to end. Stations
+          change the hour at which they read the thermometer, a new instrument replaces
+          an old one, or the producer reruns a few years to fix an error. Each of
+          these can make the numbers jump on a known date. This slot lists those dates
+          and what happened.
+    description: 'Dated changes in how the source record was made that can show as
+      a step in a long series with no change in the environment: a change of time
+      convention, instrument, input data or processing from a date on, or a correction
+      or rerun of only part of the period. One entry per change: the date or period
+      (ISO 8601), a colon, then what changed. For a homogenised product (`source_homogenisation_status`)
+      list only the changes the homogenisation did not remove. A change that a new
+      version applies to the whole period is not listed; `source_dataset_version`
+      says which version was used.'
+    title: Known Discontinuities
+    examples:
+    - value: '1961-07-01: climatological day redefined to end at 06:00 UTC (before:
+        12:00 UTC for the maximum, 00:00 UTC for the minimum); cold bias in minimum
+        temperature from this date'
+      description: daily temperatures of Canadian principal stations before homogenisation
+    - value: '2000/2006: cold bias in the lower stratosphere; these years were rerun
+        as ERA5.1'
+      description: ERA5 temperature on pressure levels
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://doi.org/10.1080/07055900.2020.1765728
+    - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+    domain_of:
+    - SourceDataset
+    range: string
+    multivalued: true
   source_acdd_attributes:
     name: source_acdd_attributes
     annotations:
@@ -11245,6 +11289,7 @@ classes:
     - source_native_format
     - source_homogenisation_status
     - source_homogenisation_status_missing_reason
+    - source_known_discontinuities
     - source_acdd_attributes
     - source_acdd_attributes_missing_reason
     slot_usage:
@@ -11703,6 +11748,51 @@ classes:
         domain_of:
         - SourceDataset
         range: MissingReasonEnum
+      source_known_discontinuities:
+        name: source_known_discontinuities
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A step at the date of a convention change or of a partial rerun
+              is an artefact of how the record was made. Without the date an analyst
+              of a multi-decade series reads it as a change in the environment, or
+              has to find it again in the producer's documentation.
+          explanation:
+            tag: explanation
+            value: Long records are not made the same way from start to end. Stations
+              change the hour at which they read the thermometer, a new instrument
+              replaces an old one, or the producer reruns a few years to fix an error.
+              Each of these can make the numbers jump on a known date. This slot lists
+              those dates and what happened.
+        description: 'Dated changes in how the source record was made that can show
+          as a step in a long series with no change in the environment: a change of
+          time convention, instrument, input data or processing from a date on, or
+          a correction or rerun of only part of the period. One entry per change:
+          the date or period (ISO 8601), a colon, then what changed. For a homogenised
+          product (`source_homogenisation_status`) list only the changes the homogenisation
+          did not remove. A change that a new version applies to the whole period
+          is not listed; `source_dataset_version` says which version was used.'
+        title: Known Discontinuities
+        examples:
+        - value: '1961-07-01: climatological day redefined to end at 06:00 UTC (before:
+            12:00 UTC for the maximum, 00:00 UTC for the minimum); cold bias in minimum
+            temperature from this date'
+          description: daily temperatures of Canadian principal stations before homogenisation
+        - value: '2000/2006: cold bias in the lower stratosphere; these years were
+            rerun as ERA5.1'
+          description: ERA5 temperature on pressure levels
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://doi.org/10.1080/07055900.2020.1765728
+        - https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation
+        owner: SourceDataset
+        domain_of:
+        - SourceDataset
+        range: string
+        multivalued: true
       source_acdd_attributes:
         name: source_acdd_attributes
         annotations:

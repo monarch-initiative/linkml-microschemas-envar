@@ -325,7 +325,7 @@
 <p><span class="envar-classname">SourceDataset</span></p>
 <p class="envar-lead">The upstream gridded / station product the exposure values originate from. Carries identity, DOI, version, coverage, producer, citation, license, native format, and homogenisation status. One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">18 fields</span>
+<p><span class="envar-metachip">19 fields</span>
 <span class="envar-metachip">2 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/SourceDataset">envar:class/SourceDataset</a></span></p>
 </div>
@@ -1273,7 +1273,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Optional</span>
 <span class="envar-groupnote">Include when available</span>
-<span class="envar-groupcount">6 fields</span>
+<span class="envar-groupcount">7 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card optional">
@@ -1400,6 +1400,75 @@
 <summary>Why it matters &amp; mappings</summary>
 <div class="envar-whyblock">
 <p>For gridded products homogenisation status is genuinely not applicable; recording that reason keeps the conditionally-core check auditable instead of leaving an ambiguous blank.</p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Known Discontinuities</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>source_known_discontinuities</code> · range <a href="../../types/String/">String</a> · cardinality * · multivalued</p>
+</div>
+<div class="envar-explain">
+<p>Long records are not made the same way from start to end. Stations change the hour at which they read the thermometer, a new instrument replaces an old one, or the producer reruns a few years to fix an error. Each of these can make the numbers jump on a known date. This slot lists those dates and what happened.</p>
+</div>
+<div class="envar-desc">
+<p>Dated changes in how the source record was made that can show as a step in a long series with no change in the environment: a change of time convention, instrument, input data or processing from a date on, or a correction or rerun of only part of the period. One entry per change: the date or period (ISO 8601), a colon, then what changed. For a homogenised product (<code>source_homogenisation_status</code>) list only the changes the homogenisation did not remove. A change that a new version applies to the whole period is not listed; <code>source_dataset_version</code> says which version was used.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>1961-07-01: climatological day redefined to end at 06:00 UTC (before: 12:00 UTC for the maximum, 00:00 UTC for the minimum); cold bias in minimum temperature from this date</code> — <span class="egdesc">daily temperatures of Canadian principal stations before homogenisation</span></p>
+</div>
+<div class="envar-eg">
+<p><code>2000/2006: cold bias in the lower stratosphere; these years were rerun as ERA5.1</code> — <span class="egdesc">ERA5 temperature on pressure levels</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 3 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Algorithm applied to produce a revised datum.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/Classes/DataDescription/Dimensional/Revision.html">DDI-CDI 1.0, Revision</a>, Revision, definition</div>
+<div class="envar-cov-note">In a dimensional data set a datum can point to the revision that produced it (`RevisableDatum correspondsTo Revision`), so the corrected part of a series is marked value by value. Missing: a change of convention, instrument or input from a date on, which revises no value; only for dimensional data.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Published stream and revision prefixes are retained”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/download_merra2.Rd">amadeus man/download_merra2.Rd</a>, Details</div>
+<div class="envar-cov-note">The MERRA-2 download keeps the run identifier at the start of each file name as published (`MERRA2_` and three digits), which gives the production stream and the reprocessing version of each date. Missing: only for MERRA-2 and only in file names; the dates at which the streams change and what a reprocessing changed are not stated.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Differences may reflect updated modeling at the source dataset level.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §5.4</div>
+<div class="envar-cov-note">CHEL warns that a difference between its 2022 and 2024 releases can come from a change of method in a source and not from the environment (§5.3.1 lists the kinds of change for EJI). Missing: prose for the two releases as a whole; which input changed what, and from when, is not listed.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different granularity</span></div>
+<div class="envar-cov-note">A version note says what a new version of a C-HER resource corrected. That is about the resource as a whole. Dated changes inside the series of a source have no field.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Distinguishes otherwise identical resources and explains the change.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.2.1, Table 2.1, p. 6</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">Neither gaiaDB nor the catalogue has a field for dated changes in a source record, and none was found in the entries of the catalogue. Closest: the date a data source was last modified (`data_source.date_modified`), without what changed or for which part of the period.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>data_source.date_modified</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, backbone.data_source</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">No README or output names a dated change in a source record. Nothing close was found in the READMEs of the daymet, narr, pm, habre_pm, schwartz, greenspace and nlcd containers.</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>A step at the date of a convention change or of a partial rerun is an artefact of how the record was made. Without the date an analyst of a multi-decade series reads it as a change in the environment, or has to find it again in the producer's documentation.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://doi.org/10.1080/07055900.2020.1765728">https://doi.org/10.1080/07055900.2020.1765728</a>, <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</a></p>
 </div>
 </details>
 </div>
@@ -1593,6 +1662,13 @@
 <td>Reason <code>source_homogenisation_status</code> is null</td>
 </tr>
 <tr>
+<td><strong>Known Discontinuities</strong></td>
+<td><code>source_known_discontinuities</code></td>
+<td>optional</td>
+<td>* <br/> <a href="../../types/String/">String</a></td>
+<td>Dated changes in how the source record was made that can show as a step in a ...</td>
+</tr>
+<tr>
 <td><strong>ACDD Global Attributes</strong></td>
 <td><code>source_acdd_attributes</code></td>
 <td>optional</td>
@@ -1697,6 +1773,8 @@
         click MissingReasonEnum href "../../enums/MissingReasonEnum/"
 
 
+
+      SourceDataset : source_known_discontinuities
 
       SourceDataset : source_license_spdx
 
@@ -2181,6 +2259,51 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SourceDataset</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MissingReasonEnum</span>
+<span class="w">  </span><span class="nt">source_known_discontinuities</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_known_discontinuities</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A step at the date of a convention change or of a partial rerun is</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">an artefact of how the record was made. Without the date an analyst of a</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">multi-decade series reads it as a change in the environment, or has to find</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">it again in the producer's documentation.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Long records are not made the same way from start to end. Stations</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">change the hour at which they read the thermometer, a new instrument replaces</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">an old one, or the producer reruns a few years to fix an error. Each of</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">these can make the numbers jump on a known date. This slot lists those dates</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">and what happened.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Dated</span><span class="nv"> </span><span class="s">changes</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">how</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">made</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">show</span><span class="nv"> </span><span class="s">as</span>
+<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">step</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">long</span><span class="nv"> </span><span class="s">series</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">change</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">environment:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">change</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">time</span>
+<span class="w">      </span><span class="s">convention,</span><span class="nv"> </span><span class="s">instrument,</span><span class="nv"> </span><span class="s">input</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">processing</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">on,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">correction</span>
+<span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">rerun</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">period.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">entry</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">change:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">period</span>
+<span class="w">      </span><span class="s">(ISO</span><span class="nv"> </span><span class="s">8601),</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">colon,</span><span class="nv"> </span><span class="s">then</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">changed.</span><span class="nv"> </span><span class="s">For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">homogenised</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">(`source_homogenisation_status`)</span>
+<span class="w">      </span><span class="s">list</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">changes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">homogenisation</span><span class="nv"> </span><span class="s">did</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">remove.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">change</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span>
+<span class="w">      </span><span class="s">version</span><span class="nv"> </span><span class="s">applies</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">period</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">listed;</span><span class="nv"> </span><span class="s">`source_dataset_version`</span>
+<span class="w">      </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">version</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">used.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Known Discontinuities</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'1961-07-01:</span><span class="nv"> </span><span class="s">climatological</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">redefined</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">06:00</span><span class="nv"> </span><span class="s">UTC</span><span class="nv"> </span><span class="s">(before:</span>
+<span class="w">        </span><span class="s">12:00</span><span class="nv"> </span><span class="s">UTC</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">maximum,</span><span class="nv"> </span><span class="s">00:00</span><span class="nv"> </span><span class="s">UTC</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">minimum);</span><span class="nv"> </span><span class="s">cold</span><span class="nv"> </span><span class="s">bias</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">minimum</span>
+<span class="w">        </span><span class="s">temperature</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">date'</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">daily temperatures of Canadian principal stations before homogenisation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'2000/2006:</span><span class="nv"> </span><span class="s">cold</span><span class="nv"> </span><span class="s">bias</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">lower</span><span class="nv"> </span><span class="s">stratosphere;</span><span class="nv"> </span><span class="s">these</span><span class="nv"> </span><span class="s">years</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">rerun</span>
+<span class="w">        </span><span class="s">as</span><span class="nv"> </span><span class="s">ERA5.1'</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ERA5 temperature on pressure levels</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1080/07055900.2020.1765728</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SourceDataset</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SourceDataset</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">source_acdd_attributes</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_acdd_attributes</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
