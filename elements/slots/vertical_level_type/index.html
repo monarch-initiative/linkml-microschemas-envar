@@ -705,7 +705,7 @@
 
 
 <h1 id="slot-vertical-level-type-vertical_level_type">Slot: Vertical Level Type (vertical_level_type)</h1>
-<p><em>Kind of vertical coordinate <code>vertical_level</code> is given in. It also fixes the unit of the level: hPa for <code>pressure</code>, metres for <code>height_above_ground</code>, a layer number for <code>model_level</code>. Mandatory when <code>vertical_level</code> is given.</em></p>
+<p><em>Kind of vertical coordinate <code>vertical_level</code> is given in. It also fixes the unit of the level: hPa for <code>pressure</code>, metres for <code>height_above_ground</code>, a layer number for <code>model_level</code>. Mandatory when <code>vertical_level</code> or <code>DataLayout.vertical_level_column</code> is given.</em></p>
 <p><strong>Tier:</strong> <code>conditionally_core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>A level number alone is ambiguous. MERRA-2 has a pressure level at 50 hPa and a model layer number 50, at very different heights, so without the type a value cannot be placed in the atmosphere.</p>
@@ -801,6 +801,10 @@
 <td>conditionally_core</td>
 </tr>
 <tr>
+<td>tier_context</td>
+<td>cross-module: also Core iff data_layout.vertical_level_column is given. The column is in another class, so this is not expressible as a class rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Core iff vertical_level is given is a class rule on SpatialReference.</td>
+</tr>
+<tr>
 <td>justification</td>
 <td>A level number alone is ambiguous. MERRA-2 has a pressure level at 50 hPa and a model layer number 50, at very different heights, so without the type a value cannot be placed in the atmosphere.</td>
 </tr>
@@ -840,6 +844,12 @@
 <span class="w">  </span><span class="nt">tier</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conditionally_core</span>
+<span class="w">  </span><span class="nt">tier_context</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier_context</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cross-module:</span><span class="nv"> </span><span class="s">also</span><span class="nv"> </span><span class="s">Core</span><span class="nv"> </span><span class="s">iff</span><span class="nv"> </span><span class="s">data_layout.vertical_level_column</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given.</span>
+<span class="w">      </span><span class="s">The</span><span class="nv"> </span><span class="s">column</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">another</span><span class="nv"> </span><span class="s">class,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">expressible</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">class</span><span class="nv"> </span><span class="s">rule;</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">checker</span><span class="nv"> </span><span class="s">evaluates</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">RESIDUAL_CONTEXT_PREDICATES.</span><span class="nv"> </span><span class="s">Core</span><span class="nv"> </span><span class="s">iff</span><span class="nv"> </span><span class="s">vertical_level</span>
+<span class="w">      </span><span class="s">is</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">class</span><span class="nv"> </span><span class="s">rule</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">SpatialReference.&#39;</span>
 <span class="w">  </span><span class="nt">justification</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A level number alone is ambiguous. MERRA-2 has a pressure level at 50 hPa</span>
@@ -852,7 +862,8 @@
 <span class="w">      </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">way</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">counting</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">uses.&#39;</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">vertical</span><span class="nv"> </span><span class="s">coordinate</span><span class="nv"> </span><span class="s">`vertical_level`</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">in.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">also</span><span class="nv"> </span><span class="s">fixes</span>
 <span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">unit</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level:</span><span class="nv"> </span><span class="s">hPa</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`pressure`,</span><span class="nv"> </span><span class="s">metres</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`height_above_ground`,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">layer</span>
-<span class="w">  </span><span class="s">number</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`model_level`.</span><span class="nv"> </span><span class="s">Mandatory</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">`vertical_level`</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given.&#39;</span>
+<span class="w">  </span><span class="s">number</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`model_level`.</span><span class="nv"> </span><span class="s">Mandatory</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">`vertical_level`</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">`DataLayout.vertical_level_column`</span>
+<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">given.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Vertical Level Type</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">height_above_ground</span>

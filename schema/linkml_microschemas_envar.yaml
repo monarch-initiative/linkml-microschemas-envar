@@ -2902,6 +2902,38 @@ slots:
     domain_of:
     - DataLayout
     range: string
+  vertical_level_column:
+    name: vertical_level_column
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: Without the column, a file with several levels needs one record per
+          level, and the only slots that can select the rows of one level are `variable_column`
+          and `variable_key`, which then cannot name the variable.
+      explanation:
+        tag: explanation
+        value: Some files give the same measurement at several heights, one row per
+          height. This names the column that says which height each row is for.
+    description: Name of the column that holds the vertical level of each row, for
+      files with values at several levels, e.g. `level` in an amadeus NARR extract
+      with one row per location, date and pressure level. The column holds numbers
+      in the unit that `SpatialReference.vertical_level_type` fixes, and the type
+      is mandatory when this column is given. Leave `SpatialReference.vertical_level`
+      empty if the record describes the rows of all levels. If it is given as well,
+      the record describes only the rows of that level.
+    title: Vertical Level Column
+    examples:
+    - value: level
+      description: amadeus `calculate_narr` output for a pressure level variable
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://niehs.github.io/amadeus/reference/calculate_narr.html
+    domain_of:
+    - DataLayout
+    range: string
   native_geometry:
     name: native_geometry
     annotations:
@@ -3423,6 +3455,12 @@ slots:
       tier:
         tag: tier
         value: conditionally_core
+      tier_context:
+        tag: tier_context
+        value: 'cross-module: also Core iff data_layout.vertical_level_column is given.
+          The column is in another class, so this is not expressible as a class rule;
+          the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Core iff vertical_level
+          is given is a class rule on SpatialReference.'
       justification:
         tag: justification
         value: A level number alone is ambiguous. MERRA-2 has a pressure level at
@@ -3435,7 +3473,8 @@ slots:
           field says which way of counting the level number uses.'
     description: 'Kind of vertical coordinate `vertical_level` is given in. It also
       fixes the unit of the level: hPa for `pressure`, metres for `height_above_ground`,
-      a layer number for `model_level`. Mandatory when `vertical_level` is given.'
+      a layer number for `model_level`. Mandatory when `vertical_level` or `DataLayout.vertical_level_column`
+      is given.'
     title: Vertical Level Type
     examples:
     - value: height_above_ground
@@ -3469,7 +3508,8 @@ slots:
       that `vertical_level_type` fixes: 850 for the 850 hPa pressure level, 2 for
       air temperature 2 m above the ground, 72 for the lowest of 72 model layers.
       One level per record. Leave empty for values that belong to no single level
-      (column totals, precipitation, land cover).'
+      (column totals, precipitation, land cover). A file with rows at several levels
+      names its level column in `DataLayout.vertical_level_column`.'
     title: Vertical Level
     examples:
     - value: '2'
@@ -9413,6 +9453,7 @@ classes:
     - null_semantics_column
     - null_semantics_column_missing_reason
     - value_status_column
+    - vertical_level_column
     slot_usage:
       table_orientation:
         name: table_orientation
@@ -9859,6 +9900,41 @@ classes:
         - value: data_status
           description: per-row status column next to the value column
         from_schema: https://w3id.org/linkml/microschemas/envar
+        owner: DataLayout
+        domain_of:
+        - DataLayout
+        range: string
+      vertical_level_column:
+        name: vertical_level_column
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: Without the column, a file with several levels needs one record
+              per level, and the only slots that can select the rows of one level
+              are `variable_column` and `variable_key`, which then cannot name the
+              variable.
+          explanation:
+            tag: explanation
+            value: Some files give the same measurement at several heights, one row
+              per height. This names the column that says which height each row is
+              for.
+        description: Name of the column that holds the vertical level of each row,
+          for files with values at several levels, e.g. `level` in an amadeus NARR
+          extract with one row per location, date and pressure level. The column holds
+          numbers in the unit that `SpatialReference.vertical_level_type` fixes, and
+          the type is mandatory when this column is given. Leave `SpatialReference.vertical_level`
+          empty if the record describes the rows of all levels. If it is given as
+          well, the record describes only the rows of that level.
+        title: Vertical Level Column
+        examples:
+        - value: level
+          description: amadeus `calculate_narr` output for a pressure level variable
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://niehs.github.io/amadeus/reference/calculate_narr.html
         owner: DataLayout
         domain_of:
         - DataLayout
@@ -10382,6 +10458,12 @@ classes:
           tier:
             tag: tier
             value: conditionally_core
+          tier_context:
+            tag: tier_context
+            value: 'cross-module: also Core iff data_layout.vertical_level_column
+              is given. The column is in another class, so this is not expressible
+              as a class rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES.
+              Core iff vertical_level is given is a class rule on SpatialReference.'
           justification:
             tag: justification
             value: A level number alone is ambiguous. MERRA-2 has a pressure level
@@ -10394,7 +10476,8 @@ classes:
               This field says which way of counting the level number uses.'
         description: 'Kind of vertical coordinate `vertical_level` is given in. It
           also fixes the unit of the level: hPa for `pressure`, metres for `height_above_ground`,
-          a layer number for `model_level`. Mandatory when `vertical_level` is given.'
+          a layer number for `model_level`. Mandatory when `vertical_level` or `DataLayout.vertical_level_column`
+          is given.'
         title: Vertical Level Type
         examples:
         - value: height_above_ground
@@ -10429,7 +10512,8 @@ classes:
           unit that `vertical_level_type` fixes: 850 for the 850 hPa pressure level,
           2 for air temperature 2 m above the ground, 72 for the lowest of 72 model
           layers. One level per record. Leave empty for values that belong to no single
-          level (column totals, precipitation, land cover).'
+          level (column totals, precipitation, land cover). A file with rows at several
+          levels names its level column in `DataLayout.vertical_level_column`.'
         title: Vertical Level
         examples:
         - value: '2'

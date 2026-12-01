@@ -316,7 +316,7 @@
 <p><span class="envar-classname">DataLayout</span></p>
 <p class="envar-lead">How the companion data file (CSV / parquet) is laid out and how this record's values are located inside it. Separates the file-layout concern from variable identity: <code>VariableIdentity.variable_name</code> says what the variable is; <code>DataLayout</code> says which column (and, for long format, which rows) carry its values. One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">14 fields</span>
+<p><span class="envar-metachip">15 fields</span>
 <span class="envar-metachip">2 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/DataLayout">envar:class/DataLayout</a></span></p>
 </div>
@@ -930,7 +930,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Optional</span>
 <span class="envar-groupnote">Include when available</span>
-<span class="envar-groupcount">6 fields</span>
+<span class="envar-groupcount">7 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card optional">
@@ -1158,6 +1158,81 @@
 </div>
 </details>
 </div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Vertical Level Column</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>vertical_level_column</code> · range <a href="../../types/String/">String</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Some files give the same measurement at several heights, one row per height. This names the column that says which height each row is for.</p>
+</div>
+<div class="envar-desc">
+<p>Name of the column that holds the vertical level of each row, for files with values at several levels, e.g. <code>level</code> in an amadeus NARR extract with one row per location, date and pressure level. The column holds numbers in the unit that <code>SpatialReference.vertical_level_type</code> fixes, and the type is mandatory when this column is given. Leave <code>SpatialReference.vertical_level</code> empty if the record describes the rows of all levels. If it is given as well, the record describes only the rows of that level.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Example</p>
+<div class="envar-eg">
+<p><code>level</code> — <span class="egdesc">amadeus <code>calculate_narr</code> output for a pressure level variable</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 2 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, full match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “date, vertical pressure level, and meteorological variable”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/calculate_narr.Rd">amadeus man/calculate_narr.Rd</a>, Description</div>
+<div class="envar-cov-note">For NARR pressure level variables the result has one row per location, date and level, with the level in a column of its own. The help pages of `calculate_merra2` and `calculate_geos` describe the same column.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, full match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>calc_worker.level</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/R/utils-calculate.R">amadeus R/utils-calculate.R</a>, calc_worker</div>
+<div class="envar-cov-note">`calc_worker` takes the level from the layer name and writes it to a column named `level`, between `time` and the value column.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Role given to a represented variable that acts as a coordinate axis in a multidimensional structure.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/data_description/dataStructureSchemaImplementationNew.md">CDIF handbook, data_description/dataStructureSchemaImplementationNew.md</a>, Dimension component</div>
+<div class="envar-cov-note">A level column is a coordinate axis of the values, which a dimension component marks. Missing: only in a dimensional data structure, and nothing says that the axis is the vertical one.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">output, partial match</span></div>
+<div class="envar-cov-row"><span class="k">output</span> <code>schema:name</code> = <code>depth</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/examples/SDO-CDIF-OIH-BuoySeaSurfaceTemp.json">CDIF handbook, examples/SDO-CDIF-OIH-BuoySeaSurfaceTemp.json</a>, schema:variableMeasured</div>
+<div class="envar-cov-note">In the buoy example the depth of each value is a variable of the dataset next to the measured ones. Missing: no property marks it as the level of the other variables; that follows from the CF attributes of the source file only.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The column tags that locate a row cover the geographic unit and the time. No tag marks a column as the vertical level of a value. Closest: the Spatial - Primary tag.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Most specific spatial identifier used to locate the record.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.3.2, p. 13</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">`external_exposure` and the attribute tables have fixed columns for place, time and value and none for a vertical level. A level can only be part of the variable name. Closest: the variable name of an ERA5 temperature raster in gaiaCatalog.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">output</span> <code>name</code> = <code>2m_temperature</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/tz_1984_copernicus_avg_temp/meta_json-ld_tz_1984_copernicus_avg_temp.json">gaiaCatalog JSON-LD record of tz_1984_copernicus_avg_temp</a>, variableMeasured</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different granularity</span></div>
+<div class="envar-cov-note">The narr container returns one column per variable and height (`air.2m`, `uwnd.10m`), so the level is given per column, in its name, and no column holds it per row. Closest: the column definitions in the narr README.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “air temperature at 2m”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/narr/c6272cac2e5a55c1724e53cc7a2bd92be52eac23/README.md">DeGAUSS narr README.md (another container than the one of the heat example)</a>, Using</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>Without the column, a file with several levels needs one record per level, and the only slots that can select the rows of one level are <code>variable_column</code> and <code>variable_key</code>, which then cannot name the variable.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://niehs.github.io/amadeus/reference/calculate_narr.html">https://niehs.github.io/amadeus/reference/calculate_narr.html</a></p>
+</div>
+</details>
+</div>
 </div>
 </div>
 <details class="envar-details">
@@ -1271,6 +1346,13 @@
 <td>0..1 <br/> <a href="../../types/String/">String</a></td>
 <td>Name of a per-value column saying the status of each value, drawn from `Value...</td>
 </tr>
+<tr>
+<td><strong>Vertical Level Column</strong></td>
+<td><code>vertical_level_column</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
+<td>Name of the column that holds the vertical level of each row, for files with ...</td>
+</tr>
 </tbody>
 </table>
 </details>
@@ -1362,6 +1444,8 @@
       DataLayout : variable_column
 
       DataLayout : variable_key
+
+      DataLayout : vertical_level_column
 
 </code></pre>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
@@ -1812,6 +1896,39 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_status</span>
 <span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">per-row status column next to the value column</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">  </span><span class="nt">vertical_level_column</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vertical_level_column</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Without the column, a file with several levels needs one record per</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">level, and the only slots that can select the rows of one level are `variable_column`</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">and `variable_key`, which then cannot name the variable.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Some files give the same measurement at several heights, one row per</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">height. This names the column that says which height each row is for.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name of the column that holds the vertical level of each row, for</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">files with values at several levels, e.g. `level` in an amadeus NARR extract</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">with one row per location, date and pressure level. The column holds numbers</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the unit that `SpatialReference.vertical_level_type` fixes, and the type</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is mandatory when this column is given. Leave `SpatialReference.vertical_level`</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">empty if the record describes the rows of all levels. If it is given as well,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the record describes only the rows of that level.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Vertical Level Column</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">level</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amadeus `calculate_narr` output for a pressure level variable</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://niehs.github.io/amadeus/reference/calculate_narr.html</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataLayout</span>
