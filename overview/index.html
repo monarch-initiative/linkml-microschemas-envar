@@ -2350,7 +2350,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Propagated Geocoding Precision</strong><br><small><code>geocoding_precision_propagated</code> · <a href="#geocoding-precision">Geocoding Precision</a> value</small></td>
-<td>Quality category propagated from the upstream geocoder (DeGAUSS <code>precision</code> column).<br>💡 <em>Geocoding means turning a street address into map coordinates, and it does not always land on the exact house — sometimes only on the street, the ZIP area, or the city. This records how exact the landing was.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a></td>
+<td>Quality category propagated from the upstream geocoder (DeGAUSS <code>precision</code> column): the level the geocoder ended at. It does not say whether the address was only given to that level or whether a finer match failed and the geocoder fell back to it; the DeGAUSS output has no column that tells the two apart. What was done with coarse geocodes is part of the geocoding <code>ToolRun</code> step in <code>provenance_chain</code>: by default DeGAUSS returns no coordinates for <code>intersection</code>, <code>zip</code> and <code>city</code>, or for a score under its <code>score_threshold</code> argument (<code>run_arguments</code>). Persons left without a value count in <code>participant_coverage_pct</code>.<br>💡 <em>Geocoding means turning a street address into map coordinates, and it does not always land on the exact house — sometimes only on the street, the ZIP area, or the city. This records how exact the landing was.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a></td>
 <td>Geocoding precision determines whether "residence" means the actual house or a ZIP-code centroid kilometres away — which changes which grid cell the patient falls in and therefore their assigned exposure. Propagating it lets analysts filter or down-weight coarsely located records.</td>
 <td><code>range</code> — street-centerline point interpolated within an address-range segment</td>
 <td>🟨 Recommended</td>
@@ -2374,6 +2374,20 @@ name and value type in small print), then four columns:</p>
 <td>Name and version or release of the reference address database the geocoder matched against. The geocoder tool itself is the geocoding <code>ToolRun</code> step in <code>provenance_chain</code>; this names the database that run used.<br>💡 <em>Software that turns an address into map coordinates looks it up in a reference list of streets and addresses. This names that list and its edition.</em><br>↗ <a href="https://github.com/degauss-org/geocoder">DeGAUSS</a></td>
 <td>The same address matched against different database versions can get different coordinates, and so a different exposure value. The tool version alone does not name the database.</td>
 <td><code>TIGER/Line Street Range Address files 2021</code> — the database documented for the DeGAUSS geocoder 3.3.0 container</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Address Type</strong><br><small><code>address_type</code> · <a href="#address-type">Address Type</a> value</small></td>
+<td>Whether the person addresses that were geocoded are physical addresses, mailing addresses (PO boxes, care-of addresses) or both, in the codes of FHIR <code>Address.type</code>.<br>💡 <em>An address can be the place where a person lives or only the place where their mail goes, such as a post office box. This says which kind was turned into map coordinates.</em><br>↗ <a href="https://hl7.org/fhir/R4/datatypes.html#Address">hl7.org</a></td>
+<td>A geocoded PO box is the location of a post office, not of the person, so the value linked to it is not the exposure at the residence. Records that geocoded residences and records that geocoded mailing addresses are not comparable, even at the same geocoding precision.</td>
+<td><code>both</code> — street addresses of homes, which can be visited and receive mail</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Address Source</strong><br><small><code>address_source</code> · <a href="#address-source">Address Source</a> value</small></td>
+<td>The kind of record the person addresses were taken from. How the addresses were laid out over time is <code>address_period_alignment</code>.<br>💡 <em>Where the addresses came from, for example the hospital's patient file or a form the participants filled in.</em></td>
+<td>A health record, a questionnaire and a commercial residential history can hold different addresses for the same person and date, and each is kept up to date in its own way. The source tells a consumer how well the address stands for where the person was.</td>
+<td><code>ehr</code> — addresses from the patient registration of the health record<br><code>survey</code> — addresses the participants gave in a study questionnaire</td>
 <td>⬜ Optional</td>
 </tr>
 <tr>
@@ -2521,7 +2535,7 @@ name and value type in small print), then four columns:</p>
 </tbody>
 </table>
 <h3 id="geocoding-precision">Geocoding Precision<a class="headerlink" href="#geocoding-precision" title="Permanent link">¶</a></h3>
-<p>Geocoder precision category, mirroring DeGAUSS <code>geocoder.precision</code>.</p>
+<p>Geocoder precision category, mirroring DeGAUSS <code>geocoder.precision</code>. A value is the level the geocoder ended at, whether it matched the address at that level or fell back to it from a finer one.</p>
 <p><strong>Standards &amp; references:</strong> <a href="https://degauss.org/">DeGAUSS</a></p>
 <table>
 <thead>
@@ -2554,6 +2568,58 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>unknown</strong></td>
 <td>Precision is unknown.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="address-type">Address Type<a class="headerlink" href="#address-type" title="Permanent link">¶</a></h3>
+<p>Kind of address, with the codes and definitions of the FHIR <code>AddressType</code> code system (<code>Address.type</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>physical</strong></td>
+<td>A physical address that can be visited.</td>
+</tr>
+<tr>
+<td><strong>postal</strong></td>
+<td>A mailing address: a PO box or a care-of address. It does not locate the person.</td>
+</tr>
+<tr>
+<td><strong>both</strong></td>
+<td>An address that is both physical and postal, as most home street addresses are. Not for a batch that mixes physical and postal addresses.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="address-source">Address Source<a class="headerlink" href="#address-source" title="Permanent link">¶</a></h3>
+<p>Kind of record a person address was taken from. <code>ehr</code>, <code>registry</code> and <code>survey</code> are named after the OMOP Type Concepts for the provenance of a record.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ehr</strong></td>
+<td>An electronic health (or medical) record, for example the address in the patient registration. OMOP Type Concept <code>EHR</code>.</td>
+</tr>
+<tr>
+<td><strong>registry</strong></td>
+<td>A disease registry, for example a cancer registry. OMOP Type Concept <code>Registry</code>.</td>
+</tr>
+<tr>
+<td><strong>survey</strong></td>
+<td>A survey or questionnaire in which the person gave the address. OMOP Type Concept <code>Survey</code>.</td>
+</tr>
+<tr>
+<td><strong>commercial database</strong></td>
+<td>A residential history database kept by a company, for example the LexisNexis residential histories that SEER linked to cancer registry patients and C-HER geocoded.</td>
 </tr>
 </tbody>
 </table>

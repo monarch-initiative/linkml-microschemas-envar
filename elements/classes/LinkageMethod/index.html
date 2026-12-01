@@ -325,7 +325,7 @@
 <p><span class="envar-classname">LinkageMethod</span></p>
 <p class="envar-lead">How a gridded environmental value gets attached to a patient: the resolution of the patient's spatiotemporal trajectory down to the resolution the exposure data supports. Covers the linkage strategy and buffer parameters, the propagated geocoder precision and score, how patient location-over-time is modelled (the spatial axis), and the clinical-date-assignment convention, partial-day attribution, and lag alignment (the temporal axis). One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">22 fields</span>
+<p><span class="envar-metachip">24 fields</span>
 <span class="envar-metachip">1 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/LinkageMethod">envar:class/LinkageMethod</a></span></p>
 </div>
@@ -591,7 +591,7 @@
 <p>Geocoding means turning a street address into map coordinates, and it does not always land on the exact house — sometimes only on the street, the ZIP area, or the city. This records how exact the landing was.</p>
 </div>
 <div class="envar-desc">
-<p>Quality category propagated from the upstream geocoder (DeGAUSS <code>precision</code> column).</p>
+<p>Quality category propagated from the upstream geocoder (DeGAUSS <code>precision</code> column): the level the geocoder ended at. It does not say whether the address was only given to that level or whether a finer match failed and the geocoder fell back to it; the DeGAUSS output has no column that tells the two apart. What was done with coarse geocodes is part of the geocoding <code>ToolRun</code> step in <code>provenance_chain</code>: by default DeGAUSS returns no coordinates for <code>intersection</code>, <code>zip</code> and <code>city</code>, or for a score under its <code>score_threshold</code> argument (<code>run_arguments</code>). Persons left without a value count in <code>participant_coverage_pct</code>.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -1067,7 +1067,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Optional</span>
 <span class="envar-groupnote">Include when available</span>
-<span class="envar-groupcount">10 fields</span>
+<span class="envar-groupcount">12 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card optional">
@@ -1306,6 +1306,164 @@
 </details>
 </div>
 <div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Address Type</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>address_type</code> · range <a href="../../enums/AddressTypeEnum/">AddressTypeEnum</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>An address can be the place where a person lives or only the place where their mail goes, such as a post office box. This says which kind was turned into map coordinates.</p>
+</div>
+<div class="envar-desc">
+<p>Whether the person addresses that were geocoded are physical addresses, mailing addresses (PO boxes, care-of addresses) or both, in the codes of FHIR <code>Address.type</code>.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Example</p>
+<div class="envar-eg">
+<p><code>both</code> — <span class="egdesc">street addresses of homes, which can be visited and receive mail</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="A physical address that can be visited."><code>physical</code> <span class="vdesc">A physical address that can be visited</span></span>
+<span class="envar-value" title="A mailing address: a PO box or a care-of address. It does not locate the person."><code>postal</code> <span class="vdesc">A mailing address: a PO box or a care-of address</span></span>
+<span class="envar-value" title="An address that is both physical and postal, as most home street addresses are. Not for a batch that mixes physical and postal addresses."><code>both</code> <span class="vdesc">An address that is both physical and postal, as most home street addresses ar...</span></span>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 2 supporting, 4 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “the address was not geocoded because it is a PO Box”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/geocoder/4101d63dfe9a2dc1cf7966b948a97074bd1fb503/README.md">DeGAUSS geocoder README.md</a>, Using, `geocode_result`</div>
+<div class="envar-cov-note">The geocoder sorts out PO boxes (`po_box`) and known institutional addresses (`cincy_inst_foster_addr`) per row in the column `geocode_result` and does not geocode them. Missing: no field says of which type the addresses are that were geocoded.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>Address.typeOfAddress</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/Address.html">DDI-CDI 1.0, Address</a>, Address, attributes</div>
+<div class="envar-cov-note">DDI-CDI can record the type of an address (home, office, mailing) as a controlled vocabulary entry. Missing: the datatype is used for contact information, not for the geocoded address of a study subject, and no code list is given.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different concept</span></div>
+<div class="envar-cov-note">`working.location_history` has `relationship_type_concept_id`, a concept for how the person relates to the location. It does not say whether the address is physical or postal.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>location_history.relationship_type_concept_id</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, working.location_history</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The paper calls the geocoded addresses residential history data and does not say whether they include mailing addresses. Closest: the description of the address data.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Residential history data were available for a total of 927,507 cancer patients”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://arxiv.org/pdf/2511.03750v1">Hanson et al., Centralized Health and Exposomic Resource (C-HER): Analytic and AI-Ready Data for External Exposomic Research (arXiv:2511.03750)</a>, §3.4</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">CHEL takes participant geocodes as an input and says nothing about the addresses behind them. Closest: the Geocodes row of the input lineage table.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Participant coordinate inputs for spatial linkage”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §2.7, Input Lineage Table</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">amadeus takes locations that already have coordinates and no addresses. Closest: the `locs` argument.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>calculate_covariates.locs</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/calculate_covariates.Rd">amadeus man/calculate_covariates.Rd</a>, arguments</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>A geocoded PO box is the location of a post office, not of the person, so the value linked to it is not the exposure at the residence. Records that geocoded residences and records that geocoded mailing addresses are not comparable, even at the same geocoding precision.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://hl7.org/fhir/R4/datatypes.html#Address">https://hl7.org/fhir/R4/datatypes.html#Address</a></p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Address Source</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>address_source</code> · range <a href="../../enums/AddressSourceEnum/">AddressSourceEnum</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Where the addresses came from, for example the hospital's patient file or a form the participants filled in.</p>
+</div>
+<div class="envar-desc">
+<p>The kind of record the person addresses were taken from. How the addresses were laid out over time is <code>address_period_alignment</code>.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>ehr</code> — <span class="egdesc">addresses from the patient registration of the health record</span></p>
+</div>
+<div class="envar-eg">
+<p><code>survey</code> — <span class="egdesc">addresses the participants gave in a study questionnaire</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="An electronic health (or medical) record, for example the address in the patient registration. OMOP Type Concept `EHR`."><code>ehr</code> <span class="vdesc">An electronic health (or medical) record, for example the address in the pati...</span></span>
+<span class="envar-value" title="A disease registry, for example a cancer registry. OMOP Type Concept `Registry`."><code>registry</code> <span class="vdesc">A disease registry, for example a cancer registry</span></span>
+<span class="envar-value" title="A survey or questionnaire in which the person gave the address. OMOP Type Concept `Survey`."><code>survey</code> <span class="vdesc">A survey or questionnaire in which the person gave the address</span></span>
+<span class="envar-value" title="A residential history database kept by a company, for example the LexisNexis residential histories that SEER linked to cancer registry patients and C-HER geocoded."><code>commercial_database</code> <span class="vdesc">A residential history database kept by a company, for example the LexisNexis ...</span></span>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 1 supporting, 5 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “previously been linked to LexisNexis residential history data”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://arxiv.org/pdf/2511.03750v1">Hanson et al., Centralized Health and Exposomic Resource (C-HER): Analytic and AI-Ready Data for External Exposomic Research (arXiv:2511.03750)</a>, §3.4</div>
+<div class="envar-cov-note">The paper names where the geocoded addresses came from: LexisNexis residential histories that had been linked to the patients of four SEER cancer registries. Missing: stated for the SEER pipeline in the paper, not a field of C-HER metadata.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The geocoder reads addresses from a CSV file the user supplies and has no field for where they came from. Closest: the `address` column of the input file.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Address data must be in one column called `address`.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/geocoder/4101d63dfe9a2dc1cf7966b948a97074bd1fb503/README.md">DeGAUSS geocoder README.md</a>, Input address data formatting</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">`working.location` has the address columns and `location_source_value`, and no column for the kind of record an address was taken from.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>location.location_source_value</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, working.location</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The Geocodes row of the input lineage table has the source link N/A; where the participant addresses came from is not stated.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Participant coordinate inputs for spatial linkage”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §2.7, Input Lineage Table</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The DDI-CDI Address datatype has no attribute for where an address was taken from. Closest: its `typeOfAddress`.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>Address.typeOfAddress</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/ddi-cdi/ddi-cdi/3225434e27a2644652888b35dc157a8a29b8c38b/build/field-level-documentation/DDICDILibrary/DataTypes/StructuredDataTypes/Address.html">DDI-CDI 1.0, Address</a>, Address, attributes</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">amadeus takes locations that already have coordinates and no addresses. Closest: the `locs` argument.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>calculate_covariates.locs</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/calculate_covariates.Rd">amadeus man/calculate_covariates.Rd</a>, arguments</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>A health record, a questionnaire and a commercial residential history can hold different addresses for the same person and date, and each is kept up to date in its own way. The source tells a consumer how well the address stands for where the person was.</p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
 <div class="envar-cardhead"><span class="envar-cardtitle">Reason Date Convention Is Missing</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
 <div class="envar-cardmeta">
 <p><code>clinical_date_assignment_convention_missing_reason</code> · range <a href="../../enums/MissingReasonEnum/">MissingReasonEnum</a> · cardinality 0..1</p>
@@ -1532,6 +1690,20 @@
 <td>Name and version or release of the reference address database the geocoder ma...</td>
 </tr>
 <tr>
+<td><strong>Address Type</strong></td>
+<td><code>address_type</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../enums/AddressTypeEnum/">AddressTypeEnum</a></td>
+<td>Whether the person addresses that were geocoded are physical addresses, maili...</td>
+</tr>
+<tr>
+<td><strong>Address Source</strong></td>
+<td><code>address_source</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../enums/AddressSourceEnum/">AddressSourceEnum</a></td>
+<td>The kind of record the person addresses were taken from</td>
+</tr>
+<tr>
 <td><strong>Address Period Alignment</strong></td>
 <td><code>address_period_alignment</code></td>
 <td>recommended</td>
@@ -1688,6 +1860,28 @@
 
         LinkageMethod --&gt; "0..1" AddressPeriodAlignmentEnum : address_period_alignment
         click AddressPeriodAlignmentEnum href "../../enums/AddressPeriodAlignmentEnum/"
+
+
+
+      LinkageMethod : address_source
+
+
+
+
+
+        LinkageMethod --&gt; "0..1" AddressSourceEnum : address_source
+        click AddressSourceEnum href "../../enums/AddressSourceEnum/"
+
+
+
+      LinkageMethod : address_type
+
+
+
+
+
+        LinkageMethod --&gt; "0..1" AddressTypeEnum : address_type
+        click AddressTypeEnum href "../../enums/AddressTypeEnum/"
 
 
 
@@ -2129,8 +2323,14 @@
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geocoding means turning a street address into map coordinates, and</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">it does not always land on the exact house — sometimes only on the street,</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the ZIP area, or the city. This records how exact the landing was.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Quality category propagated from the upstream geocoder (DeGAUSS `precision`</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">column).</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Quality</span><span class="nv"> </span><span class="s">category</span><span class="nv"> </span><span class="s">propagated</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">upstream</span><span class="nv"> </span><span class="s">geocoder</span><span class="nv"> </span><span class="s">(DeGAUSS</span>
+<span class="w">      </span><span class="s">`precision`</span><span class="nv"> </span><span class="s">column):</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">geocoder</span><span class="nv"> </span><span class="s">ended</span><span class="nv"> </span><span class="s">at.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">say</span><span class="nv"> </span><span class="s">whether</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">address</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">whether</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">finer</span><span class="nv"> </span><span class="s">match</span><span class="nv"> </span><span class="s">failed</span><span class="nv"> </span><span class="s">and</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">geocoder</span><span class="nv"> </span><span class="s">fell</span><span class="nv"> </span><span class="s">back</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">it;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">DeGAUSS</span><span class="nv"> </span><span class="s">output</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">column</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">tells</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">two</span><span class="nv"> </span><span class="s">apart.</span><span class="nv"> </span><span class="s">What</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">done</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">coarse</span><span class="nv"> </span><span class="s">geocodes</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">geocoding</span><span class="nv"> </span><span class="s">`ToolRun`</span>
+<span class="w">      </span><span class="s">step</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`provenance_chain`:</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">default</span><span class="nv"> </span><span class="s">DeGAUSS</span><span class="nv"> </span><span class="s">returns</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">coordinates</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`intersection`,</span>
+<span class="w">      </span><span class="s">`zip`</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">`city`,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">score</span><span class="nv"> </span><span class="s">under</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">`score_threshold`</span><span class="nv"> </span><span class="s">argument</span><span class="nv"> </span><span class="s">(`run_arguments`).</span>
+<span class="w">      </span><span class="s">Persons</span><span class="nv"> </span><span class="s">left</span><span class="nv"> </span><span class="s">without</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">count</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`participant_coverage_pct`.'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Propagated Geocoding Precision</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">range</span>
@@ -2227,6 +2427,66 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LinkageMethod</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">  </span><span class="nt">address_type</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">address_type</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A geocoded PO box is the location of a post office, not of the person,</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">so the value linked to it is not the exposure at the residence. Records</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">that geocoded residences and records that geocoded mailing addresses are</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">not comparable, even at the same geocoding precision.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An address can be the place where a person lives or only the place</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">where their mail goes, such as a post office box. This says which kind was</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">turned into map coordinates.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Whether the person addresses that were geocoded are physical addresses,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">mailing addresses (PO boxes, care-of addresses) or both, in the codes of FHIR</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">`Address.type`.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Address Type</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">both</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">street addresses of homes, which can be visited and receive mail</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://hl7.org/fhir/R4/datatypes.html#Address</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LinkageMethod</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LinkageMethod</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AddressTypeEnum</span>
+<span class="w">  </span><span class="nt">address_source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">address_source</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A health record, a questionnaire and a commercial residential history</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">can hold different addresses for the same person and date, and each is kept</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">up to date in its own way. The source tells a consumer how well the address</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">stands for where the person was.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where the addresses came from, for example the hospital's patient file</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">or a form the participants filled in.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The kind of record the person addresses were taken from. How the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">addresses were laid out over time is `address_period_alignment`.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Address Source</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ehr</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">addresses from the patient registration of the health record</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">survey</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">addresses the participants gave in a study questionnaire</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LinkageMethod</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LinkageMethod</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AddressSourceEnum</span>
 <span class="w">  </span><span class="nt">address_period_alignment</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">address_period_alignment</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
