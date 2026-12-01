@@ -182,6 +182,26 @@ def test_participant_coverage_is_a_percentage(schema_view: SchemaView, pct: floa
 
 
 @pytest.mark.parametrize(
+    "slot, value, valid",
+    [
+        ("time_zone", "UTC", True),
+        ("time_zone", "America/Phoenix", True),
+        ("time_zone", "-07:00", True),
+        ("time_zone", "local_standard_time", True),
+        ("time_zone", "MST", False),  # abbreviations are ambiguous
+        ("time_zone", "local", False),
+        ("months_covered", [11, 12, 1, 2, 3], True),
+        ("months_covered", [0], False),
+        ("months_covered", [13], False),
+    ],
+)
+def test_time_zone_and_months_take_only_the_stated_forms(schema_view: SchemaView, slot: str, value, valid: bool) -> None:
+    record = {"temporal_resolution": "daily", "temporal_aggregation_method": "mean", "day_boundary_convention": "utc_midnight"}
+    report = validate(record | {slot: value}, schema_view.schema, "TemporalReference")
+    assert (not report.results) == valid
+
+
+@pytest.mark.parametrize(
     "counter_example", _example_files(INVALID_DIR), ids=lambda p: p.stem
 )
 def test_counter_examples_fail_validation(
