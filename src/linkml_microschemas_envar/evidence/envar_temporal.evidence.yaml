@@ -980,3 +980,147 @@ months_covered:
       snippet: "Climate hazard indicators include:"
       status: verified
     status: unverified
+
+native_temporal_resolution:
+  supported_by:
+  - source: amadeus
+    support:
+    - type: documentation
+      document: amadeus-process-geos
+      locator: arguments
+      snippet: preserves the original hourly output
+      match: partial
+      explanation: >-
+        The help page says the GEOS-CF layers are hourly before `daily_agg` turns them into
+        daily values, and `process_aqs` has an argument for daily or hourly files. Missing: a
+        daily result does not keep the grain of the layers it was built from.
+      status: verified
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.4.1, p. 14
+      snippet: A resource may have one parent resource or multiple parent resources.
+      match: partial
+      explanation: >-
+        Temporal resolution is a code of every resource, and a derived resource links to its
+        parent resources, so the grain of the product is the code of the parent. Missing: only
+        when the parent is registered as a resource; the derived resource does not state it.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univtime
+      locator: Time (intro)
+      snippet: dcat:temporalResolution for the temporal precision or spacing of items within a dataset.
+      match: partial
+      explanation: >-
+        A CDIF description of the source product gives its grain. Missing: the description of
+        a dataset computed from it has no property for the grain of its source.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaiacatalog-county-pm25-jsonld
+      locator: about, description
+      snippet: as daily predictions a the county level and aggregated as monthly predictions for
+        each county
+      match: partial
+      explanation: >-
+        The gaiaCatalog entry of the monthly county PM2.5 table says the source predictions
+        are daily. Missing: free text in the ETL description of one entry; neither gaiaCatalog
+        nor gaiaDB has a field for the grain of the source.
+      status: verified
+  - source: degauss
+    support:
+    - type: documentation
+      document: degauss-daymet-readme
+      locator: Background
+      snippet: Daymet weather variables include daily day length
+      match: partial
+      explanation: >-
+        The README of the daymet container says the Daymet variables are daily. Missing: a
+        sentence in a README; the output file and its metadata do not state the grain of the
+        product, and the narr README gives none.
+      status: verified
+  not_supported_by:
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      As for `temporal_resolution`: no time grain is stated for the indicators or for the data
+      behind them. Closest: each release is tied to a set of source data vintages.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§5.1"
+      snippet: >-
+        Each release corresponds to a specific set of source data vintages and reference
+        geometries.
+      status: verified
+    status: unverified
+
+native_time_zone:
+  supported_by:
+  - source: amadeus
+    support:
+    - type: schema
+      document: amadeus-process-aqs
+      locator: arguments
+      source_slot: process_aqs.tz
+      match: partial
+      explanation: >-
+        The hourly AQS files have a local and a GMT time, and the argument `tz` says which of
+        the two clocks of the source is read. Missing: only for AQS, and not stored in the
+        result.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaiacatalog-lst-jsonld
+      locator: description
+      snippet: captured at 11 AM EDT/12 PM EST by the Landsat 8 satellite
+      match: partial
+      explanation: >-
+        The gaiaCatalog entry of a Landsat land surface temperature average gives the capture
+        time of the source images with its zone (EDT, EST). Missing: free text in the
+        description of one entry; the catalog schema has no field for the zone.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univtime
+      locator: Calendar and clock
+      snippet: indicate the timezone, encoded as the hours and minutes offset from
+      match: partial
+      explanation: >-
+        In a CDIF description of the source product each ISO 8601 time value ends with its
+        offset from UTC. Missing: per value and as an offset only; the description of a
+        dataset computed from it has no property for the clock of its source.
+      status: verified
+  not_supported_by:
+  - source: cher
+    reason: different_granularity
+    explanation: >-
+      The zone can be a column of a resource, next to its time column. The zone of the product
+      a resource was computed from is then a column of the parent resource, reached through
+      the lineage link, and only when the parent is registered. Closest: the lineage section.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.4.1, p. 14
+      snippet: A resource may have one parent resource or multiple parent resources.
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: not_recorded
+    explanation: >-
+      The narr container returns values by date from NARR, a reanalysis finer than a day, and
+      nothing says in which time zone the NARR timestamps are. A code search over the degauss-org
+      repositories found nothing on time zones. Closest: the daymet README on linking by date.
+    closest:
+    - type: documentation
+      document: degauss-daymet-readme
+      locator: Geomarker Methods
+      snippet: Daymet data on a specified date is linked to coordinate data
+      status: verified
+    status: unverified

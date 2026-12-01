@@ -38,6 +38,9 @@ temporal_reference:
   temporal_aggregation_method: mean                # <-- diverges from input A (maximum)
   temporal_aggregation_window_seconds: 86400
   day_boundary_convention: utc_midnight            # <-- diverges from input A (local_midnight)
+  time_zone: UTC
+  native_temporal_resolution: hourly               # the pipeline cut the days, not ERA5
+  native_time_zone: UTC
   temporal_coverage_start: "1940-01-01"
   temporal_coverage_end: "2024-12-31"
   extraction_window_start: "2022-07-18"
