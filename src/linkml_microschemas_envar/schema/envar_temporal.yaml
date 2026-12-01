@@ -149,7 +149,10 @@ slots:
       of the values in the record. Daily values that a pipeline computed
       itself from sub-daily source data have the window the pipeline used,
       not one of the source product: ERA5 hourly temperature aggregated at
-      local midnight of each residence is `local_midnight`.
+      local midnight of each residence is `local_midnight`. Values taken
+      from a daily source product keep the window of that product, since
+      daily data cannot be cut into other days: the two differ only for a
+      sub-daily source, which has timestamps and no day window.
     examples:
     - value: local_midnight
       description: Daymet convention — day starts at local midnight.
