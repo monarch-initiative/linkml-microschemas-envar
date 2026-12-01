@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Extensivity Explainer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column, phone first. The worked example is a stack of three
+   variable panels (one per kind), everything else is plain sections. */
+:root {
+  --bg: #f5f7f8;
+  --panel: #ffffff;
+  --fg: #17232b;
+  --muted: #586973;
+  --line: #d5dde2;
+  --accent: #0e6b74;
+  --accent-soft: #dff0f1;
+  --good: #1f7a46;
+  --good-soft: #e1f3e8;
+  --bad: #b03a2e;
+  --bad-soft: #fbe6e3;
+  --warn: #8a5a00;
+  --warn-soft: #fbefd3;
+  --code-bg: #eef2f4;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10181d; --panel: #18232a; --fg: #e4ecef; --muted: #9aabb4; --line: #2c3b44;
+    --accent: #5cc4cd; --accent-soft: #143539;
+    --good: #6fce94; --good-soft: #143424; --bad: #f08a7d; --bad-soft: #3c1b17;
+    --warn: #e8b85a; --warn-soft: #3a2c0c; --code-bg: #131d23;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10181d; --panel: #18232a; --fg: #e4ecef; --muted: #9aabb4; --line: #2c3b44;
+  --accent: #5cc4cd; --accent-soft: #143539;
+  --good: #6fce94; --good-soft: #143424; --bad: #f08a7d; --bad-soft: #3c1b17;
+  --warn: #e8b85a; --warn-soft: #3a2c0c; --code-bg: #131d23;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+}
+.wrap {
+  max-width: 46rem; margin: 0 auto; padding-block: 1.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 2rem;
+}
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.6rem; font-weight: 600; }
+h2 { font-size: 1.2rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--code-bg); padding: 0.08em 0.3em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 0; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 0.6rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { font-size: 0.8rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip.ok { color: var(--good); border-color: var(--good); }
+section { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 0.85rem; }
+.note { color: var(--muted); font-size: 0.9rem; }
+
+/* worked example */
+.var { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.var-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+.kind { font-family: var(--font-mono); font-size: 0.8rem; background: var(--accent-soft); color: var(--accent); padding: 0.1rem 0.45rem; border-radius: 4px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.cell { border: 1px dashed var(--line); border-radius: 8px; padding: 0.5rem 0.6rem; min-width: 0; }
+.cell .lab { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.cell .val { font-family: var(--font-head); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.verdict { border-radius: 8px; padding: 0.5rem 0.65rem; font-size: 0.92rem; }
+.verdict b { font-weight: 600; }
+.right { background: var(--good-soft); color: var(--good); }
+.wrong { background: var(--bad-soft); color: var(--bad); }
+
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.tag { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.05rem 0.4rem; border-radius: 4px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
+.reco { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 8px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.reco .big { font-family: var(--font-head); font-size: 1.25rem; font-weight: 600; color: var(--good); }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">monarch-initiative/linkml-microschemas-envar · pull request 101</div>
+  <h1>Add spatial_extensivity to VariableIdentity</h1>
+  <div class="facts">
+    <span class="chip">open</span>
+    <span class="chip">225 lines added, 0 removed</span>
+    <span class="chip">10 files</span>
+    <span class="chip ok">CI green on Python 3.10 to 3.14</span>
+    <span class="chip">closes #73</span>
+  </div>
+  <p class="note"><a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101">Open the pull request</a> · <a href="https://github.com/monarch-initiative/linkml-microschemas-envar/issues/73">Issue 73</a></p>
+</header>
+
+<section>
+  <h2>In one paragraph</h2>
+  <p>Every variable in a sidecar gets one new, recommended line that says how its numbers behave when two areas are put together: do you <strong>average</strong> them (temperature, PM2.5), <strong>add them up</strong> (people, tonnes emitted, metres of road) or <strong>report the share of each class</strong> (forest, water, developed)? The slot is <code>spatial_extensivity</code> with the values <code>intensive</code>, <code>extensive</code> and <code>categorical</code>. Until now the schema recorded which aggregation a pipeline used, but not which kind of variable it was applied to, so nobody reading a record could tell whether the aggregation made sense.</p>
+</section>
+
+<section>
+  <h2>The idea, with an example</h2>
+  <p>Two neighbouring census tracts of the same size in Phoenix are merged into one area. The numbers are invented, the variables and the NLCD class codes are real.</p>
+
+  <div class="var">
+    <div class="var-head"><span class="kind">extensive</span><h3>Population count</h3></div>
+    <div class="pair">
+      <div class="cell"><div class="lab">Tract A</div><div class="val">4,000 people</div></div>
+      <div class="cell"><div class="lab">Tract B</div><div class="val">2,000 people</div></div>
+    </div>
+    <div class="verdict right"><b>Add them up:</b> 6,000 people live in the merged area.</div>
+    <div class="verdict wrong"><b>Averaging gives 3,000.</b> Half the people have vanished.</div>
+  </div>
+
+  <div class="var">
+    <div class="var-head"><span class="kind">intensive</span><h3>Annual mean PM2.5</h3></div>
+    <div class="pair">
+      <div class="cell"><div class="lab">Tract A</div><div class="val">9 µg/m³</div></div>
+      <div class="cell"><div class="lab">Tract B</div><div class="val">13 µg/m³</div></div>
+    </div>
+    <div class="verdict right"><b>Average them:</b> 11 µg/m³ in the merged area.</div>
+    <div class="verdict wrong"><b>Adding gives 22 µg/m³.</b> The air did not get twice as dirty because the map changed.</div>
+  </div>
+
+  <div class="var">
+    <div class="var-head"><span class="kind">categorical</span><h3>Dominant NLCD class</h3></div>
+    <div class="pair">
+      <div class="cell"><div class="lab">Tract A</div><div class="val">22, developed (low intensity)</div></div>
+      <div class="cell"><div class="lab">Tract B</div><div class="val">52, shrub/scrub</div></div>
+    </div>
+    <div class="verdict right"><b>Report shares:</b> 50% developed, 50% shrub.</div>
+    <div class="verdict wrong"><b>Averaging the codes gives 37.</b> NLCD has no class 37. Adding gives 74, also not a class.</div>
+  </div>
+
+  <p>A sidecar now states the kind once per variable:</p>
+<pre><code>variable_identity:
+  variable_name: pm25_annual_mean
+  value_data_type: continuous_numeric
+  spatial_extensivity: intensive      # new</code></pre>
+
+  <h3>Why the name says "spatial"</h3>
+  <p>The same number can behave differently over area and over time. Take a daily precipitation total of 10 mm. Two neighbouring grid cells with 10 mm each got 10 mm together, not 20: over area it is averaged, so it is <code>intensive</code>. Two days with 10 mm each give 20 mm: over time it adds up. The slot only answers the area question. The time side stays in <code>temporal_aggregation_method</code> and <code>cf_cell_methods</code>. The CF conventions make the same split (a quantity is extensive or intensive "with respect to the specified dimension").</p>
+
+  <h3>It describes the column in the file, not the product it came from</h3>
+  <p>The NLCD raster is <code>categorical</code>. A pipeline that turns it into "share of developed area within 500 m of the home = 0.62" delivers a number that is averaged over area, so the delivered variable is <code>intensive</code>. The slot is filled for what is in the companion data file, the same way <code>units_ucum</code> is.</p>
+</section>
+
+<section>
+  <h2>Before / after</h2>
+  <p>A quasi-real record: people living within 500 m of each patient's home, taken from a gridded population count (WorldPop style, people per cell).</p>
+  <h3>Before</h3>
+<pre><code>variable_identity:
+  variable_name: population_within_500m
+  value_data_type: count
+linkage_method:
+  linkage_strategy: buffer_aggregation_around_residence
+  linkage_buffer_radius_m: 500
+  linkage_buffer_aggregation_method: mean</code></pre>
+  <p>This validates. The delivered number is the mean number of people per grid cell near the home, which depends on the cell size and is not the number of people within 500 m. Nothing in the record tells a reader that <code>mean</code> is the wrong operator here.</p>
+  <h3>After</h3>
+<pre><code>variable_identity:
+  variable_name: population_within_500m
+  value_data_type: count
+  spatial_extensivity: extensive      # new
+linkage_method:
+  linkage_strategy: buffer_aggregation_around_residence
+  linkage_buffer_radius_m: 500
+  linkage_buffer_aggregation_method: mean</code></pre>
+  <p>The record now contains the contradiction in plain sight: an <code>extensive</code> variable with a <code>mean</code>. <strong>It still validates.</strong> This PR only records the kind. The check that the operator fits the kind is <a href="https://github.com/monarch-initiative/linkml-microschemas-envar/issues/104">issue 104</a>.</p>
+  <p class="note">The checker scores the slot at the Recommended tier, so a record without it loses a little readiness but is not blocked.</p>
+</section>
+
+<section>
+  <h2>Map</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Role</th><th>File</th><th>Lines</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td>Schema</td><td><a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-246e6f5a2406a755a93442ed59ac4716ba05233bf26f42e190fa2e50c8c824ecR579"><code>schema/envar_variable.yaml</code></a></td><td class="num">+64</td><td>The slot on <code>VariableIdentity</code> and the new <code>SpatialExtensivityEnum</code> (first <code>enums:</code> section in this module)</td></tr>
+      <tr><td>Spec</td><td><a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-7426c9e3a694ca6015df5f98637912975f2edea23270203ee89a8bdeed246ee0R80"><code>SPEC.md</code></a></td><td class="num">+1</td><td>Row in the §4.1 tier table</td></tr>
+      <tr><td>Evidence</td><td><a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-473949be37c2b3fd18d727797360a64cf68ae6c333f1ac0b017484bafdbb7d03R683"><code>evidence/envar_variable.evidence.yaml</code></a></td><td class="num">+120</td><td>What each of the six reference sources says about the kind of a variable</td></tr>
+      <tr><td>Evidence</td><td><a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-f499cf6de4e2f93a842b4eee03002def2131869adb8216e30faf1c0c185c69fd"><code>evidence/sources.yaml</code></a></td><td class="num">+15</td><td>Three new documents (GAIA field list, DeGAUSS roads README, amadeus Köppen vignette)</td></tr>
+      <tr><td>Evidence</td><td><a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-0d7b3d6285ce66da7a398c18f2645af75073acf590436b0a98eb3d4652284413"><code>evidence/evidence.lock.yaml</code></a></td><td class="num">+20</td><td>Hashes: 3 documents, 11 evidence items</td></tr>
+      <tr><td>Examples</td><td><a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-19a615bcff9d786807aaf2f304d94895343b154cd6828d653e25f54a6f53221bR29"><code>examples/daymet_tmax_phoenix_2022_07_19.yaml</code></a> and four records in <code>tests/data/valid</code></td><td class="num">+5</td><td><code>spatial_extensivity: intensive</code> in each</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">No generated file is in the diff (datamodel and standards index stay as they are until a release PR).</p>
+</section>
+
+<section>
+  <h2>Good</h2>
+  <ul>
+    <li><strong>The scope is in the name and in the text.</strong> <a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-246e6f5a2406a755a93442ed59ac4716ba05233bf26f42e190fa2e50c8c824ecR582">The description</a> says the slot is about area only and uses the precipitation case, so an unscoped "extensivity" with no answer for precipitation is avoided. I checked the CF conventions text: it scopes the two words the same way.</li>
+    <li><strong>It says which stage it describes.</strong> "As stored in the companion data file" answers, for this slot, the question issue 107 raises for many others.</li>
+    <li><strong>The three values match real tool arguments.</strong> <a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-246e6f5a2406a755a93442ed59ac4716ba05233bf26f42e190fa2e50c8c824ecR653">The enum</a> cites sf <code>st_interpolate_aw</code> (argument <code>extensive</code>) and tobler <code>area_interpolate</code> (<code>extensive_variables</code>, <code>intensive_variables</code>, <code>categorical_variables</code>). Both checked against the sf reference page and the tobler source.</li>
+    <li><strong>The evidence does not oversell.</strong> No source has this as a field, and <a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-473949be37c2b3fd18d727797360a64cf68ae6c333f1ac0b017484bafdbb7d03R683">the evidence file</a> says so: five sources are "partial" with the missing part named, DeGAUSS is "not supported (implicit)". The amadeus item quotes their version 3 list, which I confirmed in NIEHS/amadeus issue 249.</li>
+    <li><strong>Small and additive.</strong> Nothing is removed or renamed, the tier is Recommended, existing records stay valid.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Problematic</h2>
+  <p class="note">None of these blocks the merge.</p>
+  <ul>
+    <li><span class="tag">gap</span> <strong>No record uses <code>extensive</code> or <code>categorical</code>.</strong> All five records touched set <code>intensive</code> (<a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-19a615bcff9d786807aaf2f304d94895343b154cd6828d653e25f54a6f53221bR29">example</a>, <a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-51e6725e662a033bd52dee579210ddd76eaacd5ab5cffbd04833cb0c31c13023R12">test record</a>). The two values the slot was added for are never exercised by a test.</li>
+    <li><span class="tag">gap</span> <strong>Two slots can contradict each other.</strong> <code>value_data_type: continuous_numeric</code> together with <code>spatial_extensivity: categorical</code> validates. The PR description says a rule can come with the operator check; issue 104 has the rule sketched.</li>
+    <li><span class="tag">description</span> <strong>A decision is only in the PR description.</strong> "Rates, percentages and ranks are intensive, ordered classes are categorical." <a href="https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101/files#diff-246e6f5a2406a755a93442ed59ac4716ba05233bf26f42e190fa2e50c8c824ecR665">The enum text</a> mentions rates and percentages, but not ranks or ordered classes. A curator reading the schema will not find that rule.</li>
+    <li><span class="tag">description</span> <strong>"The three kinds sf and tobler ask for" is loose.</strong> sf asks one yes/no question (<code>extensive</code> true or false). Only tobler has all three. The enum description in the schema states it correctly.</li>
+    <li><span class="tag">unclear</span> <strong>Yes/no variables are not placed.</strong> A "heat wave day" flag (<code>value_data_type: binary_flag</code> or <code>event_marker</code>) could be read as <code>categorical</code> (two classes) or as <code>intensive</code> (average it to get the share of area). The schema does not say.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Risk</h2>
+  <ul>
+    <li><strong>Readiness scores drop a little for records that do not set the slot.</strong> The checker counts every Recommended slot on every record. Six records under <code>examples/scenarios</code> and three in <code>tests/data/valid</code> (the two <code>core</code> ones by design, plus <code>pm25_county_unlinked</code>) do not set it, so their Recommended fraction in the datasets ledger goes down by one slot.</li>
+    <li><strong>Conflict with main after pull request 102 was merged.</strong> Both added entries to <code>sources.yaml</code> and <code>evidence.lock.yaml</code>. Main is merged into this branch locally with both sides kept (166 passed, 1 skipped); the PR shows the conflict until that merge commit is pushed. Pull request 103 is arranged so that it and this one no longer conflict with each other.</li>
+    <li><strong>The generated Python datamodel on main will not know the slot until the release PR.</strong> That is the agreed procedure, CI regenerates it for the tests.</li>
+    <li><strong>A curator can still pick the wrong value and nothing objects</strong> until issue 104 is done. The slot is only as good as the person filling it in.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Recommendation</h2>
+  <div class="reco">
+    <div class="big">MERGE</div>
+    <p>The slot is small, additive, scoped in its own text, and every claim I could test holds apart from two loose sentences in the description. The gaps above are follow-ups, and the main one (the operator check) is already issue 104.</p>
+  </div>
+  <h3>Questions to settle (now or as follow-ups)</h3>
+  <ul>
+    <li>Yes/no variables such as a heat wave day flag: <code>categorical</code> or <code>intensive</code>?</li>
+    <li>Should "ranks are intensive, ordered classes are categorical" go into the enum descriptions, so it is in the schema and not only in this PR?</li>
+    <li>Add one test record with <code>extensive</code> (people within a buffer, with <code>sum</code>) and one with <code>categorical</code>, so all three values are exercised?</li>
+  </ul>
+</section>
+
+</div>
