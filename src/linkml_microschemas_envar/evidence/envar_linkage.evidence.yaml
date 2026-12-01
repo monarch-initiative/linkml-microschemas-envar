@@ -305,6 +305,155 @@ geocoding_database_version:
       status: verified
     status: unverified
 
+address_type:
+  supported_by:
+  - source: degauss
+    support:
+    - type: documentation
+      document: degauss-geocoder-readme
+      locator: Using, `geocode_result`
+      snippet: the address was not geocoded because it is a PO Box
+      match: partial
+      explanation: >-
+        The geocoder sorts out PO boxes (`po_box`) and known institutional addresses
+        (`cincy_inst_foster_addr`) per row in the column `geocode_result` and does not geocode
+        them. Missing: no field says of which type the addresses are that were geocoded.
+      status: verified
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-address
+      locator: Address, attributes
+      source_slot: Address.typeOfAddress
+      match: partial
+      explanation: >-
+        DDI-CDI can record the type of an address (home, office, mailing) as a controlled
+        vocabulary entry. Missing: the datatype is used for contact information, not for the
+        geocoded address of a study subject, and no code list is given.
+      status: verified
+  not_supported_by:
+  - source: omop_gaia
+    reason: different_concept
+    explanation: >-
+      `working.location_history` has `relationship_type_concept_id`, a concept for how the
+      person relates to the location. It does not say whether the address is physical or
+      postal.
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location_history
+      source_slot: location_history.relationship_type_concept_id
+      status: verified
+    status: unverified
+  - source: cher
+    reason: not_recorded
+    explanation: >-
+      The paper calls the geocoded addresses residential history data and does not say whether
+      they include mailing addresses. Closest: the description of the address data.
+    closest:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: §3.4
+      snippet: Residential history data were available for a total of 927,507 cancer patients
+      status: verified
+    status: unverified
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      CHEL takes participant geocodes as an input and says nothing about the addresses behind
+      them. Closest: the Geocodes row of the input lineage table.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.7, Input Lineage Table"
+      snippet: Participant coordinate inputs for spatial linkage
+      status: verified
+    status: unverified
+  - source: amadeus
+    reason: not_recorded
+    explanation: 'amadeus takes locations that already have coordinates and no addresses. Closest:
+      the `locs` argument.'
+    closest:
+    - type: schema
+      document: amadeus-calculate-covariates
+      locator: arguments
+      source_slot: calculate_covariates.locs
+      status: verified
+    status: unverified
+
+address_source:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: §3.4
+      snippet: previously been linked to LexisNexis residential history data
+      match: partial
+      explanation: 'The paper names where the geocoded addresses came from: LexisNexis residential
+        histories that had been linked to the patients of four SEER cancer registries. Missing: stated
+        for the SEER pipeline in the paper, not a field of C-HER metadata.'
+      status: verified
+  not_supported_by:
+  - source: degauss
+    reason: not_recorded
+    explanation: >-
+      The geocoder reads addresses from a CSV file the user supplies and has no field for
+      where they came from. Closest: the `address` column of the input file.
+    closest:
+    - type: documentation
+      document: degauss-geocoder-readme
+      locator: Input address data formatting
+      snippet: Address data must be in one column called `address`.
+      status: verified
+    status: unverified
+  - source: omop_gaia
+    reason: not_recorded
+    explanation: >-
+      `working.location` has the address columns and `location_source_value`, and no column
+      for the kind of record an address was taken from.
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location
+      source_slot: location.location_source_value
+      status: verified
+    status: unverified
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      The Geocodes row of the input lineage table has the source link N/A; where the
+      participant addresses came from is not stated.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.7, Input Lineage Table"
+      snippet: Participant coordinate inputs for spatial linkage
+      status: verified
+    status: unverified
+  - source: codata
+    reason: not_recorded
+    explanation: 'The DDI-CDI Address datatype has no attribute for where an address was taken from.
+      Closest: its `typeOfAddress`.'
+    closest:
+    - type: schema
+      document: ddi-cdi-address
+      locator: Address, attributes
+      source_slot: Address.typeOfAddress
+      status: verified
+    status: unverified
+  - source: amadeus
+    reason: not_recorded
+    explanation: 'amadeus takes locations that already have coordinates and no addresses. Closest:
+      the `locs` argument.'
+    closest:
+    - type: schema
+      document: amadeus-calculate-covariates
+      locator: arguments
+      source_slot: calculate_covariates.locs
+      status: verified
+    status: unverified
+
 address_period_alignment:
   supported_by:
   - source: cher
