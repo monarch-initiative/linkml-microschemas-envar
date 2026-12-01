@@ -169,6 +169,9 @@ slots:
     range: float
     description: >-
       Model cross-validation R², where reported by the producer.
+      The figure published for the product as a whole, as in the methods
+      paper (`exposure_model_paper_doi`). Not a validation of the values in
+      this record.
     examples:
     - value: "0.90"
       description: reported for ACAG V5.GL satellite-derived PM2.5
@@ -213,14 +216,24 @@ slots:
       Free-text flags of known issues, e.g. "NLDAS-2 coastal Tmax bias up to
       -1.48 °C", "NARR cold bias at extremes", "Daymet warm bias in summer in
       some western US regions". The field reviewers care about.
+      Also holds known limits of the instrument or product behind the values:
+      a satellite retrieval that has no value under cloud, a low-cost sensor
+      network whose readings follow trends but are not accurate as absolute
+      concentrations. Each entry is what the producer or the literature
+      documents for the model, instrument or product, and is the same for
+      every record made from it. Not an evaluation of the values in this
+      record, and not a statement that the product fits a use.
     examples:
     - value: "warm-season warm bias documented in some western US regions"
       description: one known bias of Daymet V4 daily Tmax
     - value: "interpolation degrades in sparse-station areas"
       description: another element of the same Daymet V4 bias list
+    - value: "no land surface temperature under cloud; cloudy pixels are empty"
+      description: instrument limit of the MODIS MOD11A1 thermal infrared retrieval
     see_also:
     - https://psl.noaa.gov/data/gridded/data.narr.html
     - https://daymet.ornl.gov/
+    - https://lpdaac.usgs.gov/documents/715/MOD11_User_Guide_V61.pdf
 
     annotations:
       tier: recommended

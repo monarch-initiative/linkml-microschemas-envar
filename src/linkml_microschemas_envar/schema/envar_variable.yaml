@@ -246,6 +246,9 @@ slots:
     description: >-
       The unit expressed in UCUM syntax, e.g. `Cel` for degrees Celsius,
       `K` for Kelvin, `ug/m3` for PM2.5 mass concentration.
+      This is the unit of the values as delivered in the companion data file,
+      and the producer chooses it. The schema names no canonical unit per
+      variable; a consumer who needs another unit converts.
     examples:
     - value: Cel
       description: degrees Celsius (Daymet Tmax)
@@ -392,6 +395,10 @@ slots:
       the companion data file, written out, e.g. `Cel = K - 273.15` or
       `K = stored × 0.1 + 220.0; Cel = K - 273.15`. Required whenever
       `native_units_ucum` is declared.
+      It records a conversion already applied to the delivered values, not
+      one a consumer still has to apply. A conversion that needs a further
+      quantity (molar mass, air temperature and pressure) states it in the
+      formula, e.g. `ug/m3 = ppb * 46.01 / 24.45` for NO2 at 25 °C and 1 atm.
     examples:
     - value: "K = stored * 0.1 + 220.0; Cel = K - 273.15"
       description: gridMET tmmx unpack-then-convert chain in the Amadeus scenario
@@ -610,6 +617,9 @@ slots:
     description: >-
       Physical / domain lower bound for plausible values (e.g. -50 °C for
       ambient Tmax). Not a hard validation bound; sanity-check signal.
+      Set from what is physically plausible for the quantity and given in
+      `units_ucum`. Not derived from data: it is not the lowest value observed
+      in the source dataset or in the companion data file.
     examples:
     - value: "-50"
       description: plausible lower bound for ambient Tmax in °C
@@ -630,6 +640,9 @@ slots:
     description: >-
       Physical / domain upper bound for plausible values (e.g. 60 °C for
       ambient Tmax).
+      Set from what is physically plausible for the quantity and given in
+      `units_ucum`. Not derived from data: it is not the highest value
+      observed in the source dataset or in the companion data file.
     examples:
     - value: "60"
       description: plausible upper bound for ambient Tmax in °C
