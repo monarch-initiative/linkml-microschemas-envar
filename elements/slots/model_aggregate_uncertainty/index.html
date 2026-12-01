@@ -705,7 +705,7 @@
 
 
 <h1 id="slot-model-aggregate-uncertainty-model_aggregate_uncertainty">Slot: Model Aggregate Uncertainty (model_aggregate_uncertainty)</h1>
-<p><em>Summary statistics for the model as a whole — cross-validation metrics and where they are reported.</em></p>
+<p><em>Summary statistics for the model as a whole — cross-validation metrics and where they are reported. The figures are the ones published for the model, in the publication named in <code>reported_in</code>. They are not computed on the values of this record.</em></p>
 <p><strong>Tier:</strong> <code>recommended</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>Per-value uncertainty is often absent, so the whole-model cross-validation summary (R², RMSE) is frequently the only quantitative handle on how accurate the product is. Without it an analyst cannot judge whether the exposure estimates are precise enough for the health question, and cannot compare the reliability of two products.</p>
@@ -851,7 +851,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an R² near 1 means the model tracks the true values closely. It also records</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where those scores were published.</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Summary statistics for the model as a whole — cross-validation metrics</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and where they are reported.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and where they are reported. The figures are the ones published for the model, in</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the publication named in `reported_in`. They are not computed on the values of this</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Model Aggregate Uncertainty</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cross-validated R² for ACAG satellite PM2.5 and its reporting DOI.</span>

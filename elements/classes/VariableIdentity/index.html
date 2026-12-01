@@ -526,7 +526,7 @@
 <p>UCUM is a compact, machine-readable spelling of the unit — <code>Cel</code> for degrees Celsius, <code>ug/m3</code> for micrograms per cubic metre — so software can convert °C to °F or check units automatically without guessing what a human-written unit string means.</p>
 </div>
 <div class="envar-desc">
-<p>The unit expressed in UCUM syntax, e.g. <code>Cel</code> for degrees Celsius, <code>K</code> for Kelvin, <code>ug/m3</code> for PM2.5 mass concentration.</p>
+<p>The unit expressed in UCUM syntax, e.g. <code>Cel</code> for degrees Celsius, <code>K</code> for Kelvin, <code>ug/m3</code> for PM2.5 mass concentration. This is the unit of the values as delivered in the companion data file, and the producer chooses it. The schema names no canonical unit per variable; a consumer who needs another unit converts.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Examples</p>
@@ -806,7 +806,7 @@
 <p>When the original data used different units, this spells out the exact arithmetic that turned them into the numbers in the data file — like showing your work in a calculation, so others can check it.</p>
 </div>
 <div class="envar-desc">
-<p>The conversion from the source's native representation to the values in the companion data file, written out, e.g. <code>Cel = K - 273.15</code> or <code>K = stored × 0.1 + 220.0; Cel = K - 273.15</code>. Required whenever <code>native_units_ucum</code> is declared.</p>
+<p>The conversion from the source's native representation to the values in the companion data file, written out, e.g. <code>Cel = K - 273.15</code> or <code>K = stored × 0.1 + 220.0; Cel = K - 273.15</code>. Required whenever <code>native_units_ucum</code> is declared. It records a conversion already applied to the delivered values, not one a consumer still has to apply. A conversion that needs a further quantity (molar mass, air temperature and pressure) states it in the formula, e.g. <code>ug/m3 = ppb * 46.01 / 24.45</code> for NO2 at 25 °C and 1 atm.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -1234,7 +1234,7 @@
 <p>The lowest value that would still make physical sense — for example -50 °C for outdoor air temperature. Anything below it is probably an error; this is a warning signal, not a hard rule.</p>
 </div>
 <div class="envar-desc">
-<p>Physical / domain lower bound for plausible values (e.g. -50 °C for ambient Tmax). Not a hard validation bound; sanity-check signal.</p>
+<p>Physical / domain lower bound for plausible values (e.g. -50 °C for ambient Tmax). Not a hard validation bound; sanity-check signal. Set from what is physically plausible for the quantity and given in <code>units_ucum</code>. Not derived from data: it is not the lowest value observed in the source dataset or in the companion data file.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -1306,7 +1306,7 @@
 <p>The highest value that would still make physical sense — for example 60 °C for outdoor air temperature. Anything above it likely signals a unit mix-up or a data error worth investigating.</p>
 </div>
 <div class="envar-desc">
-<p>Physical / domain upper bound for plausible values (e.g. 60 °C for ambient Tmax).</p>
+<p>Physical / domain upper bound for plausible values (e.g. 60 °C for ambient Tmax). Set from what is physically plausible for the quantity and given in <code>units_ucum</code>. Not derived from data: it is not the highest value observed in the source dataset or in the companion data file.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -1994,7 +1994,10 @@
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">convert °C to °F or check units automatically without guessing what a human-written</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">unit string means.</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The unit expressed in UCUM syntax, e.g. `Cel` for degrees Celsius,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">`K` for Kelvin, `ug/m3` for PM2.5 mass concentration.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">`K` for Kelvin, `ug/m3` for PM2.5 mass concentration. This is the unit of the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values as delivered in the companion data file, and the producer chooses it.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">The schema names no canonical unit per variable; a consumer who needs another</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unit converts.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Units (UCUM)</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cel</span>
@@ -2165,6 +2168,10 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The conversion from the source's native representation to the values</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the companion data file, written out, e.g. `Cel = K - 273.15` or `K = stored</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">× 0.1 + 220.0; Cel = K - 273.15`. Required whenever `native_units_ucum` is declared.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">It records a conversion already applied to the delivered values, not one a consumer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">still has to apply. A conversion that needs a further quantity (molar mass,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">air temperature and pressure) states it in the formula, e.g. `ug/m3 = ppb *</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">46.01 / 24.45` for NO2 at 25 °C and 1 atm.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unit Conversion Formula</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Added</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">reverse</span><span class="nv"> </span><span class="s">gap</span><span class="nv"> </span><span class="s">survey</span><span class="nv"> </span><span class="s">(docs/reverse-gap-survey.md,</span><span class="nv"> </span><span class="s">2026-07):</span><span class="nv"> </span><span class="s">the</span>
@@ -2427,8 +2434,11 @@
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The lowest value that would still make physical sense — for example</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">-50 °C for outdoor air temperature. Anything below it is probably an error;</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">this is a warning signal, not a hard rule.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Physical / domain lower bound for plausible values (e.g. -50 °C for</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ambient Tmax). Not a hard validation bound; sanity-check signal.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Physical</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">domain</span><span class="nv"> </span><span class="s">lower</span><span class="nv"> </span><span class="s">bound</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">plausible</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">(e.g.</span><span class="nv"> </span><span class="s">-50</span><span class="nv"> </span><span class="s">°C</span>
+<span class="w">      </span><span class="s">for</span><span class="nv"> </span><span class="s">ambient</span><span class="nv"> </span><span class="s">Tmax).</span><span class="nv"> </span><span class="s">Not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">hard</span><span class="nv"> </span><span class="s">validation</span><span class="nv"> </span><span class="s">bound;</span><span class="nv"> </span><span class="s">sanity-check</span><span class="nv"> </span><span class="s">signal.</span><span class="nv"> </span><span class="s">Set</span><span class="nv"> </span><span class="s">from</span>
+<span class="w">      </span><span class="s">what</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">physically</span><span class="nv"> </span><span class="s">plausible</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">quantity</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`units_ucum`.</span><span class="nv"> </span><span class="s">Not</span>
+<span class="w">      </span><span class="s">derived</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">data:</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">lowest</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">observed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">dataset</span>
+<span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">companion</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">file.'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Plausible Minimum Value</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'-50'</span>
@@ -2454,8 +2464,10 @@
 <span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The highest value that would still make physical sense — for example</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">60 °C for outdoor air temperature. Anything above it likely signals a unit</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">mix-up or a data error worth investigating.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Physical / domain upper bound for plausible values (e.g. 60 °C for</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ambient Tmax).</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Physical</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">domain</span><span class="nv"> </span><span class="s">upper</span><span class="nv"> </span><span class="s">bound</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">plausible</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">(e.g.</span><span class="nv"> </span><span class="s">60</span><span class="nv"> </span><span class="s">°C</span><span class="nv"> </span><span class="s">for</span>
+<span class="w">      </span><span class="s">ambient</span><span class="nv"> </span><span class="s">Tmax).</span><span class="nv"> </span><span class="s">Set</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">physically</span><span class="nv"> </span><span class="s">plausible</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">quantity</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">given</span>
+<span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">`units_ucum`.</span><span class="nv"> </span><span class="s">Not</span><span class="nv"> </span><span class="s">derived</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">data:</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">highest</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">observed</span>
+<span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">companion</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">file.'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Plausible Maximum Value</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'60'</span>

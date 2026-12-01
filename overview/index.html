@@ -483,7 +483,7 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>Linkage Method</strong><br><small><code>linkage_method</code> · <a href="#linkage-method-gridded-patient">Linkage Method</a> block</small></td>
-<td>Linkage-method object (see envar_linkage). Required unless <code>subject_type</code> is population_geographic_unit.<br>💡 <em>Environmental data describes places, but health research is about people. This block records how the value for a place was attached to a particular person — for example, by looking up the map cell containing their home address — since that step involves real choices that affect the result.</em></td>
+<td>Linkage-method object (see envar_linkage). Required unless <code>subject_type</code> is population_geographic_unit. Written by whoever links the values to persons: the producer, when it delivers person-linked values, or the institution that receives the values and links them. A record of values not yet linked to a person has <code>subject_type</code> population_geographic_unit and no <code>linkage_method</code>. The schema has no separate status slot.<br>💡 <em>Environmental data describes places, but health research is about people. This block records how the value for a place was attached to a particular person — for example, by looking up the map cell containing their home address — since that step involves real choices that affect the result.</em></td>
 <td>Attaching a place-based value to a person is a lossy, choice-laden step (geocoding, point vs buffer extraction, date alignment) — the "linkage descriptor" gap the GECC/EIRENE forum names as central. Without it, two studies using the same data product can differ solely through undocumented joins.</td>
 <td>abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml for a full instance</td>
 <td>🟧 Core (conditional)</td>
@@ -639,7 +639,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Units (UCUM)</strong><br><small><code>units_ucum</code> · text</small></td>
-<td>The unit expressed in UCUM syntax, e.g. <code>Cel</code> for degrees Celsius, <code>K</code> for Kelvin, <code>ug/m3</code> for PM2.5 mass concentration.<br>💡 <em>UCUM is a compact, machine-readable spelling of the unit — <code>Cel</code> for degrees Celsius, <code>ug/m3</code> for micrograms per cubic metre — so software can convert °C to °F or check units automatically without guessing what a human-written unit string means.</em><br>↗ <a href="https://ucum.org/">UCUM</a></td>
+<td>The unit expressed in UCUM syntax, e.g. <code>Cel</code> for degrees Celsius, <code>K</code> for Kelvin, <code>ug/m3</code> for PM2.5 mass concentration. This is the unit of the values as delivered in the companion data file, and the producer chooses it. The schema names no canonical unit per variable; a consumer who needs another unit converts.<br>💡 <em>UCUM is a compact, machine-readable spelling of the unit — <code>Cel</code> for degrees Celsius, <code>ug/m3</code> for micrograms per cubic metre — so software can convert °C to °F or check units automatically without guessing what a human-written unit string means.</em><br>↗ <a href="https://ucum.org/">UCUM</a></td>
 <td>A number without units is uninterpretable — a value of 35 could be °C or °F, a factor-of-1.8 error in an exposure analysis. UCUM is the machine-readable form that health-data layers (e.g. OMOP's unit_concept_id) align to, so omitting it also blocks automated unit conversion and downstream integration.</td>
 <td><code>Cel</code> — degrees Celsius (Daymet Tmax)<br><code>ug/m3</code> — micrograms per cubic metre (PM2.5 mass concentration)</td>
 <td>🟥 Core<br><em>(required)</em></td>
@@ -674,7 +674,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Unit Conversion Formula</strong><br><small><code>unit_conversion_formula</code> · text</small></td>
-<td>The conversion from the source's native representation to the values in the companion data file, written out, e.g. <code>Cel = K - 273.15</code> or <code>K = stored × 0.1 + 220.0; Cel = K - 273.15</code>. Required whenever <code>native_units_ucum</code> is declared.<br>💡 <em>When the original data used different units, this spells out the exact arithmetic that turned them into the numbers in the data file — like showing your work in a calculation, so others can check it.</em></td>
+<td>The conversion from the source's native representation to the values in the companion data file, written out, e.g. <code>Cel = K - 273.15</code> or <code>K = stored × 0.1 + 220.0; Cel = K - 273.15</code>. Required whenever <code>native_units_ucum</code> is declared. It records a conversion already applied to the delivered values, not one a consumer still has to apply. A conversion that needs a further quantity (molar mass, air temperature and pressure) states it in the formula, e.g. <code>ug/m3 = ppb * 46.01 / 24.45</code> for NO2 at 25 °C and 1 atm.<br>💡 <em>When the original data used different units, this spells out the exact arithmetic that turned them into the numbers in the data file — like showing your work in a calculation, so others can check it.</em></td>
 <td>Twin value columns and silent container conversions are how factor-of-1.8 unit errors enter exposure analyses undetected. Once native units are declared, the bridging math is the only record of how the file's values relate to the source's — it is what makes the conversion checkable rather than trusted.</td>
 <td><code>K = stored * 0.1 + 220.0; Cel = K - 273.15</code> — gridMET tmmx unpack-then-convert chain in the Amadeus scenario</td>
 <td>🟧 Core (conditional)</td>
@@ -730,14 +730,14 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Plausible Minimum Value</strong><br><small><code>value_range_plausible_min</code> · number</small></td>
-<td>Physical / domain lower bound for plausible values (e.g. -50 °C for ambient Tmax). Not a hard validation bound; sanity-check signal.<br>💡 <em>The lowest value that would still make physical sense — for example -50 °C for outdoor air temperature. Anything below it is probably an error; this is a warning signal, not a hard rule.</em></td>
+<td>Physical / domain lower bound for plausible values (e.g. -50 °C for ambient Tmax). Not a hard validation bound; sanity-check signal. Set from what is physically plausible for the quantity and given in <code>units_ucum</code>. Not derived from data: it is not the lowest value observed in the source dataset or in the companion data file.<br>💡 <em>The lowest value that would still make physical sense — for example -50 °C for outdoor air temperature. Anything below it is probably an error; this is a warning signal, not a hard rule.</em></td>
 <td>Gives automated quality checks a sanity band: without it, unit mix-ups and corrupted values (e.g. a Tmax of 350 from unconverted Kelvin) pass silently into downstream analyses.</td>
 <td><code>-50</code> — plausible lower bound for ambient Tmax in °C</td>
 <td>🟨 Recommended</td>
 </tr>
 <tr>
 <td><strong>Plausible Maximum Value</strong><br><small><code>value_range_plausible_max</code> · number</small></td>
-<td>Physical / domain upper bound for plausible values (e.g. 60 °C for ambient Tmax).<br>💡 <em>The highest value that would still make physical sense — for example 60 °C for outdoor air temperature. Anything above it likely signals a unit mix-up or a data error worth investigating.</em></td>
+<td>Physical / domain upper bound for plausible values (e.g. 60 °C for ambient Tmax). Set from what is physically plausible for the quantity and given in <code>units_ucum</code>. Not derived from data: it is not the highest value observed in the source dataset or in the companion data file.<br>💡 <em>The highest value that would still make physical sense — for example 60 °C for outdoor air temperature. Anything above it likely signals a unit mix-up or a data error worth investigating.</em></td>
 <td>Together with the plausible minimum, this gives automated quality checks a sanity band: without it, unit mix-ups and corrupted values slip silently past validation into exposure analyses.</td>
 <td><code>60</code> — plausible upper bound for ambient Tmax in °C</td>
 <td>🟨 Recommended</td>
@@ -1043,7 +1043,7 @@ name and value type in small print), then four columns:</p>
 </tbody>
 </table>
 <h3 id="regular-grid">Regular Grid<a class="headerlink" href="#regular-grid" title="Permanent link">¶</a></h3>
-<p>Evenly spaced grid, projected or lat/lon, with one nominal cell size.</p>
+<p>Evenly spaced grid, projected or lat/lon, with one nominal cell size. Includes grids with different x and y cell sizes and grids defined in degrees; <code>native_spatial_resolution_m</code> states which single figure such a grid gets.</p>
 <p><em>A specialisation of <a href="#source-geometry">Source Geometry</a>.</em></p>
 <table>
 <thead>
@@ -1058,7 +1058,7 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>Native Spatial Resolution (m)</strong><br><small><code>native_spatial_resolution_m</code> · number</small></td>
-<td>Native spatial resolution of the source product in metres. Daymet = 1000, GridMET ≈ 4000, NARR ≈ 32000. Exists on <code>RegularGrid</code> only, where it is mandatory; other geometries have no single cell size in metres.<br>💡 <em>Gridded environmental data divides the world into square tiles, like pixels in a photo, and reports one value per tile. This field says how wide each tile is in metres — small tiles give a sharp picture of local conditions, big tiles give a blurry average over a large area.</em><br>↗ <a href="https://daymet.ornl.gov/">Daymet</a> · <a href="https://www.climatologylab.org/gridmet.html">gridMET</a> · <a href="https://psl.noaa.gov/data/gridded/data.narr.html">NARR</a></td>
+<td>Native spatial resolution of the source product in metres. Daymet = 1000, GridMET ≈ 4000, NARR ≈ 32000. Exists on <code>RegularGrid</code> only, where it is mandatory; other geometries have no single cell size in metres. One number per grid. For a grid with different x and y cell sizes it is the larger side. For a grid defined in degrees it is the nominal size the producer states in metres or kilometres (gridMET, 1/24 degree: about 4000); where the producer states none, the larger side converted at the equator, where one degree is about 111 km. The exact cell size, e.g. "0.625 x 0.5 degree (longitude by latitude)" for MERRA-2, goes in <code>native_spatial_resolution_descriptor</code>.<br>💡 <em>Gridded environmental data divides the world into square tiles, like pixels in a photo, and reports one value per tile. This field says how wide each tile is in metres — small tiles give a sharp picture of local conditions, big tiles give a blurry average over a large area.</em><br>↗ <a href="https://daymet.ornl.gov/">Daymet</a> · <a href="https://www.climatologylab.org/gridmet.html">gridMET</a> · <a href="https://psl.noaa.gov/data/gridded/data.narr.html">NARR</a> · <a href="https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf">gmao.gsfc.nasa.gov</a></td>
 <td>Exposure misclassification scales directly with cell size: a value from a 32 km NARR cell averages over an entire metro area while a 1 km Daymet cell resolves a neighbourhood. Without the resolution, downstream users cannot judge how precise a per-patient exposure really is or whether two studies' values are comparable.</td>
 <td><code>1000</code> — Daymet V4 1 km grid</td>
 <td>🟧 Core (conditional)<br><em>(required)</em></td>
@@ -1853,7 +1853,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Cross-Validation R²</strong><br><small><code>exposure_model_cross_validation_r2</code> · number</small></td>
-<td>Model cross-validation R², where reported by the producer.<br>💡 <em>Cross-validation R² is a 0-to-1 score of how well the model predicted values it had never seen during training — closer to 1 is better. A score of 0.90 means the model captures most of the real variation; a low score means treat the numbers with caution.</em><br>↗ <a href="https://en.wikipedia.org/wiki/Coefficient_of_determination">Coefficient of determination</a></td>
+<td>Model cross-validation R², where reported by the producer. The figure published for the product as a whole, as in the methods paper (<code>exposure_model_paper_doi</code>). Not a validation of the values in this record.<br>💡 <em>Cross-validation R² is a 0-to-1 score of how well the model predicted values it had never seen during training — closer to 1 is better. A score of 0.90 means the model captures most of the real variation; a low score means treat the numbers with caution.</em><br>↗ <a href="https://en.wikipedia.org/wiki/Coefficient_of_determination">Coefficient of determination</a></td>
 <td>The single most useful one-number quality signal for a modeled product. Omitting it leaves downstream users with no quantitative basis for weighing one exposure product against another or for propagating model skill into their error budgets.</td>
 <td><code>0.90</code> — reported for ACAG V5.GL satellite-derived PM2.5</td>
 <td>🟨 Recommended</td>
@@ -1867,9 +1867,9 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Known Model Biases</strong><br><small><code>exposure_model_known_biases</code> · list of text</small></td>
-<td>Free-text flags of known issues, e.g. "NLDAS-2 coastal Tmax bias up to -1.48 °C", "NARR cold bias at extremes", "Daymet warm bias in summer in some western US regions". The field reviewers care about.<br>💡 <em>Every model has known blind spots — places or conditions where it is reliably a bit wrong, like running warm in summer or cold at the coast. This slot writes those warnings down so the next person does not rediscover them the hard way.</em><br>↗ <a href="https://psl.noaa.gov/data/gridded/data.narr.html">NARR</a> · <a href="https://daymet.ornl.gov/">Daymet</a></td>
+<td>Free-text flags of known issues, e.g. "NLDAS-2 coastal Tmax bias up to -1.48 °C", "NARR cold bias at extremes", "Daymet warm bias in summer in some western US regions". The field reviewers care about. Also holds known limits of the instrument or product behind the values: a satellite retrieval that has no value under cloud, a low-cost sensor network whose readings follow trends but are not accurate as absolute concentrations. Each entry is what the producer or the literature documents for the model, instrument or product, and is the same for every record made from it. Not an evaluation of the values in this record, and not a statement that the product fits a use.<br>💡 <em>Every model has known blind spots — places or conditions where it is reliably a bit wrong, like running warm in summer or cold at the coast. This slot writes those warnings down so the next person does not rediscover them the hard way.</em><br>↗ <a href="https://psl.noaa.gov/data/gridded/data.narr.html">NARR</a> · <a href="https://daymet.ornl.gov/">Daymet</a> · <a href="https://lpdaac.usgs.gov/documents/715/MOD11_User_Guide_V61.pdf">lpdaac.usgs.gov</a></td>
 <td>The field reviewers care about most; it bites coastal and sparse-station analyses in particular. Omitting it lets a documented systematic error (e.g. a coastal cold bias) silently propagate into health-effect estimates that reviewers will later reject.</td>
-<td><code>warm-season warm bias documented in some western US regions</code> — one known bias of Daymet V4 daily Tmax<br><code>interpolation degrades in sparse-station areas</code> — another element of the same Daymet V4 bias list</td>
+<td><code>warm-season warm bias documented in some western US regions</code> — one known bias of Daymet V4 daily Tmax<br><code>interpolation degrades in sparse-station areas</code> — another element of the same Daymet V4 bias list<br><code>no land surface temperature under cloud; cloudy pixels are empty</code> — instrument limit of the MODIS MOD11A1 thermal infrared retrieval</td>
 <td>🟨 Recommended</td>
 </tr>
 <tr>
@@ -2028,7 +2028,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Model Aggregate Uncertainty</strong><br><small><code>model_aggregate_uncertainty</code> · <a href="#model-aggregate-uncertainty">Model Aggregate Uncertainty</a> block</small></td>
-<td>Summary statistics for the model as a whole — cross-validation metrics and where they are reported.<br>💡 <em>A report card for how well the model predicts reality overall, checked by holding some data back and seeing how close its guesses came — for example an R² near 1 means the model tracks the true values closely. It also records where those scores were published.</em><br>↗ <a href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)">Cross-validation (statistics)</a></td>
+<td>Summary statistics for the model as a whole — cross-validation metrics and where they are reported. The figures are the ones published for the model, in the publication named in <code>reported_in</code>. They are not computed on the values of this record.<br>💡 <em>A report card for how well the model predicts reality overall, checked by holding some data back and seeing how close its guesses came — for example an R² near 1 means the model tracks the true values closely. It also records where those scores were published.</em><br>↗ <a href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)">Cross-validation (statistics)</a></td>
 <td>Per-value uncertainty is often absent, so the whole-model cross-validation summary (R², RMSE) is frequently the only quantitative handle on how accurate the product is. Without it an analyst cannot judge whether the exposure estimates are precise enough for the health question, and cannot compare the reliability of two products.</td>
 <td>Cross-validated R² for ACAG satellite PM2.5 and its reporting DOI.</td>
 <td>🟨 Recommended</td>
@@ -2265,7 +2265,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Propagated Geocoding Score</strong><br><small><code>geocoding_score_propagated</code> · number</small></td>
-<td>Geocoder score (0-1) propagated from the upstream geocoder so the exposure record knows the spatial precision of its anchor.<br>💡 <em>When software converts an address into map coordinates it also rates its own confidence, from 0 to 1. This carries that rating along with the exposure record.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a></td>
+<td>Geocoder score (0-1) propagated from the upstream geocoder so the exposure record knows the spatial precision of its anchor. The score is the geocoder's own measure (DeGAUSS: the share of the address text that matched), so scores of different geocoders are not on one scale. The geocoder is the <code>ToolRun</code> step in <code>provenance_chain</code>.<br>💡 <em>When software converts an address into map coordinates it also rates its own confidence, from 0 to 1. This carries that rating along with the exposure record.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a></td>
 <td>The score quantifies how confident the geocoder was in its address match; without it downstream analysts cannot apply quality cutoffs, and poorly matched addresses contaminate the exposure assignment invisibly.</td>
 <td><code>0.95</code></td>
 <td>🟨 Recommended</td>
@@ -2376,7 +2376,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>area membership residence in polygon</strong></td>
-<td>Give the patient the value already attached to whichever administrative or service-area polygon their residence falls in — for instance a census tract, a ZIP code, or a public water system's service area. Everyone inside the polygon inherits its single value regardless of where in it they live. Appropriate when the exposure is genuinely defined at the area level (such as a regulated water supply) rather than varying continuously across space. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) stating how the polygon's value was derived.</td>
+<td>Give the patient the value already attached to whichever administrative or service-area polygon their residence falls in — for instance a census tract, a ZIP Code Tabulation Area (ZCTA), or a public water system's service area. Everyone inside the polygon inherits its single value regardless of where in it they live. Appropriate when the exposure is genuinely defined at the area level (such as a regulated water supply) rather than varying continuously across space. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) stating how the polygon's value was derived.</td>
 </tr>
 <tr>
 <td><strong>nearest station with max distance</strong></td>
@@ -3328,7 +3328,7 @@ name and value type in small print), then four columns:</p>
 <p><strong>Where the values landed — the health-data-layer binding and the FAIR deposit.</strong></p>
 <p>Hooks that link a sidecar into a downstream health-data layer (OMOP, BDC, …) plus FAIR deposit-time slots. The schema privileges no single health model: the target layer is named in a slot rather than baked into slot names. Covers §12 and §13 of envar-heat-scenario-requirements.md.</p>
 <h3 id="health-layer-linkage">Health-Layer Linkage<a class="headerlink" href="#health-layer-linkage" title="Permanent link">¶</a></h3>
-<p>Hooks the sidecar uses to be findable from a downstream health-data layer (OMOP, BioData Catalyst, …). These are <em>not</em> clinical metadata — they are the hooks the exposure record needs so a health-side row can resolve back to its provenance. The target layer is named in <code>health_layer_target</code>, so no single model is privileged. One per record.</p>
+<p>Hooks the sidecar uses to be findable from a downstream health-data layer (OMOP, BioData Catalyst, …). These are <em>not</em> clinical metadata — they are the hooks the exposure record needs so a health-side row can resolve back to its provenance. The target layer is named in <code>health_layer_target</code>, so no single model is privileged. One per record. Worked example: <code>examples/scenarios/standards/omop_gaia_daymet_tmax.yaml</code>, translated from a GAIA/OMOP run in which <code>external_exposure.exposure_source_value</code> holds the <code>provenance_id</code>.</p>
 <p><strong>Standards &amp; references:</strong> <a href="https://ohdsi.github.io/CommonDataModel/">OMOP CDM</a> · <a href="https://biodatacatalyst.nhlbi.nih.gov/">BioData Catalyst</a></p>
 <table>
 <thead>
@@ -3429,7 +3429,7 @@ name and value type in small print), then four columns:</p>
 </tbody>
 </table>
 <h3 id="deposit-metadata">Deposit Metadata<a class="headerlink" href="#deposit-metadata" title="Permanent link">¶</a></h3>
-<p>Deposit-time slots required when the sidecar travels alongside a published FAIR object (Zenodo / Dryad / C-HER / etc.). Most slots are pulled from other modules; this class names the required-for-deposit subset and adds a few deposit-specific slots.</p>
+<p>Deposit-time slots required when the sidecar travels alongside a published FAIR object (Zenodo / Dryad / C-HER / etc.). Most slots are pulled from other modules; this class names the required-for-deposit subset and adds a few deposit-specific slots. Recommended practice: deposit the input datasets, the output dataset and model outputs in a repository that assigns DOIs, such as Zenodo. The DOI of the deposited output goes in <code>deposit_doi</code>; a deposited input or model output the values come from is cited in <code>source_dataset_doi</code>. Worked example with all slots filled (illustrative Zenodo DOI): <code>tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml</code>.</p>
 <p><strong>Standards &amp; references:</strong> <a href="https://www.go-fair.org/fair-principles/">FAIR Principles</a> · <a href="https://zenodo.org/">Zenodo</a></p>
 <table>
 <thead>

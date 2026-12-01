@@ -705,7 +705,7 @@
 
 
 <h1 id="slot-units-ucum-units_ucum">Slot: Units (UCUM) (units_ucum)</h1>
-<p><em>The unit expressed in UCUM syntax, e.g. <code>Cel</code> for degrees Celsius, <code>K</code> for Kelvin, <code>ug/m3</code> for PM2.5 mass concentration.</em></p>
+<p><em>The unit expressed in UCUM syntax, e.g. <code>Cel</code> for degrees Celsius, <code>K</code> for Kelvin, <code>ug/m3</code> for PM2.5 mass concentration. This is the unit of the values as delivered in the companion data file, and the producer chooses it. The schema names no canonical unit per variable; a consumer who needs another unit converts.</em></p>
 <p><strong>Tier:</strong> <code>core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>A number without units is uninterpretable — a value of 35 could be °C or °F, a factor-of-1.8 error in an exposure analysis. UCUM is the machine-readable form that health-data layers (e.g. OMOP's unit_concept_id) align to, so omitting it also blocks automated unit conversion and downstream integration.</p>
@@ -853,7 +853,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to °F or check units automatically without guessing what a human-written unit</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">string means.</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The unit expressed in UCUM syntax, e.g. `Cel` for degrees Celsius, `K`</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for Kelvin, `ug/m3` for PM2.5 mass concentration.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for Kelvin, `ug/m3` for PM2.5 mass concentration. This is the unit of the values</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as delivered in the companion data file, and the producer chooses it. The schema</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">names no canonical unit per variable; a consumer who needs another unit converts.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Units (UCUM)</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cel</span>

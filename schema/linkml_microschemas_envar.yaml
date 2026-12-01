@@ -1095,12 +1095,12 @@ enums:
         text: area_membership_residence_in_polygon
         description: Give the patient the value already attached to whichever administrative
           or service-area polygon their residence falls in — for instance a census
-          tract, a ZIP code, or a public water system's service area. Everyone inside
-          the polygon inherits its single value regardless of where in it they live.
-          Appropriate when the exposure is genuinely defined at the area level (such
-          as a regulated water supply) rather than varying continuously across space.
-          Requires a summary function (`linkage_buffer_aggregation_method`) stating
-          how the polygon's value was derived.
+          tract, a ZIP Code Tabulation Area (ZCTA), or a public water system's service
+          area. Everyone inside the polygon inherits its single value regardless of
+          where in it they live. Appropriate when the exposure is genuinely defined
+          at the area level (such as a regulated water supply) rather than varying
+          continuously across space. Requires a summary function (`linkage_buffer_aggregation_method`)
+          stating how the polygon's value was derived.
       nearest_station_with_max_distance:
         text: nearest_station_with_max_distance
         description: Use the reading from the closest monitoring station to the residence,
@@ -1898,7 +1898,10 @@ slots:
           convert °C to °F or check units automatically without guessing what a human-written
           unit string means.
     description: The unit expressed in UCUM syntax, e.g. `Cel` for degrees Celsius,
-      `K` for Kelvin, `ug/m3` for PM2.5 mass concentration.
+      `K` for Kelvin, `ug/m3` for PM2.5 mass concentration. This is the unit of the
+      values as delivered in the companion data file, and the producer chooses it.
+      The schema names no canonical unit per variable; a consumer who needs another
+      unit converts.
     title: Units (UCUM)
     examples:
     - value: Cel
@@ -2063,6 +2066,10 @@ slots:
     description: The conversion from the source's native representation to the values
       in the companion data file, written out, e.g. `Cel = K - 273.15` or `K = stored
       × 0.1 + 220.0; Cel = K - 273.15`. Required whenever `native_units_ucum` is declared.
+      It records a conversion already applied to the delivered values, not one a consumer
+      still has to apply. A conversion that needs a further quantity (molar mass,
+      air temperature and pressure) states it in the formula, e.g. `ug/m3 = ppb *
+      46.01 / 24.45` for NO2 at 25 °C and 1 atm.
     title: Unit Conversion Formula
     comments:
     - 'Added after the reverse gap survey (docs/reverse-gap-survey.md, 2026-07): the
@@ -2315,8 +2322,11 @@ slots:
         value: The lowest value that would still make physical sense — for example
           -50 °C for outdoor air temperature. Anything below it is probably an error;
           this is a warning signal, not a hard rule.
-    description: Physical / domain lower bound for plausible values (e.g. -50 °C for
-      ambient Tmax). Not a hard validation bound; sanity-check signal.
+    description: 'Physical / domain lower bound for plausible values (e.g. -50 °C
+      for ambient Tmax). Not a hard validation bound; sanity-check signal. Set from
+      what is physically plausible for the quantity and given in `units_ucum`. Not
+      derived from data: it is not the lowest value observed in the source dataset
+      or in the companion data file.'
     title: Plausible Minimum Value
     examples:
     - value: '-50'
@@ -2341,8 +2351,10 @@ slots:
         value: The highest value that would still make physical sense — for example
           60 °C for outdoor air temperature. Anything above it likely signals a unit
           mix-up or a data error worth investigating.
-    description: Physical / domain upper bound for plausible values (e.g. 60 °C for
-      ambient Tmax).
+    description: 'Physical / domain upper bound for plausible values (e.g. 60 °C for
+      ambient Tmax). Set from what is physically plausible for the quantity and given
+      in `units_ucum`. Not derived from data: it is not the highest value observed
+      in the source dataset or in the companion data file.'
     title: Plausible Maximum Value
     examples:
     - value: '60'
@@ -2879,9 +2891,15 @@ slots:
           pixels in a photo, and reports one value per tile. This field says how wide
           each tile is in metres — small tiles give a sharp picture of local conditions,
           big tiles give a blurry average over a large area.
-    description: Native spatial resolution of the source product in metres. Daymet
+    description: 'Native spatial resolution of the source product in metres. Daymet
       = 1000, GridMET ≈ 4000, NARR ≈ 32000. Exists on `RegularGrid` only, where it
-      is mandatory; other geometries have no single cell size in metres.
+      is mandatory; other geometries have no single cell size in metres. One number
+      per grid. For a grid with different x and y cell sizes it is the larger side.
+      For a grid defined in degrees it is the nominal size the producer states in
+      metres or kilometres (gridMET, 1/24 degree: about 4000); where the producer
+      states none, the larger side converted at the equator, where one degree is about
+      111 km. The exact cell size, e.g. "0.625 x 0.5 degree (longitude by latitude)"
+      for MERRA-2, goes in `native_spatial_resolution_descriptor`.'
     title: Native Spatial Resolution (m)
     examples:
     - value: '1000'
@@ -2891,6 +2909,7 @@ slots:
     - https://daymet.ornl.gov/
     - https://www.climatologylab.org/gridmet.html
     - https://psl.noaa.gov/data/gridded/data.narr.html
+    - https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf
     domain_of:
     - RegularGrid
     range: float
@@ -4221,7 +4240,9 @@ slots:
           values it had never seen during training — closer to 1 is better. A score
           of 0.90 means the model captures most of the real variation; a low score
           means treat the numbers with caution.
-    description: Model cross-validation R², where reported by the producer.
+    description: Model cross-validation R², where reported by the producer. The figure
+      published for the product as a whole, as in the methods paper (`exposure_model_paper_doi`).
+      Not a validation of the values in this record.
     title: Cross-Validation R²
     examples:
     - value: '0.90'
@@ -4275,19 +4296,28 @@ slots:
           reliably a bit wrong, like running warm in summer or cold at the coast.
           This slot writes those warnings down so the next person does not rediscover
           them the hard way.
-    description: Free-text flags of known issues, e.g. "NLDAS-2 coastal Tmax bias
+    description: 'Free-text flags of known issues, e.g. "NLDAS-2 coastal Tmax bias
       up to -1.48 °C", "NARR cold bias at extremes", "Daymet warm bias in summer in
-      some western US regions". The field reviewers care about.
+      some western US regions". The field reviewers care about. Also holds known limits
+      of the instrument or product behind the values: a satellite retrieval that has
+      no value under cloud, a low-cost sensor network whose readings follow trends
+      but are not accurate as absolute concentrations. Each entry is what the producer
+      or the literature documents for the model, instrument or product, and is the
+      same for every record made from it. Not an evaluation of the values in this
+      record, and not a statement that the product fits a use.'
     title: Known Model Biases
     examples:
     - value: warm-season warm bias documented in some western US regions
       description: one known bias of Daymet V4 daily Tmax
     - value: interpolation degrades in sparse-station areas
       description: another element of the same Daymet V4 bias list
+    - value: no land surface temperature under cloud; cloudy pixels are empty
+      description: instrument limit of the MODIS MOD11A1 thermal infrared retrieval
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
     - https://psl.noaa.gov/data/gridded/data.narr.html
     - https://daymet.ornl.gov/
+    - https://lpdaac.usgs.gov/documents/715/MOD11_User_Guide_V61.pdf
     domain_of:
     - ExposureModel
     range: string
@@ -4537,7 +4567,9 @@ slots:
           an R² near 1 means the model tracks the true values closely. It also records
           where those scores were published.
     description: Summary statistics for the model as a whole — cross-validation metrics
-      and where they are reported.
+      and where they are reported. The figures are the ones published for the model,
+      in the publication named in `reported_in`. They are not computed on the values
+      of this record.
     title: Model Aggregate Uncertainty
     examples:
     - description: Cross-validated R² for ACAG satellite PM2.5 and its reporting DOI.
@@ -5054,8 +5086,11 @@ slots:
         value: When software converts an address into map coordinates it also rates
           its own confidence, from 0 to 1. This carries that rating along with the
           exposure record.
-    description: Geocoder score (0-1) propagated from the upstream geocoder so the
-      exposure record knows the spatial precision of its anchor.
+    description: 'Geocoder score (0-1) propagated from the upstream geocoder so the
+      exposure record knows the spatial precision of its anchor. The score is the
+      geocoder''s own measure (DeGAUSS: the share of the address text that matched),
+      so scores of different geocoders are not on one scale. The geocoder is the `ToolRun`
+      step in `provenance_chain`.'
     title: Propagated Geocoding Score
     examples:
     - value: '0.95'
@@ -7713,8 +7748,12 @@ slots:
           This block records how the value for a place was attached to a particular
           person — for example, by looking up the map cell containing their home address
           — since that step involves real choices that affect the result.
-    description: Linkage-method object (see envar_linkage). Required unless `subject_type`
-      is population_geographic_unit.
+    description: 'Linkage-method object (see envar_linkage). Required unless `subject_type`
+      is population_geographic_unit. Written by whoever links the values to persons:
+      the producer, when it delivers person-linked values, or the institution that
+      receives the values and links them. A record of values not yet linked to a person
+      has `subject_type` population_geographic_unit and no `linkage_method`. The schema
+      has no separate status slot.'
     title: Linkage Method
     examples:
     - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
@@ -8334,7 +8373,10 @@ classes:
               can convert °C to °F or check units automatically without guessing what
               a human-written unit string means.
         description: The unit expressed in UCUM syntax, e.g. `Cel` for degrees Celsius,
-          `K` for Kelvin, `ug/m3` for PM2.5 mass concentration.
+          `K` for Kelvin, `ug/m3` for PM2.5 mass concentration. This is the unit of
+          the values as delivered in the companion data file, and the producer chooses
+          it. The schema names no canonical unit per variable; a consumer who needs
+          another unit converts.
         title: Units (UCUM)
         examples:
         - value: Cel
@@ -8511,7 +8553,10 @@ classes:
         description: The conversion from the source's native representation to the
           values in the companion data file, written out, e.g. `Cel = K - 273.15`
           or `K = stored × 0.1 + 220.0; Cel = K - 273.15`. Required whenever `native_units_ucum`
-          is declared.
+          is declared. It records a conversion already applied to the delivered values,
+          not one a consumer still has to apply. A conversion that needs a further
+          quantity (molar mass, air temperature and pressure) states it in the formula,
+          e.g. `ug/m3 = ppb * 46.01 / 24.45` for NO2 at 25 °C and 1 atm.
         title: Unit Conversion Formula
         comments:
         - 'Added after the reverse gap survey (docs/reverse-gap-survey.md, 2026-07):
@@ -8776,8 +8821,11 @@ classes:
             value: The lowest value that would still make physical sense — for example
               -50 °C for outdoor air temperature. Anything below it is probably an
               error; this is a warning signal, not a hard rule.
-        description: Physical / domain lower bound for plausible values (e.g. -50
+        description: 'Physical / domain lower bound for plausible values (e.g. -50
           °C for ambient Tmax). Not a hard validation bound; sanity-check signal.
+          Set from what is physically plausible for the quantity and given in `units_ucum`.
+          Not derived from data: it is not the lowest value observed in the source
+          dataset or in the companion data file.'
         title: Plausible Minimum Value
         examples:
         - value: '-50'
@@ -8803,8 +8851,10 @@ classes:
             value: The highest value that would still make physical sense — for example
               60 °C for outdoor air temperature. Anything above it likely signals
               a unit mix-up or a data error worth investigating.
-        description: Physical / domain upper bound for plausible values (e.g. 60 °C
-          for ambient Tmax).
+        description: 'Physical / domain upper bound for plausible values (e.g. 60
+          °C for ambient Tmax). Set from what is physically plausible for the quantity
+          and given in `units_ucum`. Not derived from data: it is not the highest
+          value observed in the source dataset or in the companion data file.'
         title: Plausible Maximum Value
         examples:
         - value: '60'
@@ -9935,6 +9985,8 @@ classes:
   RegularGrid:
     name: RegularGrid
     description: Evenly spaced grid, projected or lat/lon, with one nominal cell size.
+      Includes grids with different x and y cell sizes and grids defined in degrees;
+      `native_spatial_resolution_m` states which single figure such a grid gets.
     title: Regular Grid
     from_schema: https://w3id.org/linkml/microschemas/envar
     is_a: Geometry
@@ -9964,9 +10016,15 @@ classes:
               like pixels in a photo, and reports one value per tile. This field says
               how wide each tile is in metres — small tiles give a sharp picture of
               local conditions, big tiles give a blurry average over a large area.
-        description: Native spatial resolution of the source product in metres. Daymet
+        description: 'Native spatial resolution of the source product in metres. Daymet
           = 1000, GridMET ≈ 4000, NARR ≈ 32000. Exists on `RegularGrid` only, where
-          it is mandatory; other geometries have no single cell size in metres.
+          it is mandatory; other geometries have no single cell size in metres. One
+          number per grid. For a grid with different x and y cell sizes it is the
+          larger side. For a grid defined in degrees it is the nominal size the producer
+          states in metres or kilometres (gridMET, 1/24 degree: about 4000); where
+          the producer states none, the larger side converted at the equator, where
+          one degree is about 111 km. The exact cell size, e.g. "0.625 x 0.5 degree
+          (longitude by latitude)" for MERRA-2, goes in `native_spatial_resolution_descriptor`.'
         title: Native Spatial Resolution (m)
         examples:
         - value: '1000'
@@ -9976,6 +10034,7 @@ classes:
         - https://daymet.ornl.gov/
         - https://www.climatologylab.org/gridmet.html
         - https://psl.noaa.gov/data/gridded/data.narr.html
+        - https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf
         owner: RegularGrid
         domain_of:
         - RegularGrid
@@ -11291,7 +11350,9 @@ classes:
               values it had never seen during training — closer to 1 is better. A
               score of 0.90 means the model captures most of the real variation; a
               low score means treat the numbers with caution.
-        description: Model cross-validation R², where reported by the producer.
+        description: Model cross-validation R², where reported by the producer. The
+          figure published for the product as a whole, as in the methods paper (`exposure_model_paper_doi`).
+          Not a validation of the values in this record.
         title: Cross-Validation R²
         examples:
         - value: '0.90'
@@ -11347,19 +11408,29 @@ classes:
               it is reliably a bit wrong, like running warm in summer or cold at the
               coast. This slot writes those warnings down so the next person does
               not rediscover them the hard way.
-        description: Free-text flags of known issues, e.g. "NLDAS-2 coastal Tmax bias
-          up to -1.48 °C", "NARR cold bias at extremes", "Daymet warm bias in summer
-          in some western US regions". The field reviewers care about.
+        description: 'Free-text flags of known issues, e.g. "NLDAS-2 coastal Tmax
+          bias up to -1.48 °C", "NARR cold bias at extremes", "Daymet warm bias in
+          summer in some western US regions". The field reviewers care about. Also
+          holds known limits of the instrument or product behind the values: a satellite
+          retrieval that has no value under cloud, a low-cost sensor network whose
+          readings follow trends but are not accurate as absolute concentrations.
+          Each entry is what the producer or the literature documents for the model,
+          instrument or product, and is the same for every record made from it. Not
+          an evaluation of the values in this record, and not a statement that the
+          product fits a use.'
         title: Known Model Biases
         examples:
         - value: warm-season warm bias documented in some western US regions
           description: one known bias of Daymet V4 daily Tmax
         - value: interpolation degrades in sparse-station areas
           description: another element of the same Daymet V4 bias list
+        - value: no land surface temperature under cloud; cloudy pixels are empty
+          description: instrument limit of the MODIS MOD11A1 thermal infrared retrieval
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://psl.noaa.gov/data/gridded/data.narr.html
         - https://daymet.ornl.gov/
+        - https://lpdaac.usgs.gov/documents/715/MOD11_User_Guide_V61.pdf
         owner: ExposureModel
         domain_of:
         - ExposureModel
@@ -11666,7 +11737,9 @@ classes:
               — for example an R² near 1 means the model tracks the true values closely.
               It also records where those scores were published.
         description: Summary statistics for the model as a whole — cross-validation
-          metrics and where they are reported.
+          metrics and where they are reported. The figures are the ones published
+          for the model, in the publication named in `reported_in`. They are not computed
+          on the values of this record.
         title: Model Aggregate Uncertainty
         examples:
         - description: Cross-validated R² for ACAG satellite PM2.5 and its reporting
@@ -12335,8 +12408,11 @@ classes:
             value: When software converts an address into map coordinates it also
               rates its own confidence, from 0 to 1. This carries that rating along
               with the exposure record.
-        description: Geocoder score (0-1) propagated from the upstream geocoder so
-          the exposure record knows the spatial precision of its anchor.
+        description: 'Geocoder score (0-1) propagated from the upstream geocoder so
+          the exposure record knows the spatial precision of its anchor. The score
+          is the geocoder''s own measure (DeGAUSS: the share of the address text that
+          matched), so scores of different geocoders are not on one scale. The geocoder
+          is the `ToolRun` step in `provenance_chain`.'
         title: Propagated Geocoding Score
         examples:
         - value: '0.95'
@@ -14444,11 +14520,13 @@ classes:
       domain_of_use:
         tag: domain_of_use
         value: environmental_exposure
-    description: Hooks the sidecar uses to be findable from a downstream health-data
+    description: 'Hooks the sidecar uses to be findable from a downstream health-data
       layer (OMOP, BioData Catalyst, …). These are *not* clinical metadata — they
       are the hooks the exposure record needs so a health-side row can resolve back
       to its provenance. The target layer is named in `health_layer_target`, so no
-      single model is privileged. One per record.
+      single model is privileged. One per record. Worked example: `examples/scenarios/standards/omop_gaia_daymet_tmax.yaml`,
+      translated from a GAIA/OMOP run in which `external_exposure.exposure_source_value`
+      holds the `provenance_id`.'
     title: Health-Layer Linkage
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
@@ -14759,10 +14837,14 @@ classes:
       domain_of_use:
         tag: domain_of_use
         value: environmental_exposure
-    description: Deposit-time slots required when the sidecar travels alongside a
+    description: 'Deposit-time slots required when the sidecar travels alongside a
       published FAIR object (Zenodo / Dryad / C-HER / etc.). Most slots are pulled
       from other modules; this class names the required-for-deposit subset and adds
-      a few deposit-specific slots.
+      a few deposit-specific slots. Recommended practice: deposit the input datasets,
+      the output dataset and model outputs in a repository that assigns DOIs, such
+      as Zenodo. The DOI of the deposited output goes in `deposit_doi`; a deposited
+      input or model output the values come from is cited in `source_dataset_doi`.
+      Worked example with all slots filled (illustrative Zenodo DOI): `tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml`.'
     title: Deposit Metadata
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
@@ -15643,8 +15725,12 @@ classes:
               a particular person — for example, by looking up the map cell containing
               their home address — since that step involves real choices that affect
               the result.
-        description: Linkage-method object (see envar_linkage). Required unless `subject_type`
-          is population_geographic_unit.
+        description: 'Linkage-method object (see envar_linkage). Required unless `subject_type`
+          is population_geographic_unit. Written by whoever links the values to persons:
+          the producer, when it delivers person-linked values, or the institution
+          that receives the values and links them. A record of values not yet linked
+          to a person has `subject_type` population_geographic_unit and no `linkage_method`.
+          The schema has no separate status slot.'
         title: Linkage Method
         examples:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
@@ -16687,8 +16773,12 @@ classes:
               a particular person — for example, by looking up the map cell containing
               their home address — since that step involves real choices that affect
               the result.
-        description: Linkage-method object (see envar_linkage). Required unless `subject_type`
-          is population_geographic_unit.
+        description: 'Linkage-method object (see envar_linkage). Required unless `subject_type`
+          is population_geographic_unit. Written by whoever links the values to persons:
+          the producer, when it delivers person-linked values, or the institution
+          that receives the values and links them. A record of values not yet linked
+          to a person has `subject_type` population_geographic_unit and no `linkage_method`.
+          The schema has no separate status slot.'
         title: Linkage Method
         examples:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
@@ -17433,8 +17523,12 @@ classes:
               a particular person — for example, by looking up the map cell containing
               their home address — since that step involves real choices that affect
               the result.
-        description: Linkage-method object (see envar_linkage). Required unless `subject_type`
-          is population_geographic_unit.
+        description: 'Linkage-method object (see envar_linkage). Required unless `subject_type`
+          is population_geographic_unit. Written by whoever links the values to persons:
+          the producer, when it delivers person-linked values, or the institution
+          that receives the values and links them. A record of values not yet linked
+          to a person has `subject_type` population_geographic_unit and no `linkage_method`.
+          The schema has no separate status slot.'
         title: Linkage Method
         examples:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
@@ -18167,8 +18261,12 @@ classes:
               a particular person — for example, by looking up the map cell containing
               their home address — since that step involves real choices that affect
               the result.
-        description: Linkage-method object (see envar_linkage). Required unless `subject_type`
-          is population_geographic_unit.
+        description: 'Linkage-method object (see envar_linkage). Required unless `subject_type`
+          is population_geographic_unit. Written by whoever links the values to persons:
+          the producer, when it delivers person-linked values, or the institution
+          that receives the values and links them. A record of values not yet linked
+          to a person has `subject_type` population_geographic_unit and no `linkage_method`.
+          The schema has no separate status slot.'
         title: Linkage Method
         examples:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
@@ -18913,8 +19011,12 @@ classes:
               a particular person — for example, by looking up the map cell containing
               their home address — since that step involves real choices that affect
               the result.
-        description: Linkage-method object (see envar_linkage). Required unless `subject_type`
-          is population_geographic_unit.
+        description: 'Linkage-method object (see envar_linkage). Required unless `subject_type`
+          is population_geographic_unit. Written by whoever links the values to persons:
+          the producer, when it delivers person-linked values, or the institution
+          that receives the values and links them. A record of values not yet linked
+          to a person has `subject_type` population_geographic_unit and no `linkage_method`.
+          The schema has no separate status slot.'
         title: Linkage Method
         examples:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml

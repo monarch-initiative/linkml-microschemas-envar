@@ -705,7 +705,7 @@
 
 
 <h1 id="slot-unit-conversion-formula-unit_conversion_formula">Slot: Unit Conversion Formula (unit_conversion_formula)</h1>
-<p><em>The conversion from the source's native representation to the values in the companion data file, written out, e.g. <code>Cel = K - 273.15</code> or <code>K = stored × 0.1 + 220.0; Cel = K - 273.15</code>. Required whenever <code>native_units_ucum</code> is declared.</em></p>
+<p><em>The conversion from the source's native representation to the values in the companion data file, written out, e.g. <code>Cel = K - 273.15</code> or <code>K = stored × 0.1 + 220.0; Cel = K - 273.15</code>. Required whenever <code>native_units_ucum</code> is declared. It records a conversion already applied to the delivered values, not one a consumer still has to apply. A conversion that needs a further quantity (molar mass, air temperature and pressure) states it in the formula, e.g. <code>ug/m3 = ppb * 46.01 / 24.45</code> for NO2 at 25 °C and 1 atm.</em></p>
 <p><strong>Tier:</strong> <code>conditionally_core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>Twin value columns and silent container conversions are how factor-of-1.8 unit errors enter exposure analyses undetected. Once native units are declared, the bridging math is the only record of how the file's values relate to the source's — it is what makes the conversion checkable rather than trusted.</p>
@@ -851,6 +851,10 @@
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The conversion from the source&#39;s native representation to the values</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in the companion data file, written out, e.g. `Cel = K - 273.15` or `K = stored</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">× 0.1 + 220.0; Cel = K - 273.15`. Required whenever `native_units_ucum` is declared.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">It records a conversion already applied to the delivered values, not one a consumer</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">still has to apply. A conversion that needs a further quantity (molar mass, air</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">temperature and pressure) states it in the formula, e.g. `ug/m3 = ppb * 46.01 /</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">24.45` for NO2 at 25 °C and 1 atm.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unit Conversion Formula</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;Added</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">reverse</span><span class="nv"> </span><span class="s">gap</span><span class="nv"> </span><span class="s">survey</span><span class="nv"> </span><span class="s">(docs/reverse-gap-survey.md,</span><span class="nv"> </span><span class="s">2026-07):</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Amadeus</span>
