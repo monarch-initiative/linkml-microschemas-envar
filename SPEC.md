@@ -71,7 +71,7 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `variable_label` | Recommended | string | Human-readable label. Disambiguates for a reader; not machine-critical. | — |
 | `standard_name` | Core | CURIE | The cross-agency identifier for the physical quantity, as a prefixed CURIE so no single naming authority is baked into the slot. Use a CF Standard Name where one exists (`CF:air_temperature`); for health-relevant quantities CF never defined (Heat Index, WBGT) mint a project term (`ENVAR:heat_index`) or reuse an ontology term. The prefix carries the authority. Without it the variable is not interoperable. | [CF] |
 | `cf_cell_methods` | Conditionally-Core | CF cell_methods | How the value summarises sub-period values; `time: maximum` is what makes this *Tmax* rather than Tmean. **Mandatory for CF-based products** (`standard_name` uses the `CF:` prefix — the same context as rule 5); a non-CF product has no verbatim `cell_methods` string to preserve, and its aggregation semantics live in the required `temporal_aggregation_method`. | [CF] |
-| `units_ucum` | Core | UCUM | Units in UCUM syntax (`Cel`). A number without units is uninterpretable; UCUM is what OMOP's `unit_concept_id` aligns to. | [UCUM] |
+| `units_ucum` | Core | UCUM | Units in UCUM syntax (`Cel`). A number without units is uninterpretable; UCUM is what OMOP's `unit_concept_id` aligns to. There is no canonical unit per variable: the producer declares the unit of the delivered values, and a consumer who needs another unit converts. | [UCUM] |
 | `units_display` | Optional | string | Pretty-printed units (`°C`). Cosmetic. | — |
 | `native_units_ucum` | Recommended | UCUM | Unit the *source* stores, when it differs from `units_ucum` (gridMET stores K, the file carries Cel). Absence means "no conversion happened". Added by the reverse gap survey — all three worked pipelines lose the native unit today. | [UCUM]; survey |
 | `native_value_scale_factor` / `native_value_offset` | Optional | float | CF packing decode (`physical = stored × scale + offset`; gridMET: 0.1 / 220.0). Mis-decoding gives plausible but wrong temperatures. | [CF]; survey |
@@ -81,7 +81,7 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `target_concept_vocabulary` | Recommended | string | The downstream health-data vocabulary `target_concept_id`/`concept_status` refer to (e.g. `omop`, `bdc`). Names the vocabulary so the schema privileges no single health-data layer. | EnVar |
 | `target_concept_id` | Recommended | string (null+reason) | Concept id in `target_concept_vocabulary` (e.g. an OHDSI concept id). Ambient Tmax has **no OMOP concept today**, so this is usually null with reason — but recording the attempt matters. | [Athena] |
 | `concept_status` | Core | enum | `existing` \| `existing_non_standard` \| `proposed` \| `gap` \| `not_evaluated`. Makes the vocabulary gap explicit rather than silent; a downstream system must know whether to expect a concept id. | EnVar |
-| `concept_mappings` | Optional | list of CURIEs | One generic cross-reference list instead of a slot per standard, so adding a vocabulary is a new prefix, not a schema change. Holds ECTO (`ECTO:0000012`, cross-ontology alignment), ENVO (material/process), and LOINC/SNOMED clinical codes where applicable. Enrichment, not needed to reproduce the value. The *primary* health-data binding with its gap status stays in `target_concept_*`. | [ECTO]/[ENVO]/[LOINC]/[SNOMED] |
+| `concept_mappings` | Optional | list of CURIEs | Identifiers of the exposure the variable measures (`ECTO:0000980`, exposure to temperature of air in surroundings). Exact matches only, at most one per vocabulary; no entry when no vocabulary has the exposure. Not in this list: the material or quality exposed to (ENVO), the measured quantity (`standard_name`) and the health-data concept (`target_concept_*`). Enrichment, not needed to reproduce the value. | [ECTO] |
 | `value_range_plausible_min`/`max` | Recommended | float | Physical sanity bounds (−50 / 60 °C). A cheap guard against unit-conversion and sentinel-value errors. | domain |
 
 ### 4.2 `SpatialReference`
@@ -110,7 +110,7 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `temporal_resolution` | Core | enum | `instantaneous` \| `hourly` \| `three_hourly` \| `daily` \| `monthly` \| `seasonal` \| `annual`. | EnVar |
 | `temporal_aggregation_method` | Core | CF-aligned enum | `mean` \| `maximum` \| `minimum` \| `sum` \| `median` \| `mode` \| `percentile_<n>` \| `point_in_time`. "Daily max" and "daily mean" are different exposures with different health associations; this is the field that separates them. | [CF] |
 | `temporal_aggregation_window_seconds` | Recommended | integer | Explicit window length (86400 for daily). Machine-checkable redundancy with `temporal_resolution`. | computed |
-| **`day_boundary_convention`** | **Core** | enum | `local_midnight` \| `utc_midnight` \| `ending_1200_gmt` \| `starting_0600_gmt` \| `starting_0700_gmt` (gridMET) \| `starting_0900_gmt` \| `ending_0900_gmt` \| `starting_0900_local` \| `ending_0900_local` \| `local_standard_midnight` \| `solar_noon_centered` \| `observation_dependent`. **The single most-omitted slot in the heat literature.** Daymet uses local midnight; PRISM uses 24h-ending-1200-GMT; a "daily Tmax" depends on which window you chose, and cross-product comparison is sensitive to it. We make it Core deliberately; the workshop may downgrade it. | EnVar; [Gasparrini2015] |
+| **`day_boundary_convention`** | **Core** | enum | `local_midnight` \| `utc_midnight` \| `ending_1200_gmt` \| `starting_0600_gmt` \| `starting_0700_gmt` (gridMET) \| `starting_0900_gmt` \| `ending_0900_gmt` \| `starting_0900_local` \| `ending_0900_local` \| `local_standard_midnight` \| `solar_noon_centered` \| `observation_dependent`. **The single most-omitted slot in the heat literature.** Daymet uses local midnight; PRISM uses 24h-ending-1200-GMT; a "daily Tmax" depends on which window you chose, and cross-product comparison is sensitive to it. It describes the days of the values in the record: daily values a pipeline computed itself from sub-daily source data have the window the pipeline used (ERA5 hourly temperature aggregated at local midnight of each residence is `local_midnight`, and the window in UTC then differs between subjects). Values taken from a daily source product keep the window of that product. We make it Core deliberately; the workshop may downgrade it. | EnVar; [Gasparrini2015] |
 | `temporal_alignment` | Recommended | enum | `start` \| `center` \| `end` \| `interval` \| `unknown`. Where the timestamp sits in the window a value covers: an hourly value stamped 12:00 can be the hour that starts or ends then. `interval` when the label is a date, month or year. | HEW Catalog Data Model |
 | `temporal_coverage_start`/`end` | Recommended | ISO 8601 | The product's full coverage. Distinguishes out-of-coverage from missing. | source |
 | `extraction_window_start`/`end` | Recommended | ISO 8601 | The dates this run actually extracted. | run |
@@ -141,10 +141,10 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 |---|---|---|---|---|
 | `exposure_model_type` | Core | enum | `direct_measurement` \| `spatial_interpolation` \| `reanalysis` \| `statistical_blend` \| `chemical_transport_model` \| `ensemble_machine_learning` \| `single_machine_learning` \| `equation_derived` \| `satellite_retrieval`. A measured value, an interpolated value, and an ML-predicted value have **different error structures** and cannot be pooled naively; this is the field that tells them apart. | EnVar; [Di2019] |
 | `exposure_model_inputs` | Recommended | list | The model's input datasets/variables. Needed to trace what the value actually derives from. | producer |
+| `exposure_model_spatial_detail_basis` | Optional | enum | `cell_observation` \| `finer_data_aggregated` \| `urban_form` \| `land_cover` \| `terrain` \| `coarser_data_only`. Where the differences between neighbouring cells of the product come from: an observation of each cell, finer data that were averaged, or a model, named by the most detailed kind of information about the cell it uses. Two products with the same cell size can differ in this: PRISM at 800 m is `terrain`, a PM2.5 model with land-use predictors at 1 km is `land_cover`. Read from the product documentation; left out for station data. | EnVar; Gause et al. 2026, doi:10.1007/s40572-026-00553-7 |
 | `exposure_model_paper_doi` | Recommended | DOI | The methods paper (Daymet [Thornton2022]; GridMET [Abatzoglou2013]; NARR [Mesinger2006]; ERA5 [Hersbach2020]). The reproducibility anchor for *how* the value was made. | producer |
 | `exposure_model_cross_validation_r2` | Recommended | number (null+reason) | Reported cross-validation R² (how well the model predicts held-out observations). The single most useful one-number quality signal for a modeled product. | producer |
 | `exposure_model_known_biases` | Recommended | list | Free-text-with-optional-tag flags (e.g. Daymet warm-season warm bias; NLDAS-2 coastal Tmax underestimation). The field reviewers care about most; bites coastal and sparse-station analyses. | producer; [Xia2012] |
-| `exposure_model_uncertainty_field` | Recommended | string (null+reason) | Name of any per-value uncertainty column. Daymet ships a per-cell SE that most pipelines drop (`available_but_not_extracted`). | producer |
 | `exposure_model_ensemble_member_count` | Conditionally-Core | integer (null+reason) | **Mandatory for ensemble products**; `not_applicable` for single-realisation. | producer |
 | `bias_correction_applied` | Recommended | enum (null+reason) | `none` \| `quantile_mapping` \| `linear_scaling` \| `delta_method` \| `other`. Pooling bias-corrected and raw values silently mixes apples and oranges. | EnVar |
 
@@ -155,9 +155,9 @@ Present only when the variable is a derived heat metric. For plain Tmax the modu
 | Element | Tier | Type / vocab | Definition & why it matters | Ref |
 |---|---|---|---|---|
 | `heat_metric_family` | Core (of module) | enum | `tmax` \| `tmin` \| `tmean` \| `land_surface_temperature` \| `heat_index` \| `wbgt_outdoor` \| `wbgt_indoor` \| `utci` \| `apparent_temperature` \| `humidex` \| `heat_wave_flag` \| `consecutive_extreme_heat_days` \| `cooling_degree_days`. | EnVar |
-| `equation_variant` | Conditionally-Core | enum (null+reason) | Wet-bulb globe temperature (WBGT): `liljegren_2008` \| `acsm_simplified` \| `bernard_simplified`; Heat Index (HI): `rothfusz_1990_nws` \| `steadman_1979`; Universal Thermal Climate Index (UTCI): `brode_2012_polynomial`. **Mandatory for derived metrics** — WBGT approximations diverge materially from the reference model (well beyond 2–3 °C in hot-humid conditions). | [Liljegren2008]; [KongHuber2022]; [Brode2012] |
-| `equation_inputs` | Conditionally-Core | list of typed refs (`EquationInput`) | Per-input references (T, RH, wind, radiation), each naming its `input_role` (CF standard name) and pointing by `input_provenance_id` to the upstream sidecar that carries that input's full spatial/temporal/model context — an index into `provenance_chain`, **not** an inline copy. **Option-B decomposition:** when inputs come from different products and diverge in resolution, day-boundary, or aggregation, each input stays a full sidecar so the divergence remains explicit and checkable (see rule 9 and `examples/scenarios/heat_index/`). Conditionally-Core: optional for single-input metrics, mandatory once a metric has more than one input. | EnVar |
-| `equation_validity_range` | Conditionally-Core | object (null) | e.g. Heat Index `{min_temperature_F: 80, min_relative_humidity_pct: 40}`. **The Rothfusz HI is undefined below ~80 °F / 40 % RH**; using it outside that range produces nonsense. | [Rothfusz1990]; [Anderson2013] |
+| `equation_variant` | Conditionally-Core | enum (null+reason) | Wet-bulb globe temperature (WBGT): `liljegren_2008` \| `acsm_simplified` \| `bernard_simplified`; Heat Index (HI): `rothfusz_1990_nws` \| `steadman_1979`; Universal Thermal Climate Index (UTCI): `brode_2012_polynomial`. **Mandatory for WBGT, Heat Index and UTCI** (schema rule on `heat_metric_family`) — WBGT approximations diverge materially from the reference model (well beyond 2–3 °C in hot-humid conditions). Null with `not_applicable` for a metric that is not computed from an equation (`tmax`, `tmin`, `tmean`, `land_surface_temperature`). | [Liljegren2008]; [KongHuber2022]; [Brode2012] |
+| `equation_inputs` | Conditionally-Core | list of typed refs (`EquationInput`) | Per-input references (T, RH, wind, radiation), each naming its `input_role` (CF standard name) and pointing by `input_provenance_id` to the upstream sidecar that carries that input's full spatial/temporal/model context — an index into `provenance_chain`, **not** an inline copy. **Option-B decomposition:** when inputs come from different products and diverge in resolution, day-boundary, or aggregation, each input stays a full sidecar so the divergence remains explicit and checkable (see rule 9 and `examples/scenarios/heat_index/`). Conditionally-Core: optional for single-input metrics, **mandatory for WBGT, Heat Index and UTCI**, which always have more than one input. | EnVar |
+| `equation_validity_range` | Conditionally-Core | object (null) | e.g. Heat Index `{min_temperature_F: 80, min_relative_humidity_pct: 40}`. **The Rothfusz HI is undefined below ~80 °F / 40 % RH**; using it outside that range produces nonsense. **Mandatory for WBGT, Heat Index and UTCI.** | [Rothfusz1990]; [Anderson2013] |
 | `indoor_outdoor` | Conditionally-Core | enum | `outdoor` \| `indoor_modeled` \| `indoor_measured` \| `mixed_unspecified`. **Mandatory for WBGT** — indoor vs outdoor changes the equation and the health interpretation. | EnVar |
 | `wind_speed_measurement_height_m` | Recommended | number (null) | 2 m standard vs the 10 m reanalysis often supplies; the log-law correction affects WBGT. | producer |
 | `solar_radiation_basis` | Recommended | enum (null) | `surface_downwelling_shortwave_flux` \| `mean_radiant_temperature_modeled` \| `not_available`. | producer |
@@ -165,17 +165,17 @@ Present only when the variable is a derived heat metric. For plain Tmax the modu
 | `heat_wave_min_consecutive_days` | Conditionally-Core | integer (null) | The N-consecutive-days rule (2 or 3). Changes which days qualify. | EnVar |
 | `percentile_reference_period_start`/`end` | Conditionally-Core | ISO 8601 (null) | **Mandatory for percentile thresholds** — "95th percentile" over 1971–2000 vs 2000–2019 is a different threshold in a warming climate, and the delta is real. | [Anderson2011] |
 | `percentile_reference_geographic_scope` | Recommended | enum (null) | `tract` \| `county` \| `climate_region` \| `state` \| `national`. | study design |
-| `percentile_reference_seasonal_window` | Recommended | enum (null) | `annual` \| `warm_season_may_sep` \| `calendar_month`. | study design |
+| `percentile_reference_seasonal_window` | Recommended | enum (null) | `annual` \| `warm_season_may_sep` \| `calendar_month` \| `calendar_day_window`. | study design |
 | `metric_temporal_aggregation_rule` | Recommended | string (null) | How a multi-day event is stamped on days (`first_day_of_event` \| `each_day_of_event` \| `last_day_of_event`). | study design |
 
 ### 4.7 `Uncertainty`
 
 | Element | Tier | Type / vocab | Definition & why it matters | Ref |
 |---|---|---|---|---|
-| `per_value_uncertainty_field_name` | Recommended | string (null+reason) | Column carrying per-value uncertainty. | producer |
+| `per_value_uncertainty_units_ucum` | Recommended | UCUM (null+reason) | Units of the per-value uncertainty. The column itself is bound in `DataLayout.value_uncertainty_column` (§4.11). | producer |
 | `per_value_uncertainty_type` | Recommended | enum (null) | `standard_error` \| `prediction_interval_<n>_pct` \| `ensemble_std_dev` \| `monte_carlo_std_dev`. | EnVar |
 | `model_aggregate_uncertainty` | Recommended | object (null) | Whole-model summary (`cv_r2`, `cv_rmse`, `reported_in`). | producer |
-| `quality_flag_field_name` / `quality_flag_vocabulary` | Optional | string (null) | Per-value QA flag column + its vocabulary (CF `ancillary_variables` analogue). | producer |
+| `quality_flag_vocabulary` | Optional | string (null+reason) | Vocabulary of the per-value QA flags. The flag column is bound in `DataLayout.quality_flag_column` (§4.11). | producer |
 | `missing_data_handling_method` | Recommended | enum (null) | `none` \| `spatiotemporal_interpolation` \| `forward_fill` \| `nearest_neighbour`. How gaps (snow-covered Daymet pixels) were filled — often invisible downstream. | producer |
 | `missing_value_sentinel` | Optional | string | The stored value that means "missing" in the source files (gridMET `_FillValue` 32767; Daymet nodata −9999). The policy slot says *how* gaps were handled; this says *which number encodes a gap*. Added by the reverse gap survey. | [CF]; survey |
 | `data_completeness_pct` | Recommended | number (null) | Percent of (location, date) cells with a non-missing value. | run |
@@ -226,6 +226,10 @@ The block is Conditionally-Core: required unless the record declares `subject_ty
 The linkage hooks privilege no single health-data model: the target is named
 in `health_layer_target` rather than baked into slot names. `phi_status` is a
 record-root assertion (it applies to the whole sidecar, not just linkage).
+
+Worked examples: [`omop_gaia_daymet_tmax.yaml`](examples/scenarios/standards/omop_gaia_daymet_tmax.yaml) is translated from a GAIA/OMOP run in which `external_exposure.exposure_source_value` holds the `provenance_id` and `exposure_concept_id` holds the concept in `target_concept_id`; [`EnvironmentalExposureRecord-tmax_ideal.yaml`](tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml) fills both blocks, with an illustrative Zenodo DOI.
+
+Recommended practice: deposit the input datasets, the output dataset and model outputs in a repository that assigns DOIs, such as Zenodo. `deposit_doi` holds the DOI of the deposited output, `source_dataset_doi` (§4.4) the DOI of a deposited input or model output the values come from.
 
 | Element | Tier | Type / vocab | Definition & why it matters | Ref |
 |---|---|---|---|---|
@@ -284,7 +288,7 @@ PM2.5 reuses the entire frame; it exercises different elements than heat does. W
 | `day_boundary_convention` | the headline heat trap | still applies for daily PM2.5; `not_applicable` for annual means | Shows Core elements can be contextually `not_applicable` without being dropped. |
 | `linkage_strategy` | point extraction | nearest-station (monitors) vs population-weighted-area (satellite/tract) | Stresses the linkage enum's station and area branches. |
 | `concept_status` (vocab `omop`) | `gap` | `proposed` (PM2.5 is within the OHDSI GIS/Exposome vocabulary effort, no single canonical concept id yet) | Demonstrates the status enum spanning the gap-to-proposed range. |
-| ontology IRIs | `ECTO:0000012` / temperature | `ECTO:7000117` (exposure to fine respirable suspended PM) / `ENVO:01000415` (fine respirable suspended PM) | Confirms the optional ontology hooks resolve for a pollutant. |
+| exposure concept | `ECTO:0000980` (exposure to temperature of air in surroundings) | `ECTO:7000117` (exposure to fine respirable suspended PM) | Confirms an exposure term exists for a pollutant. |
 
 **Health-relevance anchors for PM2.5** (the "why capture this variable at all" evidence, for the workshop): foundational long-term cohorts [Dockery1993], [Pope2002]; modern large-cohort effects below current standards [Di2017]; regulatory and guideline levels [EPA-NAAQS], [WHO2021]; wildfire-smoke-specific PM2.5 as a distinct exposure [Childs2022].
 
@@ -300,7 +304,7 @@ The PM2.5 records (`tests/data/valid/EnvironmentalExposureRecord-pm25_{core,reco
 | CF cell_methods | `cf_cell_methods` | external — [CF] |
 | UCUM | `units_ucum` | external — [UCUM] |
 | EPSG / PROJ | `crs` | external — [EPSG] |
-| ECTO / ENVO / LOINC / SNOMED CT | `concept_mappings` (`ECTO:`, `ENVO:`, `LOINC:`, `SNOMED:` prefixes); local terms under `ENVAR:` | external — [ECTO], [ENVO], [LOINC], [SNOMED] |
+| ECTO and other exposure vocabularies | `concept_mappings` (exposure identifiers, e.g. the `ECTO:` prefix); local terms under `ENVAR:` | external — [ECTO] |
 | Health-data-layer vocabulary (OHDSI, BDC, …) | `target_concept_vocabulary`, `target_concept_id` | external — e.g. [Athena] |
 | SPDX licenses | `*_license_spdx` | external — [SPDX] |
 | ACDD attributes | `source_acdd_attributes` | external — [ACDD] |
@@ -308,7 +312,7 @@ The PM2.5 records (`tests/data/valid/EnvironmentalExposureRecord-pm25_{core,reco
 | FHIR AddressType | `address_type` | external: https://hl7.org/fhir/R4/codesystem-address-type.html |
 | ETCCDI indices | `heat_wave_threshold_definition` (ETCCDI variants) | external — [Zhang2011] |
 | ISO 7243 | WBGT `equation_variant` | external (paywalled; cite by id) |
-| EnVar-authored enums | `exposure_model_type`, `extraction_method`, `day_boundary_convention`, `linkage_strategy`, `equation_variant`, `heat_metric_family`, `heat_wave_threshold_definition`, `indoor_outdoor`, `target_geography_type`, `subject_type`, `bias_correction_applied`, `concept_status`, `health_layer_target`, `clinical_date_assignment_convention`, `partial_day_attribution_rule`, `address_period_alignment`, missing-reason | EnVar — value lists in §4 |
+| EnVar-authored enums | `exposure_model_type`, `exposure_model_spatial_detail_basis`, `extraction_method`, `day_boundary_convention`, `linkage_strategy`, `equation_variant`, `heat_metric_family`, `heat_wave_threshold_definition`, `indoor_outdoor`, `target_geography_type`, `subject_type`, `bias_correction_applied`, `concept_status`, `health_layer_target`, `clinical_date_assignment_convention`, `partial_day_attribution_rule`, `address_period_alignment`, missing-reason | EnVar — value lists in §4 |
 
 ---
 

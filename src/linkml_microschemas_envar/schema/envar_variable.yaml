@@ -246,6 +246,9 @@ slots:
     description: >-
       The unit expressed in UCUM syntax, e.g. `Cel` for degrees Celsius,
       `K` for Kelvin, `ug/m3` for PM2.5 mass concentration.
+      This is the unit of the values as delivered in the companion data file,
+      and the producer chooses it. The schema names no canonical unit per
+      variable; a consumer who needs another unit converts.
     examples:
     - value: Cel
       description: degrees Celsius (Daymet Tmax)
@@ -392,6 +395,10 @@ slots:
       the companion data file, written out, e.g. `Cel = K - 273.15` or
       `K = stored × 0.1 + 220.0; Cel = K - 273.15`. Required whenever
       `native_units_ucum` is declared.
+      It records a conversion already applied to the delivered values, not
+      one a consumer still has to apply. A conversion that needs a further
+      quantity (molar mass, air temperature and pressure) states it in the
+      formula, e.g. `ug/m3 = ppb * 46.01 / 24.45` for NO2 at 25 °C and 1 atm.
     examples:
     - value: "K = stored * 0.1 + 220.0; Cel = K - 273.15"
       description: gridMET tmmx unpack-then-convert chain in the Amadeus scenario
@@ -516,47 +523,40 @@ slots:
         has a code for this measurement, has one in the works, or has nothing
         yet. It turns a silent gap into an explicit, reportable fact.
   concept_mappings:
-    title: Concept Cross-References
+    title: Exposure Concepts
     range: uriorcurie
     multivalued: true
     description: >-
-      Cross-references binding this variable to other vocabularies and
-      ontologies, each as a CURIE. One generic list rather than a slot per
-      standard, so adding a vocabulary is a new prefix, not a schema change.
-      Examples: `ECTO:0000012` (Environmental Conditions, Treatments and
-      Exposures Ontology — cross-Monarch / cross-CHORDS alignment),
-      `ENVO:01000339` (Environment Ontology — material or process exposed to),
-      `LOINC:...` / `SNOMED:...` (where the variable has clinical coverage).
-      Note: the *primary* downstream health-data binding, with its
-      `concept_status`, stays in the structured
-      `target_concept_*` slots — this list is for additional, status-free
-      cross-references.
+      Identifiers of the exposure this variable measures, each as a CURIE.
+      Exact matches only, at most one per vocabulary: no broader or related
+      terms, and no entry when no vocabulary has the exposure. The term names
+      the exposure and not the statistic, which is in `cf_cell_methods` and
+      the temporal slots: daily maximum air temperature is `ECTO:0000980`.
+      Not in this list: the material or quality exposed to (an ENVO term),
+      the measured quantity (`standard_name`) and the concept in the
+      health-data vocabulary (`target_concept_id`).
     examples:
-    - value: ECTO:0000012
+    - value: ECTO:0000980
       description: >-
-        exposure to temperature (ECTO) — one element of the cross-reference
-        list for the Daymet daily Tmax scenario
-    - value: ENVO:03000049
+        exposure to temperature of air in surroundings (Daymet daily Tmax
+        scenario)
+    - value: ECTO:7000117
       description: >-
-        temperature of air (ENVO) — a second element of the same
-        cross-reference list
+        exposure to fine respirable suspended particulate matter (PM2.5
+        scenario)
     see_also:
     - https://obofoundry.org/ontology/ecto.html
-    - https://obofoundry.org/ontology/envo.html
-    - https://loinc.org/
 
     annotations:
       tier: optional
       justification: >-
-        Cross-references to ontologies (ECTO, ENVO) and clinical codes
-        (LOINC, SNOMED) let the variable be found and aligned across projects
-        and communities; without them, cross-study harmonisation has to be
-        redone by hand. Enrichment only — not needed to reproduce the value.
+        The exposure identifier lets records of the same exposure be found
+        and grouped across projects. Enrichment only: not needed to
+        reproduce the value.
       explanation: >-
-        Different scientific communities keep different dictionaries of
-        concepts. This is a list of "also known as" links pointing to the
-        matching entries in those dictionaries, so people searching any of
-        them can still find this measurement.
+        The catalogue number of the exposure in a shared dictionary of
+        exposures, so that two datasets about the same exposure can be
+        recognised as such.
   value_data_type:
     title: Value Data Type
     range: DataTypeEnum
@@ -610,6 +610,9 @@ slots:
     description: >-
       Physical / domain lower bound for plausible values (e.g. -50 °C for
       ambient Tmax). Not a hard validation bound; sanity-check signal.
+      Set from what is physically plausible for the quantity and given in
+      `units_ucum`. Not derived from data: it is not the lowest value observed
+      in the source dataset or in the companion data file.
     examples:
     - value: "-50"
       description: plausible lower bound for ambient Tmax in °C
@@ -630,6 +633,9 @@ slots:
     description: >-
       Physical / domain upper bound for plausible values (e.g. 60 °C for
       ambient Tmax).
+      Set from what is physically plausible for the quantity and given in
+      `units_ucum`. Not derived from data: it is not the highest value
+      observed in the source dataset or in the companion data file.
     examples:
     - value: "60"
       description: plausible upper bound for ambient Tmax in °C

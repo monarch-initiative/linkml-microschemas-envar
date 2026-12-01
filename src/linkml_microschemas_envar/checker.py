@@ -11,7 +11,8 @@ Scoring policy (mirrors SPEC.md §3 and specs/SPEC_DASHBOARD.md §4):
   class by walking inlined class ranges, counted once per slot name. Where a
   range class has a type designator (``Geometry.geometry_kind``), only the
   subclass the instance names is walked, so slots of the other subclasses do
-  not count as missing.
+  not count as missing. A conditionally-core nested block that is absent and
+  out of context (``equation_inputs`` of a tmax record) is not walked either.
 - ``*_missing_reason`` slots are meta-slots: they never count toward the
   meters. Instead, a missing slot whose sibling ``<name>_missing_reason``
   is populated counts as an *explained null* — information, not absence
@@ -20,7 +21,7 @@ Scoring policy (mirrors SPEC.md §3 and specs/SPEC_DASHBOARD.md §4):
 - ``conditionally_core`` slots are optional in general and Core in their
   stated context. The contexts are single-sourced from the schema (SPEC
   §7.7): a slot is in context when (a) it is hard-required inside its owning
-  class (block-presence contexts, e.g. the equation slots inside
+  class (block-presence contexts, e.g. ``indoor_outdoor`` inside
   ``DerivedHeatMetric``), or (b) a LinkML class ``rule`` on the owning class
   requires it and the rule's precondition holds for the instance. The only
   predicates still carried in Python are ``RESIDUAL_CONTEXT_PREDICATES`` —
@@ -273,6 +274,14 @@ class CompletenessChecker:
                 if slot_range in sv.all_classes():
                     next_module = module if module else slot.name
                     value = block.get(slot.name) if isinstance(block, dict) else None
+                    if (
+                        instance is not None
+                        and module
+                        and tier == CONDITIONALLY_CORE
+                        and not self._has_value(value)
+                        and not self._in_context(slot.name, class_name, module, instance)
+                    ):
+                        continue  # nested block absent and out of context: its slots do not apply
                     for cls in self._subclasses_to_walk(slot_range, value, every=instance is None):
                         walk(cls, next_module, stack + (class_name,), value)
 

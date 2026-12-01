@@ -546,6 +546,11 @@ slots:
     description: >-
       Linkage-method object (see envar_linkage). Required unless `subject_type`
       is population_geographic_unit.
+      Written by whoever links the values to persons: the producer, when it
+      delivers person-linked values, or the institution that receives the
+      values and links them. A record of values not yet linked to a person
+      has `subject_type` population_geographic_unit and no `linkage_method`.
+      The schema has no separate status slot.
     examples:
     - object:
         linkage_strategy: point_extraction_at_residence

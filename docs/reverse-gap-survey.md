@@ -159,7 +159,7 @@ Fields with no home:
 
 | Element | Verdict | Reason |
 |---|---|---|
-| I-ADOPT `object` and `matrix` (and the decomposition pattern as a whole) | **ABSORB** (now) | Today: hang ontology terms off `concept_mappings` (ENVO material/medium terms already fit there). A first-class I-ADOPT projection is already tracked as its own issue (#2) — this survey adds the evidence that only `object`/`matrix` lack homes; `property` rides inside the CF `standard_name`. |
+| I-ADOPT `object` and `matrix` (and the decomposition pattern as a whole) | **ABSORB** (now) | Today: no slot holds them (`concept_mappings` holds exposure identifiers only, #77). A first-class I-ADOPT projection is already tracked as its own issue (#2) — this survey adds the evidence that only `object`/`matrix` lack homes; `property` rides inside the CF `standard_name`. |
 | Cascade-layer label (tagging each field conceptual / represented / instance) | **OUT** | Documentation-level alignment metadata about the *schema*, not about any record. If wanted, it is a slot `annotations.*` entry, not an instance slot. |
 
 ---
