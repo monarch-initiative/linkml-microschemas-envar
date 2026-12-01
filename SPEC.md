@@ -139,6 +139,7 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `source_access_url` | Recommended | URL | Stable landing page (not a rot-prone download link). | producer |
 | `source_native_format` | Recommended | enum | `netcdf4_cf` \| `geotiff` \| `grib2` \| `csv_station_observations` … | producer |
 | `source_homogenisation_status` | Conditionally-Core | enum (null+reason) | `homogenised` \| `not_homogenised` \| `partial`. **Mandatory for station-based products** — GHCN-D is not homogenised; using it for trend work without saying so is a known trap. | producer |
+| `source_known_discontinuities` | Optional | list | Dated changes in how the source record was made that can show as a step in a long series: a change of time convention, instrument, input data or processing from a date on, or a correction or rerun of only part of the period. One entry per change, `<ISO 8601 date or period>: <what changed>` (`"1961-07-01: climatological day redefined to end at 06:00 UTC"` for Canadian principal stations). For a homogenised product only the changes the homogenisation did not remove. | producer (#13) |
 | `source_acdd_attributes` | Optional | object | Passthrough of NetCDF ACDD global attributes when present. | [ACDD] |
 
 ### 4.5 `ExposureModel`
