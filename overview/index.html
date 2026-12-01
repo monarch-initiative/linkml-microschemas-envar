@@ -3013,10 +3013,10 @@ name and value type in small print), then four columns:</p>
 <td>⬜ Optional</td>
 </tr>
 <tr>
-<td><strong>Percentile Reference Seasonal Window</strong><br><small><code>percentile_reference_seasonal_window</code> · text</small></td>
-<td>Seasonal window over which the reference was computed. One of <code>annual</code>, <code>warm_season_may_sep</code>, <code>calendar_month</code>.<br>💡 <em>Whether "normal" includes the whole year or only the summer months changes what counts as unusually hot — a day that is extreme against summer-only history may be unremarkable against the full year.</em></td>
+<td><strong>Percentile Reference Seasonal Window</strong><br><small><code>percentile_reference_seasonal_window</code> · <a href="#percentile-reference-seasonal-window">Percentile Reference Seasonal Window</a> value</small></td>
+<td>Days of the year that are pooled into the reference distribution: all days, the days of one season, the days of each calendar month separately, or a window of days around each calendar day.<br>💡 <em>Whether "normal" includes the whole year or only the summer months changes what counts as unusually hot — a day that is extreme against summer-only history may be unremarkable against the full year.</em></td>
 <td>An annual reference distribution includes winter days and drags the 95th percentile far below a warm-season-only percentile; two thresholds that sound identical diverge substantially when the seasonal window is left unstated.</td>
-<td><code>warm_season_may_sep</code></td>
+<td><code>warm_season_may_sep</code> — 95th percentile of the 1 May to 30 September days</td>
 <td>🟨 Recommended</td>
 </tr>
 <tr>
@@ -3293,6 +3293,34 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>national</strong></td>
 <td>All units in the nation. The US-based CDC/ATSDR SVI database, the national ranking of the Area Deprivation Index and the CHEL EJI indicator ranks use this scope.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="percentile-reference-seasonal-window">Percentile Reference Seasonal Window<a class="headerlink" href="#percentile-reference-seasonal-window" title="Permanent link">¶</a></h3>
+<p>Days of the year that are pooled into the reference distribution behind a percentile threshold.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>annual</strong></td>
+<td>All days of the year, giving one threshold per location. The Excess Heat Factor computes its 95th percentile of daily mean temperature this way.</td>
+</tr>
+<tr>
+<td><strong>warm season may sep</strong></td>
+<td>The days from 1 May to 30 September, giving one threshold per location. Anderson and Bell 2011 and the CDC WONDER heat wave days data use this window.</td>
+</tr>
+<tr>
+<td><strong>calendar month</strong></td>
+<td>The days of one calendar month, giving a separate threshold for each month. The EuroHEAT heat-wave definition uses the 90th percentile of the monthly distribution.</td>
+</tr>
+<tr>
+<td><strong>calendar day window</strong></td>
+<td>A separate reference distribution for each calendar day, pooled from the days inside a window centred on that day in every year of the reference period. ETCCDI TX90p and WSDI use a 5-day window. The length of the window is not recorded.</td>
 </tr>
 </tbody>
 </table>

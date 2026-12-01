@@ -694,7 +694,7 @@
 
 
 <h1 id="slot-percentile-reference-seasonal-window-percentile_reference_seasonal_window">Slot: Percentile Reference Seasonal Window (percentile_reference_seasonal_window)</h1>
-<p><em>Seasonal window over which the reference was computed. One of <code>annual</code>, <code>warm_season_may_sep</code>, <code>calendar_month</code>.</em></p>
+<p><em>Days of the year that are pooled into the reference distribution: all days, the days of one season, the days of each calendar month separately, or a window of days around each calendar day.</em></p>
 <p><strong>Tier:</strong> <code>recommended</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>An annual reference distribution includes winter days and drags the 95th percentile far below a warm-season-only percentile; two thresholds that sound identical diverge substantially when the seasonal window is left unstated.</p>
@@ -732,7 +732,7 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../../types/String/">String</a></td>
+<td><a href="../../enums/PercentileReferenceSeasonalWindowEnum/">PercentileReferenceSeasonalWindowEnum</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
@@ -832,16 +832,18 @@
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Whether &quot;normal&quot; includes the whole year or only the summer months changes</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">what counts as unusually hot — a day that is extreme against summer-only history</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may be unremarkable against the full year.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Seasonal window over which the reference was computed. One of `annual`,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">`warm_season_may_sep`, `calendar_month`.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Days</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">pooled</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">distribution:</span><span class="nv"> </span><span class="s">all</span>
+<span class="w">  </span><span class="s">days,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">days</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">season,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">days</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">month</span><span class="nv"> </span><span class="s">separately,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">window</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">days</span><span class="nv"> </span><span class="s">around</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">day.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Percentile Reference Seasonal Window</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warm_season_may_sep</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">95th percentile of the 1 May to 30 September days</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DerivedHeatMetric</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PercentileReferenceSeasonalWindowEnum</span>
 </code></pre></div>
 </details>
 </div>

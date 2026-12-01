@@ -1497,6 +1497,43 @@ enums:
         see_also:
         - https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html
         - https://www.neighborhoodatlas.medicine.wisc.edu/
+  PercentileReferenceSeasonalWindowEnum:
+    name: PercentileReferenceSeasonalWindowEnum
+    description: Days of the year that are pooled into the reference distribution
+      behind a percentile threshold.
+    title: Percentile Reference Seasonal Window
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    permissible_values:
+      annual:
+        text: annual
+        description: All days of the year, giving one threshold per location. The
+          Excess Heat Factor computes its 95th percentile of daily mean temperature
+          this way.
+        see_also:
+        - https://doi.org/10.3390/ijerph120100227
+      warm_season_may_sep:
+        text: warm_season_may_sep
+        description: The days from 1 May to 30 September, giving one threshold per
+          location. Anderson and Bell 2011 and the CDC WONDER heat wave days data
+          use this window.
+        see_also:
+        - https://doi.org/10.1289/ehp.1002313
+        - https://wonder.cdc.gov/wonder/help/heatwavedays.html
+      calendar_month:
+        text: calendar_month
+        description: The days of one calendar month, giving a separate threshold for
+          each month. The EuroHEAT heat-wave definition uses the 90th percentile of
+          the monthly distribution.
+        see_also:
+        - https://doi.org/10.1186/1476-069X-9-37
+      calendar_day_window:
+        text: calendar_day_window
+        description: A separate reference distribution for each calendar day, pooled
+          from the days inside a window centred on that day in every year of the reference
+          period. ETCCDI TX90p and WSDI use a 5-day window. The length of the window
+          is not recorded.
+        see_also:
+        - http://etccdi.pacificclimate.org/list_27_indices.shtml
   HealthLayerTargetEnum:
     name: HealthLayerTargetEnum
     description: The downstream health-data layer a sidecar links into. Open by design;
@@ -6661,15 +6698,17 @@ slots:
         value: Whether "normal" includes the whole year or only the summer months
           changes what counts as unusually hot — a day that is extreme against summer-only
           history may be unremarkable against the full year.
-    description: Seasonal window over which the reference was computed. One of `annual`,
-      `warm_season_may_sep`, `calendar_month`.
+    description: 'Days of the year that are pooled into the reference distribution:
+      all days, the days of one season, the days of each calendar month separately,
+      or a window of days around each calendar day.'
     title: Percentile Reference Seasonal Window
     examples:
     - value: warm_season_may_sep
+      description: 95th percentile of the 1 May to 30 September days
     from_schema: https://w3id.org/linkml/microschemas/envar
     domain_of:
     - DerivedHeatMetric
-    range: string
+    range: PercentileReferenceSeasonalWindowEnum
   percentile_reference_seasonal_window_missing_reason:
     name: percentile_reference_seasonal_window_missing_reason
     annotations:
@@ -14124,16 +14163,18 @@ classes:
             value: Whether "normal" includes the whole year or only the summer months
               changes what counts as unusually hot — a day that is extreme against
               summer-only history may be unremarkable against the full year.
-        description: Seasonal window over which the reference was computed. One of
-          `annual`, `warm_season_may_sep`, `calendar_month`.
+        description: 'Days of the year that are pooled into the reference distribution:
+          all days, the days of one season, the days of each calendar month separately,
+          or a window of days around each calendar day.'
         title: Percentile Reference Seasonal Window
         examples:
         - value: warm_season_may_sep
+          description: 95th percentile of the 1 May to 30 September days
         from_schema: https://w3id.org/linkml/microschemas/envar
         owner: DerivedHeatMetric
         domain_of:
         - DerivedHeatMetric
-        range: string
+        range: PercentileReferenceSeasonalWindowEnum
       percentile_reference_seasonal_window_missing_reason:
         name: percentile_reference_seasonal_window_missing_reason
         annotations:
