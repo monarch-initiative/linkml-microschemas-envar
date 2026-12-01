@@ -689,6 +689,122 @@ target_geography_type:
       explanation: Values are attached to a point, the coordinate of each input row.
       status: verified
 
+target_geography_vintage:
+  supported_by:
+  - source: degauss
+    support:
+    - type: schema
+      document: degauss-st-census-tract-readme
+      locator: Using
+      source_slot: census_tract_vintage
+      source_label: decennial census year
+      match: partial
+      explanation: >-
+        The st_census_tract container writes the decennial census year of the tract boundaries
+        as a column next to the tract identifier. Missing: only in the st_census_tract container;
+        the daymet container attaches values to a point and has no vintage.
+      status: verified
+    - type: documentation
+      document: degauss-census-block-group-readme
+      locator: Optional Argument
+      snippet: The default census year is 2010, but can be changed by supplying an optional argument
+      match: partial
+      explanation: >-
+        The census_block_group container takes the census year as an argument and puts it into
+        the output file name and the column names (`census_tract_id_2010`). Missing: only in the
+        census_block_group container, and as part of a column name, not as a value.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaiacatalog-tract-pm25-jsonld
+      locator: description
+      snippet: Monthly mean PM 2.5 modelled estimates (EPA Downscaler) for census tracts (2010 tract vintage)
+      match: partial
+      explanation: >-
+        The gaiaCatalog record of a tract-level PM2.5 dataset names the tract vintage in its
+        description. Missing: free text in one catalogue record; no field for the vintage.
+      status: verified
+    - type: output
+      document: gaiacatalog-tract-pm25-jsonld
+      field: isBasedOn
+      match: partial
+      explanation: >-
+        The same record links the boundary dataset its polygons come from (`us_2019_tract_tl`,
+        the 2019 TIGER/Line tracts). Missing: a link to a boundary dataset, not the vintage
+        itself; the 2019 release carries 2010 Census tracts.
+      status: verified
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, worked example, p. 9
+      snippet: annual resources for spatial resolutions such as state, county, census tract, census block
+      match: partial
+      explanation: >-
+        TIGER boundaries are registered as resources of their own, one per year and unit type.
+        Missing: this describes the boundary resources; the spatial resolution code of a table
+        (`c00`, `t00`) carries no year in the report.
+      status: verified
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.4.1, p. 14
+      snippet: both the boundary resource and the original point-level resource are parents
+      match: partial
+      explanation: >-
+        A resource aggregated to counties names the TIGER boundary resource as a parent, so the
+        boundary year can be reached through lineage. Missing: no field for the vintage on the
+        aggregated resource itself.
+      status: verified
+  - source: chel
+    support:
+    - type: documentation
+      document: chel-documentation
+      locator: "§5.3.3"
+      snippet: CHEL 2022 uses ZIP5 geometries aligned with the 2019 TIGER release.
+      match: partial
+      explanation: >-
+        The documentation states the boundary vintage (year and TIGER release) of the ZIP5
+        polygons of each release. Missing: only for the polygons of the privacy step; the values
+        are attached to H3 cells, which have no vintage, and the census year of the tract inputs
+        is not stated.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Identifier-based location
+      snippet: Electoral districts (whose geographic footprint may change frequently so date is required)
+      match: partial
+      explanation: >-
+        CDIF writes a location as value, location system and an optional time, and asks for a
+        date where the footprint of a named area changes. Missing: guidance in the handbook, not
+        a property; nothing names the edition of a set of statistical areas.
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Reference system
+      snippet: In many or most cases the mapping of a name to a geospatial area is time dependent.
+      match: partial
+      explanation: >-
+        The handbook says the area behind a name or code changes over time. Missing: no property
+        to record which state of the mapping a dataset uses.
+      status: verified
+  not_supported_by:
+  - source: amadeus
+    reason: not_recorded
+    explanation: >-
+      Census polygons are passed in by the user (`locs`, or `county` in `process_nei()`), and
+      neither the functions nor their results record the year of the boundaries. Closest: the
+      NEI vignette, which fetches the 2020 counties with tigris.
+    closest:
+    - type: documentation
+      document: amadeus-nei-vignette
+      locator: Process one workflow-ready data product
+      snippet: county <- tigris::counties("NC", year = 2020, cb = TRUE, class = "sf")
+      status: verified
+    status: unverified
+
 spatial_aggregation_preserves:
   supported_by:
   - source: cher
