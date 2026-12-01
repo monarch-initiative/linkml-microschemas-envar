@@ -81,7 +81,7 @@ Columns: **Element** · **Tier** · **Type / vocabulary** · **Definition & why 
 | `target_concept_vocabulary` | Recommended | string | The downstream health-data vocabulary `target_concept_id`/`concept_status` refer to (e.g. `omop`, `bdc`). Names the vocabulary so the schema privileges no single health-data layer. | EnVar |
 | `target_concept_id` | Recommended | string (null+reason) | Concept id in `target_concept_vocabulary` (e.g. an OHDSI concept id). Ambient Tmax has **no OMOP concept today**, so this is usually null with reason — but recording the attempt matters. | [Athena] |
 | `concept_status` | Core | enum | `existing` \| `existing_non_standard` \| `proposed` \| `gap` \| `not_evaluated`. Makes the vocabulary gap explicit rather than silent; a downstream system must know whether to expect a concept id. | EnVar |
-| `concept_mappings` | Optional | list of CURIEs | One generic cross-reference list instead of a slot per standard, so adding a vocabulary is a new prefix, not a schema change. Holds ECTO (`ECTO:0000012`, cross-ontology alignment), ENVO (material/process), and LOINC/SNOMED clinical codes where applicable. Enrichment, not needed to reproduce the value. The *primary* health-data binding with its gap status stays in `target_concept_*`. | [ECTO]/[ENVO]/[LOINC]/[SNOMED] |
+| `concept_mappings` | Optional | list of CURIEs | Identifiers of the exposure the variable measures (`ECTO:0000980`, exposure to temperature of air in surroundings). Exact matches only, at most one per vocabulary; no entry when no vocabulary has the exposure. Not in this list: the material or quality exposed to (ENVO), the measured quantity (`standard_name`) and the health-data concept (`target_concept_*`). Enrichment, not needed to reproduce the value. | [ECTO] |
 | `value_range_plausible_min`/`max` | Recommended | float | Physical sanity bounds (−50 / 60 °C). A cheap guard against unit-conversion and sentinel-value errors. | domain |
 
 ### 4.2 `SpatialReference`
@@ -282,7 +282,7 @@ PM2.5 reuses the entire frame; it exercises different elements than heat does. W
 | `day_boundary_convention` | the headline heat trap | still applies for daily PM2.5; `not_applicable` for annual means | Shows Core elements can be contextually `not_applicable` without being dropped. |
 | `linkage_strategy` | point extraction | nearest-station (monitors) vs population-weighted-area (satellite/tract) | Stresses the linkage enum's station and area branches. |
 | `concept_status` (vocab `omop`) | `gap` | `proposed` (PM2.5 is within the OHDSI GIS/Exposome vocabulary effort, no single canonical concept id yet) | Demonstrates the status enum spanning the gap-to-proposed range. |
-| ontology IRIs | `ECTO:0000012` / temperature | `ECTO:7000117` (exposure to fine respirable suspended PM) / `ENVO:01000415` (fine respirable suspended PM) | Confirms the optional ontology hooks resolve for a pollutant. |
+| exposure concept | `ECTO:0000980` (exposure to temperature of air in surroundings) | `ECTO:7000117` (exposure to fine respirable suspended PM) | Confirms an exposure term exists for a pollutant. |
 
 **Health-relevance anchors for PM2.5** (the "why capture this variable at all" evidence, for the workshop): foundational long-term cohorts [Dockery1993], [Pope2002]; modern large-cohort effects below current standards [Di2017]; regulatory and guideline levels [EPA-NAAQS], [WHO2021]; wildfire-smoke-specific PM2.5 as a distinct exposure [Childs2022].
 
@@ -298,7 +298,7 @@ The PM2.5 records (`tests/data/valid/EnvironmentalExposureRecord-pm25_{core,reco
 | CF cell_methods | `cf_cell_methods` | external — [CF] |
 | UCUM | `units_ucum` | external — [UCUM] |
 | EPSG / PROJ | `crs` | external — [EPSG] |
-| ECTO / ENVO / LOINC / SNOMED CT | `concept_mappings` (`ECTO:`, `ENVO:`, `LOINC:`, `SNOMED:` prefixes); local terms under `ENVAR:` | external — [ECTO], [ENVO], [LOINC], [SNOMED] |
+| ECTO and other exposure vocabularies | `concept_mappings` (exposure identifiers, e.g. the `ECTO:` prefix); local terms under `ENVAR:` | external — [ECTO] |
 | Health-data-layer vocabulary (OHDSI, BDC, …) | `target_concept_vocabulary`, `target_concept_id` | external — e.g. [Athena] |
 | SPDX licenses | `*_license_spdx` | external — [SPDX] |
 | ACDD attributes | `source_acdd_attributes` | external — [ACDD] |
