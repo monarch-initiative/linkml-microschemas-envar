@@ -439,15 +439,15 @@
 </div>
 <div class="envar-cards">
 <div class="envar-card conditionally_core">
-<div class="envar-cardhead"><span class="envar-cardtitle">Equation Variant</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span><span class="envar-req">required</span></span></div>
+<div class="envar-cardhead"><span class="envar-cardtitle">Equation Variant</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span></span></div>
 <div class="envar-cardmeta">
-<p><code>equation_variant</code> · range <a href="../../enums/EquationVariantEnum/">EquationVariantEnum</a> · cardinality 1</p>
+<p><code>equation_variant</code> · range <a href="../../enums/EquationVariantEnum/">EquationVariantEnum</a> · cardinality 0..1</p>
 </div>
 <div class="envar-explain">
 <p>Well-known heat metrics have several published formulas that share one name but differ mathematically — like recipes with the same title from different cookbooks. This records which exact recipe was used to cook the number.</p>
 </div>
 <div class="envar-desc">
-<p>For derived heat metrics, the equation variant used. Mandatory for WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs can differ by 2-3 °C.</p>
+<p>For derived heat metrics, the equation variant used. Mandatory for WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs can differ by 2-3 °C. Empty, with <code>equation_variant_missing_reason: not_applicable</code>, for a metric that is not computed from an equation (tmax, tmin, tmean, land surface temperature).</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Example</p>
@@ -478,15 +478,15 @@
 </details>
 </div>
 <div class="envar-card conditionally_core">
-<div class="envar-cardhead"><span class="envar-cardtitle">Equation Inputs</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span><span class="envar-req">required</span></span></div>
+<div class="envar-cardhead"><span class="envar-cardtitle">Equation Inputs</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span></span></div>
 <div class="envar-cardmeta">
-<p><code>equation_inputs</code> · range <a href="../EquationInput/">EquationInput</a> · cardinality 1..* · multivalued</p>
+<p><code>equation_inputs</code> · range <a href="../EquationInput/">EquationInput</a> · cardinality * · multivalued</p>
 </div>
 <div class="envar-explain">
 <p>Composite heat metrics are cooked from several ingredients — temperature, humidity, wind, sunshine. This is the ingredient list, where each entry points to that ingredient's own full paperwork instead of hiding it inside the final number.</p>
 </div>
 <div class="envar-desc">
-<p>Typed per-input references for a multi-input derived metric (Heat Index from T + RH; WBGT from T + RH + wind + radiation). Each entry names the input's role and points, by <code>provenance_id</code>, to the upstream sidecar carrying that input's full context — it is an index into the lineage, not an inline copy of it. Option-B decomposition (see the <code>EquationInput</code> class): when the inputs originate from different products and diverge in resolution, day-boundary convention, or temporal aggregation, each input is a full upstream sidecar referenced here and listed as a step in <code>provenance_chain</code>, so the divergence stays explicit and checkable. Conditionally-Core: optional for a single-input metric, mandatory the moment a metric has more than one input.</p>
+<p>Typed per-input references for a multi-input derived metric (Heat Index from T + RH; WBGT from T + RH + wind + radiation). Each entry names the input's role and points, by <code>provenance_id</code>, to the upstream sidecar carrying that input's full context — it is an index into the lineage, not an inline copy of it. Option-B decomposition (see the <code>EquationInput</code> class): when the inputs originate from different products and diverge in resolution, day-boundary convention, or temporal aggregation, each input is a full upstream sidecar referenced here and listed as a step in <code>provenance_chain</code>, so the divergence stays explicit and checkable. Conditionally-Core: optional for a single-input metric, mandatory for the families that always have more than one input (WBGT, Heat Index, UTCI).</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Examples</p>
@@ -506,9 +506,9 @@
 </details>
 </div>
 <div class="envar-card conditionally_core">
-<div class="envar-cardhead"><span class="envar-cardtitle">Equation Validity Range</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span><span class="envar-req">required</span></span></div>
+<div class="envar-cardhead"><span class="envar-cardtitle">Equation Validity Range</span><span class="envar-cardbadges"><span class="envar-tierbadge conditionally_core">conditionally core</span></span></div>
 <div class="envar-cardmeta">
-<p><code>equation_validity_range</code> · range <a href="../../types/String/">String</a> · cardinality 1</p>
+<p><code>equation_validity_range</code> · range <a href="../../types/String/">String</a> · cardinality 0..1</p>
 </div>
 <div class="envar-explain">
 <p>Every formula only works within a fence of weather conditions it was designed for. This field writes the fence down, so anyone can check whether a value was computed inside or outside it.</p>
@@ -1383,7 +1383,7 @@
 <td><strong>Equation Variant</strong></td>
 <td><code>equation_variant</code></td>
 <td>conditionally core</td>
-<td>1 <br/> <a href="../../enums/EquationVariantEnum/">EquationVariantEnum</a></td>
+<td>0..1 <br/> <a href="../../enums/EquationVariantEnum/">EquationVariantEnum</a></td>
 <td>For derived heat metrics, the equation variant used</td>
 </tr>
 <tr>
@@ -1397,14 +1397,14 @@
 <td><strong>Equation Inputs</strong></td>
 <td><code>equation_inputs</code></td>
 <td>conditionally core</td>
-<td>1..* <br/> <a href="../EquationInput/">EquationInput</a></td>
+<td>* <br/> <a href="../EquationInput/">EquationInput</a></td>
 <td>Typed per-input references for a multi-input derived metric (Heat Index from ...</td>
 </tr>
 <tr>
 <td><strong>Equation Validity Range</strong></td>
 <td><code>equation_validity_range</code></td>
 <td>conditionally core</td>
-<td>1 <br/> <a href="../../types/String/">String</a></td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
 <td>Validity-range conditions for the equation, serialised as a JSON string</td>
 </tr>
 <tr>
@@ -1571,6 +1571,23 @@
 <tbody>
 <tr>
 <td>slot_conditions</td>
+<td><code>{'heat_metric_family': {'equals_string_in': ['heat_index', 'wbgt_outdoor', 'wbgt_indoor', 'utci']}}</code></td>
+<td><code>{'equation_variant': {'required': True}, 'equation_inputs': {'required': True}, 'equation_validity_range': {'required': True}}</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<table>
+<thead>
+<tr>
+<th>Rule Applied</th>
+<th>Preconditions</th>
+<th>Postconditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slot_conditions</td>
 <td><code>{'heat_metric_family': {'equals_string': 'heat_wave_flag'}}</code></td>
 <td><code>{'heat_wave_threshold_definition': {'required': True}, 'heat_wave_min_consecutive_days': {'required': True}}</code></td>
 </tr>
@@ -1605,7 +1622,7 @@
 
 
 
-        DerivedHeatMetric --&gt; "1..*" EquationInput : equation_inputs
+        DerivedHeatMetric --&gt; "*" EquationInput : equation_inputs
         click EquationInput href "../../classes/EquationInput/"
 
 
@@ -1629,7 +1646,7 @@
 
 
 
-        DerivedHeatMetric --&gt; "1" EquationVariantEnum : equation_variant
+        DerivedHeatMetric --&gt; "0..1" EquationVariantEnum : equation_variant
         click EquationVariantEnum href "../../enums/EquationVariantEnum/"
 
 
@@ -1839,15 +1856,6 @@
 <span class="w">  </span><span class="nt">indoor_outdoor</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">indoor_outdoor</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">equation_variant</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_variant</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">equation_inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_inputs</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">equation_validity_range</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_validity_range</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">heat_metric_family</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heat_metric_family</span>
@@ -1898,7 +1906,9 @@
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">number.</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">derived</span><span class="nv"> </span><span class="s">heat</span><span class="nv"> </span><span class="s">metrics,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">equation</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">used.</span><span class="nv"> </span><span class="s">Mandatory</span><span class="nv"> </span><span class="s">for</span>
 <span class="w">      </span><span class="s">WBGT,</span><span class="nv"> </span><span class="s">HI,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">UTCI:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Liljegren</span><span class="nv"> </span><span class="s">WBGT</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">ACSM</span><span class="nv"> </span><span class="s">WBGT</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">inputs</span><span class="nv"> </span><span class="s">can</span>
-<span class="w">      </span><span class="s">differ</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">2-3</span><span class="nv"> </span><span class="s">°C.'</span>
+<span class="w">      </span><span class="s">differ</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">2-3</span><span class="nv"> </span><span class="s">°C.</span><span class="nv"> </span><span class="s">Empty,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">`equation_variant_missing_reason:</span><span class="nv"> </span><span class="s">not_applicable`,</span>
+<span class="w">      </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">metric</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">computed</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">equation</span><span class="nv"> </span><span class="s">(tmax,</span><span class="nv"> </span><span class="s">tmin,</span><span class="nv"> </span><span class="s">tmean,</span><span class="nv"> </span><span class="s">land</span>
+<span class="w">      </span><span class="s">surface</span><span class="nv"> </span><span class="s">temperature).'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Equation Variant</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">liljegren_2008</span>
@@ -1910,7 +1920,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DerivedHeatMetric</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EquationVariantEnum</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">equation_variant_missing_reason</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_variant_missing_reason</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
@@ -1966,8 +1975,8 @@
 <span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">step</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`provenance_chain`,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">divergence</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">explicit</span>
 <span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">checkable.</span>
 
-<span class="w">      </span><span class="s">Conditionally-Core:</span><span class="nv"> </span><span class="s">optional</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">single-input</span><span class="nv"> </span><span class="s">metric,</span><span class="nv"> </span><span class="s">mandatory</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">moment</span>
-<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">metric</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">input.'</span>
+<span class="w">      </span><span class="s">Conditionally-Core:</span><span class="nv"> </span><span class="s">optional</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">single-input</span><span class="nv"> </span><span class="s">metric,</span><span class="nv"> </span><span class="s">mandatory</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">families</span>
+<span class="w">      </span><span class="s">that</span><span class="nv"> </span><span class="s">always</span><span class="nv"> </span><span class="s">have</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">input</span><span class="nv"> </span><span class="s">(WBGT,</span><span class="nv"> </span><span class="s">Heat</span><span class="nv"> </span><span class="s">Index,</span><span class="nv"> </span><span class="s">UTCI).'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Equation Inputs</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Cross-input</span><span class="nv"> </span><span class="s">consistency</span><span class="nv"> </span><span class="s">check</span><span class="nv"> </span><span class="s">(completeness</span><span class="nv"> </span><span class="s">checker,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">structural</span><span class="nv"> </span><span class="s">LinkML</span>
@@ -1995,7 +2004,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DerivedHeatMetric</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EquationInput</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -2030,7 +2038,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DerivedHeatMetric</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">equation_validity_range_missing_reason</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_validity_range_missing_reason</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
@@ -2582,6 +2589,31 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DerivedHeatMetric</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MissingReasonEnum</span>
 <span class="nt">rules</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">preconditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">heat_metric_family</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heat_metric_family</span>
+<span class="w">        </span><span class="nt">equals_string_in</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heat_index</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wbgt_outdoor</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wbgt_indoor</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">utci</span>
+<span class="w">  </span><span class="nt">postconditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">equation_variant</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_variant</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">equation_inputs</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_inputs</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">equation_validity_range</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equation_validity_range</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WBGT, Heat Index and UTCI records must state the equation variant,</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">its inputs and its validity range. For the other families the three slots are</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">optional. A metric that is not computed from an equation (tmax, tmin, tmean, land_surface_temperature)</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">leaves them empty and sets `equation_variant_missing_reason` to `not_applicable`</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">(tier conditionally_core context "equation-based metrics").</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">preconditions</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">slot_conditions</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">heat_metric_family</span><span class="p">:</span>

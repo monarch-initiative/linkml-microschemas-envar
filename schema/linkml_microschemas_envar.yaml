@@ -5999,7 +5999,9 @@ slots:
           number.
     description: 'For derived heat metrics, the equation variant used. Mandatory for
       WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs can
-      differ by 2-3 °C.'
+      differ by 2-3 °C. Empty, with `equation_variant_missing_reason: not_applicable`,
+      for a metric that is not computed from an equation (tmax, tmin, tmean, land
+      surface temperature).'
     title: Equation Variant
     examples:
     - value: liljegren_2008
@@ -6064,8 +6066,8 @@ slots:
       and listed as a step in `provenance_chain`, so the divergence stays explicit
       and checkable.
 
-      Conditionally-Core: optional for a single-input metric, mandatory the moment
-      a metric has more than one input.'
+      Conditionally-Core: optional for a single-input metric, mandatory for the families
+      that always have more than one input (WBGT, Heat Index, UTCI).'
     title: Equation Inputs
     comments:
     - 'Cross-input consistency check (completeness checker, not structural LinkML
@@ -13463,15 +13465,6 @@ classes:
       indoor_outdoor:
         name: indoor_outdoor
         required: true
-      equation_variant:
-        name: equation_variant
-        required: true
-      equation_inputs:
-        name: equation_inputs
-        required: true
-      equation_validity_range:
-        name: equation_validity_range
-        required: true
     attributes:
       heat_metric_family:
         name: heat_metric_family
@@ -13523,7 +13516,9 @@ classes:
               cook the number.
         description: 'For derived heat metrics, the equation variant used. Mandatory
           for WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs
-          can differ by 2-3 °C.'
+          can differ by 2-3 °C. Empty, with `equation_variant_missing_reason: not_applicable`,
+          for a metric that is not computed from an equation (tmax, tmin, tmean, land
+          surface temperature).'
         title: Equation Variant
         examples:
         - value: liljegren_2008
@@ -13535,7 +13530,6 @@ classes:
         domain_of:
         - DerivedHeatMetric
         range: EquationVariantEnum
-        required: true
       equation_variant_missing_reason:
         name: equation_variant_missing_reason
         annotations:
@@ -13592,8 +13586,8 @@ classes:
           referenced here and listed as a step in `provenance_chain`, so the divergence
           stays explicit and checkable.
 
-          Conditionally-Core: optional for a single-input metric, mandatory the moment
-          a metric has more than one input.'
+          Conditionally-Core: optional for a single-input metric, mandatory for the
+          families that always have more than one input (WBGT, Heat Index, UTCI).'
         title: Equation Inputs
         comments:
         - 'Cross-input consistency check (completeness checker, not structural LinkML
@@ -13621,7 +13615,6 @@ classes:
         domain_of:
         - DerivedHeatMetric
         range: EquationInput
-        required: true
         multivalued: true
         inlined: true
         inlined_as_list: true
@@ -13656,7 +13649,6 @@ classes:
         domain_of:
         - DerivedHeatMetric
         range: string
-        required: true
       equation_validity_range_missing_reason:
         name: equation_validity_range_missing_reason
         annotations:
@@ -14219,6 +14211,31 @@ classes:
         - DerivedHeatMetric
         range: MissingReasonEnum
     rules:
+    - preconditions:
+        slot_conditions:
+          heat_metric_family:
+            name: heat_metric_family
+            equals_string_in:
+            - heat_index
+            - wbgt_outdoor
+            - wbgt_indoor
+            - utci
+      postconditions:
+        slot_conditions:
+          equation_variant:
+            name: equation_variant
+            required: true
+          equation_inputs:
+            name: equation_inputs
+            required: true
+          equation_validity_range:
+            name: equation_validity_range
+            required: true
+      description: WBGT, Heat Index and UTCI records must state the equation variant,
+        its inputs and its validity range. For the other families the three slots
+        are optional. A metric that is not computed from an equation (tmax, tmin,
+        tmean, land_surface_temperature) leaves them empty and sets `equation_variant_missing_reason`
+        to `not_applicable` (tier conditionally_core context "equation-based metrics").
     - preconditions:
         slot_conditions:
           heat_metric_family:

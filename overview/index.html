@@ -2867,10 +2867,10 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Equation Variant</strong><br><small><code>equation_variant</code> · <a href="#equation-variant">Equation Variant</a> value</small></td>
-<td>For derived heat metrics, the equation variant used. Mandatory for WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs can differ by 2-3 °C.<br>💡 <em>Well-known heat metrics have several published formulas that share one name but differ mathematically — like recipes with the same title from different cookbooks. This records which exact recipe was used to cook the number.</em><br>↗ <a href="https://en.wikipedia.org/wiki/Wet-bulb_globe_temperature">Wet-bulb globe temperature</a></td>
+<td>For derived heat metrics, the equation variant used. Mandatory for WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs can differ by 2-3 °C. Empty, with <code>equation_variant_missing_reason: not_applicable</code>, for a metric that is not computed from an equation (tmax, tmin, tmean, land surface temperature).<br>💡 <em>Well-known heat metrics have several published formulas that share one name but differ mathematically — like recipes with the same title from different cookbooks. This records which exact recipe was used to cook the number.</em><br>↗ <a href="https://en.wikipedia.org/wiki/Wet-bulb_globe_temperature">Wet-bulb globe temperature</a></td>
 <td>WBGT approximations diverge materially from the reference model — well beyond 2-3 °C in hot-humid conditions — so two studies using "WBGT" with different variants are measuring systematically different quantities; pooling them without this field mixes those quantities silently.</td>
 <td><code>liljegren_2008</code> — Liljegren et al. 2008 outdoor WBGT formulation</td>
-<td>🟧 Core (conditional)<br><em>(required)</em></td>
+<td>🟧 Core (conditional)</td>
 </tr>
 <tr>
 <td><strong>Reason Equation Variant Is Missing</strong><br><small><code>equation_variant_missing_reason</code> · <a href="#missing-value-reason">Missing-Value Reason</a> value</small></td>
@@ -2881,17 +2881,17 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Equation Inputs</strong><br><small><code>equation_inputs</code> · list of <a href="#equation-input">Equation Input</a> block</small></td>
-<td>Typed per-input references for a multi-input derived metric (Heat Index from T + RH; WBGT from T + RH + wind + radiation). Each entry names the input's role and points, by <code>provenance_id</code>, to the upstream sidecar carrying that input's full context — it is an index into the lineage, not an inline copy of it. Option-B decomposition (see the <code>EquationInput</code> class): when the inputs originate from different products and diverge in resolution, day-boundary convention, or temporal aggregation, each input is a full upstream sidecar referenced here and listed as a step in <code>provenance_chain</code>, so the divergence stays explicit and checkable. Conditionally-Core: optional for a single-input metric, mandatory the moment a metric has more than one input.<br>💡 <em>Composite heat metrics are cooked from several ingredients — temperature, humidity, wind, sunshine. This is the ingredient list, where each entry points to that ingredient's own full paperwork instead of hiding it inside the final number.</em></td>
+<td>Typed per-input references for a multi-input derived metric (Heat Index from T + RH; WBGT from T + RH + wind + radiation). Each entry names the input's role and points, by <code>provenance_id</code>, to the upstream sidecar carrying that input's full context — it is an index into the lineage, not an inline copy of it. Option-B decomposition (see the <code>EquationInput</code> class): when the inputs originate from different products and diverge in resolution, day-boundary convention, or temporal aggregation, each input is a full upstream sidecar referenced here and listed as a step in <code>provenance_chain</code>, so the divergence stays explicit and checkable. Conditionally-Core: optional for a single-input metric, mandatory for the families that always have more than one input (WBGT, Heat Index, UTCI).<br>💡 <em>Composite heat metrics are cooked from several ingredients — temperature, humidity, wind, sunshine. This is the ingredient list, where each entry points to that ingredient's own full paperwork instead of hiding it inside the final number.</em></td>
 <td>Multi-input metrics can silently absorb mismatched inputs — e.g. a Heat Index built from a 1 km local-midnight daily-max temperature and a ~31 km UTC daily-mean humidity. Without per-input references that divergence is invisible and no checker can surface it.</td>
 <td>one entry of the list — the air-temperature input of a Liljegren WBGT; a wind-speed entry from a divergent product (e.g. ~31 km ERA5) would sit alongside it as a second element<br>a second list entry from a divergent product (~31 km ERA5 vs 1 km Daymet), pointing at its own full upstream sidecar</td>
-<td>🟧 Core (conditional)<br><em>(required)</em></td>
+<td>🟧 Core (conditional)</td>
 </tr>
 <tr>
 <td><strong>Equation Validity Range</strong><br><small><code>equation_validity_range</code> · text</small></td>
 <td>Validity-range conditions for the equation, serialised as a JSON string. For Heat Index: <code>{"min_temperature_F": 80, "min_relative_humidity_pct": 40}</code> — Rothfusz is undefined below 80 °F / 40 % RH.<br>💡 <em>Every formula only works within a fence of weather conditions it was designed for. This field writes the fence down, so anyone can check whether a value was computed inside or outside it.</em><br>↗ <a href="https://www.weather.gov/safety/heat-index">NWS Heat Index</a></td>
 <td>The Rothfusz Heat Index is undefined below ~80 °F / 40 % RH; applied outside its range an equation produces plausible-looking nonsense. Without the recorded range, no downstream consumer can flag values computed where the formula does not hold.</td>
 <td><code>{"min_wind_speed_m_s": 0.13}</code> — Liljegren 2008 clamps wind speed below 0.13 m/s</td>
-<td>🟧 Core (conditional)<br><em>(required)</em></td>
+<td>🟧 Core (conditional)</td>
 </tr>
 <tr>
 <td><strong>Reason Validity Range Is Missing</strong><br><small><code>equation_validity_range_missing_reason</code> · <a href="#missing-value-reason">Missing-Value Reason</a> value</small></td>

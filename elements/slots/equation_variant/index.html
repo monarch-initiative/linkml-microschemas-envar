@@ -705,7 +705,7 @@
 
 
 <h1 id="slot-equation-variant-equation_variant">Slot: Equation Variant (equation_variant)</h1>
-<p><em>For derived heat metrics, the equation variant used. Mandatory for WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs can differ by 2-3 °C.</em></p>
+<p><em>For derived heat metrics, the equation variant used. Mandatory for WBGT, HI, and UTCI: a Liljegren WBGT and an ACSM WBGT for the same inputs can differ by 2-3 °C. Empty, with <code>equation_variant_missing_reason: not_applicable</code>, for a metric that is not computed from an equation (tmax, tmin, tmean, land surface temperature).</em></p>
 <p><strong>Tier:</strong> <code>conditionally_core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>WBGT approximations diverge materially from the reference model — well beyond 2-3 °C in hot-humid conditions — so two studies using "WBGT" with different variants are measuring systematically different quantities; pooling them without this field mixes those quantities silently.</p>
@@ -727,7 +727,7 @@
 <tr>
 <td><a href="../../classes/DerivedHeatMetric/">DerivedHeatMetric</a></td>
 <td>Methodology slots specific to derived heat metrics (WBGT, Heat Index, UTCI, a...</td>
-<td>yes</td>
+<td>no</td>
 </tr>
 </tbody>
 </table>
@@ -850,7 +850,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cookbooks. This records which exact recipe was used to cook the number.</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;For</span><span class="nv"> </span><span class="s">derived</span><span class="nv"> </span><span class="s">heat</span><span class="nv"> </span><span class="s">metrics,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">equation</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">used.</span><span class="nv"> </span><span class="s">Mandatory</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">WBGT,</span>
 <span class="w">  </span><span class="s">HI,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">UTCI:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Liljegren</span><span class="nv"> </span><span class="s">WBGT</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">ACSM</span><span class="nv"> </span><span class="s">WBGT</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">inputs</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">differ</span><span class="nv"> </span><span class="s">by</span>
-<span class="w">  </span><span class="s">2-3</span><span class="nv"> </span><span class="s">°C.&#39;</span>
+<span class="w">  </span><span class="s">2-3</span><span class="nv"> </span><span class="s">°C.</span><span class="nv"> </span><span class="s">Empty,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">`equation_variant_missing_reason:</span><span class="nv"> </span><span class="s">not_applicable`,</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">metric</span>
+<span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">computed</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">equation</span><span class="nv"> </span><span class="s">(tmax,</span><span class="nv"> </span><span class="s">tmin,</span><span class="nv"> </span><span class="s">tmean,</span><span class="nv"> </span><span class="s">land</span><span class="nv"> </span><span class="s">surface</span><span class="nv"> </span><span class="s">temperature).&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Equation Variant</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">liljegren_2008</span>
