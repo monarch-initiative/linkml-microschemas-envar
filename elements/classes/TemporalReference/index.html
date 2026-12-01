@@ -325,7 +325,7 @@
 <p><span class="envar-classname">TemporalReference</span></p>
 <p class="envar-lead">Temporal provenance of an environmental exposure value: native temporal grain, aggregation rule, day-boundary convention, coverage of the source product, the extraction window the run actually pulled, and calendar. One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">10 fields</span>
+<p><span class="envar-metachip">13 fields</span>
 <span class="envar-metachip">3 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/TemporalReference">envar:class/TemporalReference</a></span></p>
 </div>
@@ -1156,6 +1156,237 @@
 </div>
 </div>
 </div>
+<div class="envar-fieldgroup">
+<div class="envar-grouphead">
+<span class="envar-groupname">Optional</span>
+<span class="envar-groupnote">Include when available</span>
+<span class="envar-groupcount">3 fields</span>
+</div>
+<div class="envar-cards">
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Time Zone</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>time_zone</code> · range <a href="../../types/String/">String</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Says which clock the times and dates in the data are read on: world time (UTC), one named zone, or the local clock of each place.</p>
+</div>
+<div class="envar-desc">
+<p>Time zone of the timestamps and date labels of the values. An IANA time zone name when all values are in one zone (<code>UTC</code>, <code>America/Phoenix</code>), or a fixed offset from UTC written <code>+hh:mm</code> or <code>-hh:mm</code>. When each location is in its own zone: <code>local_standard_time</code> (no daylight saving time), <code>local_civil_time</code> (daylight saving time where it is observed) or <code>local_solar_time</code> (UTC plus the longitude in degrees / 15, in hours). For daily values it says which local time a <code>local_</code> value of <code>day_boundary_convention</code> means.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>UTC</code> — <span class="egdesc">ERA5, whose valid times are in UTC.</span></p>
+</div>
+<div class="envar-eg">
+<p><code>local_standard_time</code> — <span class="egdesc">US EPA AQS hourly files, columns <code>Date Local</code> and <code>Time Local</code>.</span></p>
+</div>
+<div class="envar-eg">
+<p><code>local_solar_time</code> — <span class="egdesc">MODIS MOD11A1 <code>Day_view_time</code> and <code>Night_view_time</code>.</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 4 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>process_aqs.tz</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/process_aqs.Rd">amadeus man/process_aqs.Rd</a>, arguments</div>
+<div class="envar-cov-note">For hourly AQS data the argument `tz` selects local time or GMT. Missing: only for AQS, not stored in the result, and `local` is not said to be standard time.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “is set to midnight UTC of each date”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/process_geos.Rd">amadeus man/process_geos.Rd</a>, note</div>
+<div class="envar-cov-note">Daily values that `process_geos` aggregates from hourly GEOS-CF layers are stamped midnight UTC; the help pages of `process_merra2` and `process_goes` say the same. Missing: a sentence in a help page, not a field of the result.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Supporting time field. year, time_zone”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.3.2, p. 13</div>
+<div class="envar-cov-note">The report names `time_zone` as an example of a column tagged Temporal - Secondary, so the zone can be a column next to the time column. Missing: per row and by example only; no resource field for the zone and no vocabulary for its values.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “indicate the timezone, encoded as the hours and minutes offset from”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/universals/univtime.md">CDIF handbook, universals/univtime.md</a>, Calendar and clock</div>
+<div class="envar-cov-note">A CDIF time value in ISO 8601 form ends with its offset from UTC. Missing: per value and as an offset only; no property states the zone of a time column, and nothing covers local standard time or solar time.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “captured at 11 AM EDT/12 PM EST by the Landsat 8 satellite”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/mdc_2013_2022_lst_30m/mdc_2013_2022_avg_lst_30m/meta_json-ld_mdc_2013_2022_avg_lst_30m.json">gaiaCatalog JSON-LD record of mdc_2013_2022_avg_lst_30m</a>, description</div>
+<div class="envar-cov-note">The gaiaCatalog entry of a Landsat land surface temperature average gives the capture time with its zone (EDT, EST). Missing: free text in the description of one entry. The catalog schema has no field for the zone, and the datetime columns of gaiaDB (`exposure_start_datetime`) are timestamps without time zone.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The containers return values by date, and nothing says in which time zone the dates are. A code search over the degauss-org repositories found nothing on the time zone of the values. Closest: the daymet README on linking by date.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Daymet data on a specified date is linked to coordinate data”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Geomarker Methods</div>
+</div>
+</details>
+<div class="envar-block envar-constraints">
+<p class="envar-blocklabel">Constraints</p>
+<p>pattern <code>^(UTC|[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+|local_standard_time|local_civil_time|local_solar_time)$</code></p>
+</div>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>An hourly value stamped 14:00 is a different hour in UTC, in local standard time and in local time with daylight saving time, and <code>local_midnight</code> alone does not say whether the day follows daylight saving time.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://www.iana.org/time-zones">https://www.iana.org/time-zones</a>, <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</a>, <a href="https://aqs.epa.gov/aqsweb/airdata/FileFormats.html">https://aqs.epa.gov/aqsweb/airdata/FileFormats.html</a>, <a href="https://modis-land.gsfc.nasa.gov/pdf/MOD11_User_Guide_V61.pdf">https://modis-land.gsfc.nasa.gov/pdf/MOD11_User_Guide_V61.pdf</a></p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Sampling Interval (seconds)</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>temporal_sampling_interval_seconds</code> · range <a href="../../types/Integer/">Integer</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>A daily number can be built from 24 hourly readings or from 4 readings six hours apart. This says how far apart the readings were.</p>
+</div>
+<div class="envar-desc">
+<p>Time between the successive source values that <code>temporal_aggregation_method</code> summarises into one value: 3600 for a daily mean computed from hourly data, 21600 for a daily value built from four 6-hourly analyses. Equal to <code>temporal_aggregation_window_seconds</code> when each value comes from one source value. Leave out when the source values are not evenly spaced. How the source values were made (reanalysis, interpolation) is in <code>exposure_model_type</code>.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>3600</code> — <span class="egdesc">Daily mean computed from ERA5 hourly data.</span></p>
+</div>
+<div class="envar-eg">
+<p><code>86400</code> — <span class="egdesc">gaiaCatalog monthly PM2.5 per US county, computed from daily CDC predictions.</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 3 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “aggregate sub-daily layers to daily”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/process_geos.Rd">amadeus man/process_geos.Rd</a>, arguments</div>
+<div class="envar-cov-note">With `daily_agg = TRUE` `process_geos` turns the hourly GEOS-CF layers into daily values, and the help page says the layers are hourly; `process_merra2` and `process_goes` have the same argument. Missing: the result does not keep the step of the layers it was built from.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “as daily predictions a the county level and aggregated as monthly predictions for each county”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/us_2014_2019_monthly_pm25_by_county_cdc/meta_json-ld_us_2014_2019_monthly_pm25_by_county_cdc.json">gaiaCatalog JSON-LD record of us_2014_2019_monthly_pm25_by_county_cdc</a>, about, description</div>
+<div class="envar-cov-note">The gaiaCatalog entry of the monthly county PM2.5 table says the monthly values were aggregated from daily predictions. Missing: free text in the ETL description of one entry; neither gaiaCatalog nor gaiaDB has a field for the step of the source values.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “with either regular or irregular sampling period, or frequency of observation”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/universals/univtime.md">CDIF handbook, universals/univtime.md</a>, Recurring and periodic times</div>
+<div class="envar-cov-note">CDIF names the sampling period of a time series and records it with dcat:temporalResolution. Missing: it is the spacing of the described dataset; the spacing of the data a value was computed from needs a second description, of that source.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different granularity</span></div>
+<div class="envar-cov-note">Temporal resolution is a code of each resource. The step of the data a resource was computed from is the code of its parent resource, reached through the lineage link, and only when the parent is registered. Closest: the lineage section.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “A resource may have one parent resource or multiple parent resources.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.4.1, p. 14</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">The daymet container passes daily Daymet values on without summarising them over time, so the step of the source is one day; nothing says so. The narr README gives no time step.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Daymet weather variables include daily day length”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Background</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: implicit</span></div>
+<div class="envar-cov-note">Extreme heat days and wildfire smoke days are counts of days, so the data behind them are daily; nothing says so. Closest: the indicator list in §2.6.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Climate hazard indicators include:”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §2.6</div>
+</div>
+</details>
+<div class="envar-block envar-constraints">
+<p class="envar-blocklabel">Constraints</p>
+<p>· min <code>1</code></p>
+</div>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>A daily mean of 24 hourly values and a daily mean of 4 values six hours apart are both <code>daily</code> and can differ. The window divided by this interval gives the number of source values behind each value.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</a>, <a href="https://github.com/OHDSI/gaiaCatalog">https://github.com/OHDSI/gaiaCatalog</a></p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Months Covered</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>months_covered</code> · range <a href="../../types/MonthOfYear/">MonthOfYear</a> · cardinality * · multivalued</p>
+</div>
+<div class="envar-explain">
+<p>Some values only count part of the year, such as the summer. This lists the months that are counted, by number, so that it reads the same north and south of the equator.</p>
+</div>
+<div class="envar-desc">
+<p>Calendar months (1 to 12) that the values cover, when part of the year is left out by design: <code>[6, 7, 8]</code> for a June to August mean, <code>[11, 12, 1, 2, 3]</code> for a November to March season. Months and not season names, because summer is other months in the southern hemisphere. Leave out when the values cover all twelve months. <code>temporal_resolution</code> and <code>temporal_aggregation_window_seconds</code> still give the step between values: one warm-season mean per year is <code>annual</code> with <code>[5, 6, 7, 8, 9]</code>, a daily series kept only for the warm season is <code>daily</code> with the same list.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Example</p>
+<div class="envar-eg">
+<p><code>6</code> — <span class="egdesc">DeGAUSS greenspace EVI, a composite of images from 10 to 25 June 2018.</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 3 supporting, 3 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “collected via remote sensing between June 10 and June 25, 2018”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/greenspace/77faceef327081f09d09a02264bb13d77b66601d/README.md">DeGAUSS greenspace README.md (another container than the one of the heat example)</a>, Geomarker Methods</div>
+<div class="envar-cov-note">The README of the greenspace container (another container than daymet) gives the days of the year its EVI raster was composed from. Missing: free text of one container, as dates and not as a list of months; the output has no field for it.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>attr_template.attr_start_date</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaDB/2f918c8368f3a2891bbe288a2886ef4356e22ba9/sql/01_init_schema.sql">gaiaDB sql/01_init_schema.sql</a>, backbone.attr_template</div>
+<div class="envar-cov-note">Every value has its own time window (`attr_start_date`, `attr_end_date`), so a June to August value is stored with those dates. Missing: the months follow from the window, and a value pooled over the same months of several years has one window over all of them.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “cyclical time (summer, first quarter, mating season, new moon, pay day)”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/metadata/discovery.md">CDIF handbook, metadata/discovery.md</a>, Discovery metadata requirements, Temporal Coverage</div>
+<div class="envar-cov-note">The CDIF content model says temporal coverage has to account for cyclical time such as a season. Missing: a stated need only; the temporal coverage examples give dates or named eras, and no property lists months.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The temporal extent of a resource is one start date and one end date, and the temporal resolution codes named in the report have no season. Months left out inside the extent are not recorded. Closest: the temporal extent.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Temporal extent is the period covered by the resource and is recorded as a start date and”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.2.1, p. 8</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The `date` argument takes one date or one start and one end date. Months cannot be left out inside the range, so a warm-season extraction over several years is several calls, and nothing records the months. Closest: the `date` argument.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">field</span> <code>process_gridmet.date</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/process_gridmet.Rd">amadeus man/process_gridmet.Rd</a>, arguments</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The period over which extreme heat days and wildfire smoke days are counted is not given, so neither is a restriction to part of the year. Closest: the indicator list in §2.6.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Climate hazard indicators include:”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §2.6</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p>A June to August mean and an annual mean of the same variable are different exposures, and a series without the winter cannot support a whole-year analysis. The extraction window gives only the first and the last date.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://degauss.org/greenspace/">https://degauss.org/greenspace/</a></p>
+</div>
+</details>
+</div>
+</div>
+</div>
 <details class="envar-details">
 <summary>Full field reference — every slot, cardinality &amp; inheritance</summary>
 <table>
@@ -1239,6 +1470,27 @@
 <td>0..1 <br/> <a href="../../enums/CalendarEnum/">CalendarEnum</a></td>
 <td>Calendar of the time axis</td>
 </tr>
+<tr>
+<td><strong>Time Zone</strong></td>
+<td><code>time_zone</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
+<td>Time zone of the timestamps and date labels of the values</td>
+</tr>
+<tr>
+<td><strong>Sampling Interval (seconds)</strong></td>
+<td><code>temporal_sampling_interval_seconds</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../types/Integer/">Integer</a></td>
+<td>Time between the successive source values that <code>temporal_aggregation_method</code> ...</td>
+</tr>
+<tr>
+<td><strong>Months Covered</strong></td>
+<td><code>months_covered</code></td>
+<td>optional</td>
+<td>* <br/> <a href="../../types/MonthOfYear/">MonthOfYear</a></td>
+<td>Calendar months (1 to 12) that the values cover, when part of the year is lef...</td>
+</tr>
 </tbody>
 </table>
 </details>
@@ -1272,6 +1524,8 @@
       TemporalReference : extraction_window_end
 
       TemporalReference : extraction_window_start
+
+      TemporalReference : months_covered
 
       TemporalReference : temporal_aggregation_method
 
@@ -1311,6 +1565,10 @@
         click TemporalResolutionEnum href "../../enums/TemporalResolutionEnum/"
 
 
+
+      TemporalReference : temporal_sampling_interval_seconds
+
+      TemporalReference : time_zone
 
 </code></pre>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
@@ -1657,6 +1915,121 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CalendarEnum</span>
+<span class="w">  </span><span class="nt">time_zone</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">time_zone</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An hourly value stamped 14:00 is a different hour in UTC, in local</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">standard time and in local time with daylight saving time, and `local_midnight`</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">alone does not say whether the day follows daylight saving time.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'Says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">clock</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">times</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">dates</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">read</span><span class="nv"> </span><span class="s">on:</span><span class="nv"> </span><span class="s">world</span>
+<span class="w">          </span><span class="s">time</span><span class="nv"> </span><span class="s">(UTC),</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">named</span><span class="nv"> </span><span class="s">zone,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">clock</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">place.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Time</span><span class="nv"> </span><span class="s">zone</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">timestamps</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">labels</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values.</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">IANA</span>
+<span class="w">      </span><span class="s">time</span><span class="nv"> </span><span class="s">zone</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">zone</span><span class="nv"> </span><span class="s">(`UTC`,</span><span class="nv"> </span><span class="s">`America/Phoenix`),</span><span class="nv"> </span><span class="s">or</span>
+<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">offset</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">UTC</span><span class="nv"> </span><span class="s">written</span><span class="nv"> </span><span class="s">`+hh:mm`</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">`-hh:mm`.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">location</span><span class="nv"> </span><span class="s">is</span>
+<span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">zone:</span><span class="nv"> </span><span class="s">`local_standard_time`</span><span class="nv"> </span><span class="s">(no</span><span class="nv"> </span><span class="s">daylight</span><span class="nv"> </span><span class="s">saving</span><span class="nv"> </span><span class="s">time),</span><span class="nv"> </span><span class="s">`local_civil_time`</span>
+<span class="w">      </span><span class="s">(daylight</span><span class="nv"> </span><span class="s">saving</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">observed)</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">`local_solar_time`</span><span class="nv"> </span><span class="s">(UTC</span><span class="nv"> </span><span class="s">plus</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">longitude</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">degrees</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">15,</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">hours).</span><span class="nv"> </span><span class="s">For</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">local</span>
+<span class="w">      </span><span class="s">time</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">`local_`</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">`day_boundary_convention`</span><span class="nv"> </span><span class="s">means.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Time Zone</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UTC</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ERA5, whose valid times are in UTC.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local_standard_time</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">US EPA AQS hourly files, columns `Date Local` and `Time Local`.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local_solar_time</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MODIS MOD11A1 `Day_view_time` and `Night_view_time`.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.iana.org/time-zones</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://aqs.epa.gov/aqsweb/airdata/FileFormats.html</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://modis-land.gsfc.nasa.gov/pdf/MOD11_User_Guide_V61.pdf</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^(UTC|[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+|local_standard_time|local_civil_time|local_solar_time)$</span>
+<span class="w">  </span><span class="nt">temporal_sampling_interval_seconds</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temporal_sampling_interval_seconds</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A daily mean of 24 hourly values and a daily mean of 4 values six hours</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">apart are both `daily` and can differ. The window divided by this interval</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">gives the number of source values behind each value.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A daily number can be built from 24 hourly readings or from 4 readings</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">six hours apart. This says how far apart the readings were.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Time</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">successive</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">`temporal_aggregation_method`</span>
+<span class="w">      </span><span class="s">summarises</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">3600</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">mean</span><span class="nv"> </span><span class="s">computed</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">hourly</span><span class="nv"> </span><span class="s">data,</span>
+<span class="w">      </span><span class="s">21600</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">four</span><span class="nv"> </span><span class="s">6-hourly</span><span class="nv"> </span><span class="s">analyses.</span><span class="nv"> </span><span class="s">Equal</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">`temporal_aggregation_window_seconds`</span>
+<span class="w">      </span><span class="s">when</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">comes</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">value.</span><span class="nv"> </span><span class="s">Leave</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">values</span>
+<span class="w">      </span><span class="s">are</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">evenly</span><span class="nv"> </span><span class="s">spaced.</span><span class="nv"> </span><span class="s">How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">made</span><span class="nv"> </span><span class="s">(reanalysis,</span><span class="nv"> </span><span class="s">interpolation)</span>
+<span class="w">      </span><span class="s">is</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`exposure_model_type`.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sampling Interval (seconds)</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'3600'</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Daily mean computed from ERA5 hourly data.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'86400'</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gaiaCatalog monthly PM2.5 per US county, computed from daily CDC</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">predictions.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/OHDSI/gaiaCatalog</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
+<span class="w">    </span><span class="nt">minimum_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">months_covered</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">months_covered</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A June to August mean and an annual mean of the same variable are different</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">exposures, and a series without the winter cannot support a whole-year analysis.</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">The extraction window gives only the first and the last date.</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Some values only count part of the year, such as the summer. This lists</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the months that are counted, by number, so that it reads the same north</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">and south of the equator.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Calendar</span><span class="nv"> </span><span class="s">months</span><span class="nv"> </span><span class="s">(1</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">12)</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">cover,</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">year</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">left</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">design:</span><span class="nv"> </span><span class="s">`[6,</span><span class="nv"> </span><span class="s">7,</span><span class="nv"> </span><span class="s">8]`</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">June</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">August</span><span class="nv"> </span><span class="s">mean,</span><span class="nv"> </span><span class="s">`[11,</span><span class="nv"> </span><span class="s">12,</span>
+<span class="w">      </span><span class="s">1,</span><span class="nv"> </span><span class="s">2,</span><span class="nv"> </span><span class="s">3]`</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">November</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">March</span><span class="nv"> </span><span class="s">season.</span><span class="nv"> </span><span class="s">Months</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">season</span><span class="nv"> </span><span class="s">names,</span><span class="nv"> </span><span class="s">because</span>
+<span class="w">      </span><span class="s">summer</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">months</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">southern</span><span class="nv"> </span><span class="s">hemisphere.</span><span class="nv"> </span><span class="s">Leave</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span>
+<span class="w">      </span><span class="s">cover</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">twelve</span><span class="nv"> </span><span class="s">months.</span><span class="nv"> </span><span class="s">`temporal_resolution`</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">`temporal_aggregation_window_seconds`</span>
+<span class="w">      </span><span class="s">still</span><span class="nv"> </span><span class="s">give</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">step</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">values:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">warm-season</span><span class="nv"> </span><span class="s">mean</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`annual`</span>
+<span class="w">      </span><span class="s">with</span><span class="nv"> </span><span class="s">`[5,</span><span class="nv"> </span><span class="s">6,</span><span class="nv"> </span><span class="s">7,</span><span class="nv"> </span><span class="s">8,</span><span class="nv"> </span><span class="s">9]`,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">series</span><span class="nv"> </span><span class="s">kept</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">warm</span><span class="nv"> </span><span class="s">season</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`daily`</span>
+<span class="w">      </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">list.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Months Covered</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'6'</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeGAUSS greenspace EVI, a composite of images from 10 to 25 June</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">2018.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://degauss.org/greenspace/</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MonthOfYear</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 <h2 id="see-also">See Also</h2>

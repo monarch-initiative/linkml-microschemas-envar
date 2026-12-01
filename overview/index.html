@@ -1334,6 +1334,27 @@ name and value type in small print), then four columns:</p>
 <td><code>gregorian</code> — The default; used by ACAG PM2.5.<br><code>daymet_365</code> — Daymet — fixed 365-day year; keeps Feb 29, drops Dec 31 in leap years.</td>
 <td>🟨 Recommended</td>
 </tr>
+<tr>
+<td><strong>Time Zone</strong><br><small><code>time_zone</code> · text</small></td>
+<td>Time zone of the timestamps and date labels of the values. An IANA time zone name when all values are in one zone (<code>UTC</code>, <code>America/Phoenix</code>), or a fixed offset from UTC written <code>+hh:mm</code> or <code>-hh:mm</code>. When each location is in its own zone: <code>local_standard_time</code> (no daylight saving time), <code>local_civil_time</code> (daylight saving time where it is observed) or <code>local_solar_time</code> (UTC plus the longitude in degrees / 15, in hours). For daily values it says which local time a <code>local_</code> value of <code>day_boundary_convention</code> means.<br>💡 <em>Says which clock the times and dates in the data are read on: world time (UTC), one named zone, or the local clock of each place.</em><br>↗ <a href="https://www.iana.org/time-zones">iana.org</a> · <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">ERA5</a> · <a href="https://aqs.epa.gov/aqsweb/airdata/FileFormats.html">aqs.epa.gov</a> · <a href="https://modis-land.gsfc.nasa.gov/pdf/MOD11_User_Guide_V61.pdf">modis-land.gsfc.nasa.gov</a></td>
+<td>An hourly value stamped 14:00 is a different hour in UTC, in local standard time and in local time with daylight saving time, and <code>local_midnight</code> alone does not say whether the day follows daylight saving time.</td>
+<td><code>UTC</code> — ERA5, whose valid times are in UTC.<br><code>local_standard_time</code> — US EPA AQS hourly files, columns <code>Date Local</code> and <code>Time Local</code>.<br><code>local_solar_time</code> — MODIS MOD11A1 <code>Day_view_time</code> and <code>Night_view_time</code>.</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Sampling Interval (seconds)</strong><br><small><code>temporal_sampling_interval_seconds</code> · whole number</small></td>
+<td>Time between the successive source values that <code>temporal_aggregation_method</code> summarises into one value: 3600 for a daily mean computed from hourly data, 21600 for a daily value built from four 6-hourly analyses. Equal to <code>temporal_aggregation_window_seconds</code> when each value comes from one source value. Leave out when the source values are not evenly spaced. How the source values were made (reanalysis, interpolation) is in <code>exposure_model_type</code>.<br>💡 <em>A daily number can be built from 24 hourly readings or from 4 readings six hours apart. This says how far apart the readings were.</em><br>↗ <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">ERA5</a> · <a href="https://github.com/OHDSI/gaiaCatalog">github.com</a></td>
+<td>A daily mean of 24 hourly values and a daily mean of 4 values six hours apart are both <code>daily</code> and can differ. The window divided by this interval gives the number of source values behind each value.</td>
+<td><code>3600</code> — Daily mean computed from ERA5 hourly data.<br><code>86400</code> — gaiaCatalog monthly PM2.5 per US county, computed from daily CDC predictions.</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Months Covered</strong><br><small><code>months_covered</code> · list of MonthOfYear</small></td>
+<td>Calendar months (1 to 12) that the values cover, when part of the year is left out by design: <code>[6, 7, 8]</code> for a June to August mean, <code>[11, 12, 1, 2, 3]</code> for a November to March season. Months and not season names, because summer is other months in the southern hemisphere. Leave out when the values cover all twelve months. <code>temporal_resolution</code> and <code>temporal_aggregation_window_seconds</code> still give the step between values: one warm-season mean per year is <code>annual</code> with <code>[5, 6, 7, 8, 9]</code>, a daily series kept only for the warm season is <code>daily</code> with the same list.<br>💡 <em>Some values only count part of the year, such as the summer. This lists the months that are counted, by number, so that it reads the same north and south of the equator.</em><br>↗ <a href="https://degauss.org/greenspace/">DeGAUSS</a></td>
+<td>A June to August mean and an annual mean of the same variable are different exposures, and a series without the winter cannot support a whole-year analysis. The extraction window gives only the first and the last date.</td>
+<td><code>6</code> — DeGAUSS greenspace EVI, a composite of images from 10 to 25 June 2018.</td>
+<td>⬜ Optional</td>
+</tr>
 </tbody>
 </table>
 <h3 id="temporal-resolution">Temporal Resolution<a class="headerlink" href="#temporal-resolution" title="Permanent link">¶</a></h3>
