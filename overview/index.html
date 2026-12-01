@@ -1251,7 +1251,7 @@ name and value type in small print), then four columns:</p>
 <h2 id="temporal-reference">🕒 Temporal Reference<a class="headerlink" href="#temporal-reference" title="Permanent link">¶</a></h2>
 <p><strong>When the value applies — temporal grain, aggregation, day boundaries, and calendar.</strong></p>
 <p>Temporal reference slots: resolution, aggregation method, day-boundary convention, coverage, calendar. Covers §4 of envar-heat-scenario-requirements.md. (Lag alignment was relocated to envar_linkage — it attaches a value to a clinical event, a join concern, not an intrinsic temporal property.)</p>
-<p>Temporal provenance of an environmental exposure value: native temporal grain, aggregation rule, day-boundary convention, coverage of the source product, the extraction window the run actually pulled, and calendar. One per record.</p>
+<p>Temporal provenance of an environmental exposure value: temporal grain of the values and of the source product, aggregation rule, day-boundary convention, coverage of the source product, the extraction window the run actually pulled, and calendar. One per record.</p>
 <p><strong>Standards &amp; references:</strong> <a href="https://cfconventions.org/">CF Conventions</a> · <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a></p>
 <table>
 <thead>
@@ -1266,7 +1266,7 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>Temporal Resolution</strong><br><small><code>temporal_resolution</code> · <a href="#temporal-resolution">Temporal Resolution</a> value</small></td>
-<td>Native temporal grain of the values.<br>💡 <em>How often does this dataset produce a number — one per hour, one per day, one per year? A daily temperature and a yearly average temperature are very different things, so you need to know which kind of value you are looking at before comparing anything.</em><br>↗ <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#time-coordinate">CF Conventions</a></td>
+<td>Temporal grain of the values in the record. The grain of the source product is <code>native_temporal_resolution</code>.<br>💡 <em>How often does this dataset produce a number — one per hour, one per day, one per year? A daily temperature and a yearly average temperature are very different things, so you need to know which kind of value you are looking at before comparing anything.</em><br>↗ <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#time-coordinate">CF Conventions</a></td>
 <td>A daily value and an annual value of the same variable are different exposures with different health associations; without the native grain an analyst cannot tell whether a series supports an acute (day-level) analysis or only a chronic one, and silent resampling between products goes undetected.</td>
 <td><code>daily</code> — Daymet Tmax — one value per day.<br><code>annual</code> — ACAG satellite PM2.5 — one value per year.</td>
 <td>🟥 Core<br><em>(required)</em></td>
@@ -1349,6 +1349,20 @@ name and value type in small print), then four columns:</p>
 <td>⬜ Optional</td>
 </tr>
 <tr>
+<td><strong>Native Temporal Resolution</strong><br><small><code>native_temporal_resolution</code> · <a href="#temporal-resolution">Temporal Resolution</a> value</small></td>
+<td>Temporal grain of the source product as published, before any step of the pipeline: <code>hourly</code> for ERA5 hourly data, <code>daily</code> for Daymet. When it is finer than <code>temporal_resolution</code>, the pipeline computed the values in the record, and when it is also finer than a day, the pipeline chose the day window in <code>day_boundary_convention</code>. When the two are equal, grain and day window are those of the product. Not the same as <code>temporal_sampling_interval_seconds</code> when the pipeline has more than one step: a weekly mean of daily maxima computed from hourly data is <code>hourly</code> here and 86400 there.<br>💡 <em>How often the original dataset has a number, before anyone summarised it. If the original is hourly and the delivered values are daily, the pipeline turned hours into days.</em><br>↗ <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">ERA5</a> · <a href="https://daymet.ornl.gov/">Daymet</a></td>
+<td><code>temporal_resolution: daily</code> on ERA5 hourly data and on ERA5 daily statistics looks the same. Only with the grain of the product is it visible whether the producer or the pipeline cut the days.</td>
+<td><code>hourly</code> — ERA5 hourly data on single levels, delivered as a daily maximum.<br><code>daily</code> — Daymet, delivered as daily values.</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Native Time Zone</strong><br><small><code>native_time_zone</code> · text</small></td>
+<td>Time zone of the timestamps of the source product as published, written as in <code>time_zone</code>: <code>UTC</code> for ERA5 hourly data. For a product finer than a day. Leave out for a daily or coarser product, whose day window is in <code>day_boundary_convention</code>. When it differs from <code>time_zone</code>, the pipeline converted the timestamps before it cut the days.<br>💡 <em>Which clock the original dataset used for its timestamps. If it is not the clock of the delivered values, somebody converted the times along the way.</em><br>↗ <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">ERA5</a> · <a href="https://aqs.epa.gov/aqsweb/airdata/FileFormats.html">aqs.epa.gov</a></td>
+<td><code>time_zone</code> gives the clock of the delivered values. That hourly UTC stamps were shifted by seven hours to get Phoenix days is visible only when the clock of the source is recorded too.</td>
+<td><code>UTC</code> — ERA5 hourly data, delivered as daily maxima per local day in Phoenix (<code>time_zone: America/Phoenix</code>).<br><code>local_standard_time</code> — US EPA AQS hourly files read by <code>Date Local</code> and <code>Time Local</code>.</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
 <td><strong>Months Covered</strong><br><small><code>months_covered</code> · list of MonthOfYear</small></td>
 <td>Calendar months (1 to 12) that the values cover, when part of the year is left out by design: <code>[6, 7, 8]</code> for a June to August mean, <code>[11, 12, 1, 2, 3]</code> for a November to March season. Months and not season names, because summer is other months in the southern hemisphere. Leave out when the values cover all twelve months. <code>temporal_resolution</code> and <code>temporal_aggregation_window_seconds</code> still give the step between values: one warm-season mean per year is <code>annual</code> with <code>[5, 6, 7, 8, 9]</code>, a daily series kept only for the warm season is <code>daily</code> with the same list.<br>💡 <em>Some values only count part of the year, such as the summer. This lists the months that are counted, by number, so that it reads the same north and south of the equator.</em><br>↗ <a href="https://degauss.org/greenspace/">DeGAUSS</a></td>
 <td>A June to August mean and an annual mean of the same variable are different exposures, and a series without the winter cannot support a whole-year analysis. The extraction window gives only the first and the last date.</td>
@@ -1358,7 +1372,7 @@ name and value type in small print), then four columns:</p>
 </tbody>
 </table>
 <h3 id="temporal-resolution">Temporal Resolution<a class="headerlink" href="#temporal-resolution" title="Permanent link">¶</a></h3>
-<p>Native temporal grain of the source product.</p>
+<p>A temporal grain, as the time between two successive values.</p>
 <table>
 <thead>
 <tr>

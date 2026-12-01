@@ -705,7 +705,7 @@
 
 
 <h1 id="slot-temporal-resolution-temporal_resolution">Slot: Temporal Resolution (temporal_resolution)</h1>
-<p><em>Native temporal grain of the values.</em></p>
+<p><em>Temporal grain of the values in the record. The grain of the source product is <code>native_temporal_resolution</code>.</em></p>
 <p><strong>Tier:</strong> <code>core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>A daily value and an annual value of the same variable are different exposures with different health associations; without the native grain an analyst cannot tell whether a series supports an acute (day-level) analysis or only a chronic one, and silent resampling between products goes undetected.</p>
@@ -726,7 +726,7 @@
 <tbody>
 <tr>
 <td><a href="../../classes/TemporalReference/">TemporalReference</a></td>
-<td>Temporal provenance of an environmental exposure value: native temporal grain...</td>
+<td>Temporal provenance of an environmental exposure value: temporal grain of the...</td>
 <td>yes</td>
 </tr>
 </tbody>
@@ -852,7 +852,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one per year? A daily temperature and a yearly average temperature are very</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">different things, so you need to know which kind of value you are looking at</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">before comparing anything.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Native temporal grain of the values.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal grain of the values in the record. The grain of the source product</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is `native_temporal_resolution`.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal Resolution</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">daily</span>

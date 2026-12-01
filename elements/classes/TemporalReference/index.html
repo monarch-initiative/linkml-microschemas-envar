@@ -323,9 +323,9 @@
 <p class="envar-eyebrow">EnVar microschema · class</p>
 <h1 id="temporal-reference">Temporal Reference</h1>
 <p><span class="envar-classname">TemporalReference</span></p>
-<p class="envar-lead">Temporal provenance of an environmental exposure value: native temporal grain, aggregation rule, day-boundary convention, coverage of the source product, the extraction window the run actually pulled, and calendar. One per record.</p>
+<p class="envar-lead">Temporal provenance of an environmental exposure value: temporal grain of the values and of the source product, aggregation rule, day-boundary convention, coverage of the source product, the extraction window the run actually pulled, and calendar. One per record.</p>
 <div class="envar-meta">
-<p><span class="envar-metachip">13 fields</span>
+<p><span class="envar-metachip">15 fields</span>
 <span class="envar-metachip">3 core</span></p>
 <p><span class="envar-metachip">URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/class/TemporalReference">envar:class/TemporalReference</a></span></p>
 </div>
@@ -359,7 +359,7 @@
 <p>How often does this dataset produce a number — one per hour, one per day, one per year? A daily temperature and a yearly average temperature are very different things, so you need to know which kind of value you are looking at before comparing anything.</p>
 </div>
 <div class="envar-desc">
-<p>Native temporal grain of the values.</p>
+<p>Temporal grain of the values in the record. The grain of the source product is <code>native_temporal_resolution</code>.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Examples</p>
@@ -1160,7 +1160,7 @@
 <div class="envar-grouphead">
 <span class="envar-groupname">Optional</span>
 <span class="envar-groupnote">Include when available</span>
-<span class="envar-groupcount">3 fields</span>
+<span class="envar-groupcount">5 fields</span>
 </div>
 <div class="envar-cards">
 <div class="envar-card optional">
@@ -1317,6 +1317,157 @@
 </details>
 </div>
 <div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Native Temporal Resolution</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>native_temporal_resolution</code> · range <a href="../../enums/TemporalResolutionEnum/">TemporalResolutionEnum</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>How often the original dataset has a number, before anyone summarised it. If the original is hourly and the delivered values are daily, the pipeline turned hours into days.</p>
+</div>
+<div class="envar-desc">
+<p>Temporal grain of the source product as published, before any step of the pipeline: <code>hourly</code> for ERA5 hourly data, <code>daily</code> for Daymet. When it is finer than <code>temporal_resolution</code>, the pipeline computed the values in the record, and when it is also finer than a day, the pipeline chose the day window in <code>day_boundary_convention</code>. When the two are equal, grain and day window are those of the product. Not the same as <code>temporal_sampling_interval_seconds</code> when the pipeline has more than one step: a weekly mean of daily maxima computed from hourly data is <code>hourly</code> here and 86400 there.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>hourly</code> — <span class="egdesc">ERA5 hourly data on single levels, delivered as a daily maximum.</span></p>
+</div>
+<div class="envar-eg">
+<p><code>daily</code> — <span class="egdesc">Daymet, delivered as daily values.</span></p>
+</div>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Allowed values</p>
+<div class="envar-values">
+<span class="envar-value" title="Instantaneous snapshot at a timestamp."><code>instantaneous</code> <span class="vdesc">Instantaneous snapshot at a timestamp</span></span>
+<span class="envar-value" title="One value per hour."><code>hourly</code> <span class="vdesc">One value per hour</span></span>
+<span class="envar-value" title="One value per 3-hour window (NARR sub-daily)."><code>three_hourly</code> <span class="vdesc">One value per 3-hour window (NARR sub-daily)</span></span>
+<span class="envar-value" title="One value per day."><code>daily</code> <span class="vdesc">One value per day</span></span>
+<span class="envar-value" title="One value per calendar month."><code>monthly</code> <span class="vdesc">One value per calendar month</span></span>
+<span class="envar-value" title="One value per season (3-month window)."><code>seasonal</code> <span class="vdesc">One value per season (3-month window)</span></span>
+<span class="envar-value" title="One value per year."><code>annual</code> <span class="vdesc">One value per year</span></span>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 5 supporting, 1 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “preserves the original hourly output”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/process_geos.Rd">amadeus man/process_geos.Rd</a>, arguments</div>
+<div class="envar-cov-note">The help page says the GEOS-CF layers are hourly before `daily_agg` turns them into daily values, and `process_aqs` has an argument for daily or hourly files. Missing: a daily result does not keep the grain of the layers it was built from.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “A resource may have one parent resource or multiple parent resources.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.4.1, p. 14</div>
+<div class="envar-cov-note">Temporal resolution is a code of every resource, and a derived resource links to its parent resources, so the grain of the product is the code of the parent. Missing: only when the parent is registered as a resource; the derived resource does not state it.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “dcat:temporalResolution for the temporal precision or spacing of items within a dataset.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/universals/univtime.md">CDIF handbook, universals/univtime.md</a>, Time (intro)</div>
+<div class="envar-cov-note">A CDIF description of the source product gives its grain. Missing: the description of a dataset computed from it has no property for the grain of its source.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “as daily predictions a the county level and aggregated as monthly predictions for each county”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/us_2014_2019_monthly_pm25_by_county_cdc/meta_json-ld_us_2014_2019_monthly_pm25_by_county_cdc.json">gaiaCatalog JSON-LD record of us_2014_2019_monthly_pm25_by_county_cdc</a>, about, description</div>
+<div class="envar-cov-note">The gaiaCatalog entry of the monthly county PM2.5 table says the source predictions are daily. Missing: free text in the ETL description of one entry; neither gaiaCatalog nor gaiaDB has a field for the grain of the source.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “Daymet weather variables include daily day length”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Background</div>
+<div class="envar-cov-note">The README of the daymet container says the Daymet variables are daily. Missing: a sentence in a README; the output file and its metadata do not state the grain of the product, and the narr README gives none.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">CHEL</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">As for `temporal_resolution`: no time grain is stated for the indicators or for the data behind them. Closest: each release is tied to a set of source data vintages.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Each release corresponds to a specific set of source data vintages and reference geometries.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/cladteam/CHEL/4dd219e256ba664a9151d4d8d7aefac65ef2ce28/Documentation.md">CHEL Documentation.md</a>, §5.1</div>
+</div>
+</details>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p><code>temporal_resolution: daily</code> on ERA5 hourly data and on ERA5 daily statistics looks the same. Only with the grain of the product is it visible whether the producer or the pipeline cut the days.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</a>, <a href="https://daymet.ornl.gov/">https://daymet.ornl.gov/</a></p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
+<div class="envar-cardhead"><span class="envar-cardtitle">Native Time Zone</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
+<div class="envar-cardmeta">
+<p><code>native_time_zone</code> · range <a href="../../types/String/">String</a> · cardinality 0..1</p>
+</div>
+<div class="envar-explain">
+<p>Which clock the original dataset used for its timestamps. If it is not the clock of the delivered values, somebody converted the times along the way.</p>
+</div>
+<div class="envar-desc">
+<p>Time zone of the timestamps of the source product as published, written as in <code>time_zone</code>: <code>UTC</code> for ERA5 hourly data. For a product finer than a day. Leave out for a daily or coarser product, whose day window is in <code>day_boundary_convention</code>. When it differs from <code>time_zone</code>, the pipeline converted the timestamps before it cut the days.</p>
+</div>
+<div class="envar-block">
+<p class="envar-blocklabel">Examples</p>
+<div class="envar-eg">
+<p><code>UTC</code> — <span class="egdesc">ERA5 hourly data, delivered as daily maxima per local day in Phoenix (<code>time_zone: America/Phoenix</code>).</span></p>
+</div>
+<div class="envar-eg">
+<p><code>local_standard_time</code> — <span class="egdesc">US EPA AQS hourly files read by <code>Date Local</code> and <code>Time Local</code>.</span></p>
+</div>
+</div>
+<details class="envar-cov-details">
+<summary>Evidence: 3 supporting, 2 not supporting</summary>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">schema, partial match</span></div>
+<div class="envar-cov-row"><span class="k">field</span> <code>process_aqs.tz</code></div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/NIEHS/amadeus/a620aca6a9237c4be245bf2788fd617e0c645ec0/man/process_aqs.Rd">amadeus man/process_aqs.Rd</a>, arguments</div>
+<div class="envar-cov-note">The hourly AQS files have a local and a GMT time, and the argument `tz` says which of the two clocks of the source is read. Missing: only for AQS, and not stored in the result.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">OMOP / GAIA</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “captured at 11 AM EDT/12 PM EST by the Landsat 8 satellite”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/mdc_2013_2022_lst_30m/mdc_2013_2022_avg_lst_30m/meta_json-ld_mdc_2013_2022_avg_lst_30m.json">gaiaCatalog JSON-LD record of mdc_2013_2022_avg_lst_30m</a>, description</div>
+<div class="envar-cov-note">The gaiaCatalog entry of a Landsat land surface temperature average gives the capture time of the source images with its zone (EDT, EST). Missing: free text in the description of one entry; the catalog schema has no field for the zone.</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">CODATA Essential Variables / DDI-CDI</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “indicate the timezone, encoded as the hours and minutes offset from”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/cdifbook/9d07d0568ecf3a094b54b831489e2c669b24624e/universals/univtime.md">CDIF handbook, universals/univtime.md</a>, Calendar and clock</div>
+<div class="envar-cov-note">In a CDIF description of the source product each ISO 8601 time value ends with its offset from UTC. Missing: per value and as an offset only; the description of a dataset computed from it has no property for the clock of its source.</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: different granularity</span></div>
+<div class="envar-cov-note">The zone can be a column of a resource, next to its time column. The zone of the product a resource was computed from is then a column of the parent resource, reached through the lineage link, and only when the parent is registered. Closest: the lineage section.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “A resource may have one parent resource or multiple parent resources.”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.4.1, p. 14</div>
+</div>
+<div class="envar-cov st-absent">
+<div class="envar-cov-head"><span class="envar-cov-std">DeGAUSS</span><span class="envar-cov-status st-absent">unverified</span><span class="envar-cov-extent">should record it, does not: not recorded</span></div>
+<div class="envar-cov-note">The narr container returns values by date from NARR, a reanalysis finer than a day, and nothing says in which time zone the NARR timestamps are. A code search over the degauss-org repositories found nothing on time zones. Closest: the daymet README on linking by date.</div>
+<div class="envar-cov-row"><span class="k">closest</span> </div>
+<div class="envar-cov-row"><span class="k">quote</span> “Daymet data on a specified date is linked to coordinate data”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://raw.githubusercontent.com/degauss-org/daymet/959eb094c3fae632686a6ce8d98053fc879638d8/README.md">DeGAUSS daymet README.md</a>, Geomarker Methods</div>
+</div>
+</details>
+<div class="envar-block envar-constraints">
+<p class="envar-blocklabel">Constraints</p>
+<p>pattern <code>^(UTC|[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+|local_standard_time|local_civil_time|local_solar_time)$</code></p>
+</div>
+<details class="envar-why">
+<summary>Why it matters &amp; mappings</summary>
+<div class="envar-whyblock">
+<p><code>time_zone</code> gives the clock of the delivered values. That hourly UTC stamps were shifted by seven hours to get Phoenix days is visible only when the clock of the source is recorded too.</p>
+</div>
+<div class="envar-whyblock">
+<p><strong>See also:</strong> <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</a>, <a href="https://aqs.epa.gov/aqsweb/airdata/FileFormats.html">https://aqs.epa.gov/aqsweb/airdata/FileFormats.html</a></p>
+</div>
+</details>
+</div>
+<div class="envar-card optional">
 <div class="envar-cardhead"><span class="envar-cardtitle">Months Covered</span><span class="envar-cardbadges"><span class="envar-tierbadge optional">optional</span></span></div>
 <div class="envar-cardmeta">
 <p><code>months_covered</code> · range <a href="../../types/MonthOfYear/">MonthOfYear</a> · cardinality * · multivalued</p>
@@ -1405,7 +1556,7 @@
 <td><code>temporal_resolution</code></td>
 <td>core</td>
 <td>1 <br/> <a href="../../enums/TemporalResolutionEnum/">TemporalResolutionEnum</a></td>
-<td>Native temporal grain of the values</td>
+<td>Temporal grain of the values in the record</td>
 </tr>
 <tr>
 <td><strong>Temporal Aggregation Method</strong></td>
@@ -1485,6 +1636,20 @@
 <td>Time between the successive source values that <code>temporal_aggregation_method</code> ...</td>
 </tr>
 <tr>
+<td><strong>Native Temporal Resolution</strong></td>
+<td><code>native_temporal_resolution</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../enums/TemporalResolutionEnum/">TemporalResolutionEnum</a></td>
+<td>Temporal grain of the source product as published, before any step of the pip...</td>
+</tr>
+<tr>
+<td><strong>Native Time Zone</strong></td>
+<td><code>native_time_zone</code></td>
+<td>optional</td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
+<td>Time zone of the timestamps of the source product as published, written as in...</td>
+</tr>
+<tr>
 <td><strong>Months Covered</strong></td>
 <td><code>months_covered</code></td>
 <td>optional</td>
@@ -1526,6 +1691,19 @@
       TemporalReference : extraction_window_start
 
       TemporalReference : months_covered
+
+      TemporalReference : native_temporal_resolution
+
+
+
+
+
+        TemporalReference --&gt; "0..1" TemporalResolutionEnum : native_temporal_resolution
+        click TemporalResolutionEnum href "../../enums/TemporalResolutionEnum/"
+
+
+
+      TemporalReference : native_time_zone
 
       TemporalReference : temporal_aggregation_method
 
@@ -1576,9 +1754,10 @@
 <span class="w">  </span><span class="nt">domain_of_use</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">domain_of_use</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">environmental_exposure</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Temporal</span><span class="nv"> </span><span class="s">provenance</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">environmental</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">native</span><span class="nv"> </span><span class="s">temporal</span>
-<span class="w">  </span><span class="s">grain,</span><span class="nv"> </span><span class="s">aggregation</span><span class="nv"> </span><span class="s">rule,</span><span class="nv"> </span><span class="s">day-boundary</span><span class="nv"> </span><span class="s">convention,</span><span class="nv"> </span><span class="s">coverage</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">product,</span>
-<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">extraction</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">actually</span><span class="nv"> </span><span class="s">pulled,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">calendar.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">record.'</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Temporal</span><span class="nv"> </span><span class="s">provenance</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">environmental</span><span class="nv"> </span><span class="s">exposure</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">temporal</span><span class="nv"> </span><span class="s">grain</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">product,</span><span class="nv"> </span><span class="s">aggregation</span><span class="nv"> </span><span class="s">rule,</span><span class="nv"> </span><span class="s">day-boundary</span><span class="nv"> </span><span class="s">convention,</span>
+<span class="w">  </span><span class="s">coverage</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">product,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">extraction</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">actually</span><span class="nv"> </span><span class="s">pulled,</span><span class="nv"> </span><span class="s">and</span>
+<span class="w">  </span><span class="s">calendar.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">record.'</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal Reference</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="nt">see_also</span><span class="p">:</span>
@@ -1614,7 +1793,8 @@
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">day, one per year? A daily temperature and a yearly average temperature</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">are very different things, so you need to know which kind of value you are</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">looking at before comparing anything.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Native temporal grain of the values.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal grain of the values in the record. The grain of the source</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">product is `native_temporal_resolution`.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal Resolution</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">daily</span>
@@ -1993,6 +2173,81 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
 <span class="w">    </span><span class="nt">minimum_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">native_temporal_resolution</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">native_temporal_resolution</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'`temporal_resolution:</span><span class="nv"> </span><span class="s">daily`</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">ERA5</span><span class="nv"> </span><span class="s">hourly</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">ERA5</span><span class="nv"> </span><span class="s">daily</span>
+<span class="w">          </span><span class="s">statistics</span><span class="nv"> </span><span class="s">looks</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same.</span><span class="nv"> </span><span class="s">Only</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">grain</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">visible</span>
+<span class="w">          </span><span class="s">whether</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">producer</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pipeline</span><span class="nv"> </span><span class="s">cut</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">days.'</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">How often the original dataset has a number, before anyone summarised</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">it. If the original is hourly and the delivered values are daily, the pipeline</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">turned hours into days.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Temporal</span><span class="nv"> </span><span class="s">grain</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">published,</span><span class="nv"> </span><span class="s">before</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">step</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pipeline:</span><span class="nv"> </span><span class="s">`hourly`</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">ERA5</span><span class="nv"> </span><span class="s">hourly</span><span class="nv"> </span><span class="s">data,</span><span class="nv"> </span><span class="s">`daily`</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Daymet.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">it</span>
+<span class="w">      </span><span class="s">is</span><span class="nv"> </span><span class="s">finer</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">`temporal_resolution`,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pipeline</span><span class="nv"> </span><span class="s">computed</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">record,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">also</span><span class="nv"> </span><span class="s">finer</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">day,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pipeline</span><span class="nv"> </span><span class="s">chose</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">window</span>
+<span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">`day_boundary_convention`.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">equal,</span><span class="nv"> </span><span class="s">grain</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">are</span>
+<span class="w">      </span><span class="s">those</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">product.</span><span class="nv"> </span><span class="s">Not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">`temporal_sampling_interval_seconds`</span><span class="nv"> </span><span class="s">when</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">pipeline</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">step:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">weekly</span><span class="nv"> </span><span class="s">mean</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">maxima</span><span class="nv"> </span><span class="s">computed</span>
+<span class="w">      </span><span class="s">from</span><span class="nv"> </span><span class="s">hourly</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`hourly`</span><span class="nv"> </span><span class="s">here</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">86400</span><span class="nv"> </span><span class="s">there.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Native Temporal Resolution</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hourly</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ERA5 hourly data on single levels, delivered as a daily maximum.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">daily</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Daymet, delivered as daily values.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://daymet.ornl.gov/</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalResolutionEnum</span>
+<span class="w">  </span><span class="nt">native_time_zone</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">native_time_zone</span>
+<span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">tier</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tier</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">optional</span>
+<span class="w">      </span><span class="nt">justification</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">justification</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'`time_zone`</span><span class="nv"> </span><span class="s">gives</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">clock</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">delivered</span><span class="nv"> </span><span class="s">values.</span><span class="nv"> </span><span class="s">That</span><span class="nv"> </span><span class="s">hourly</span><span class="nv"> </span><span class="s">UTC</span>
+<span class="w">          </span><span class="s">stamps</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">shifted</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">seven</span><span class="nv"> </span><span class="s">hours</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">get</span><span class="nv"> </span><span class="s">Phoenix</span><span class="nv"> </span><span class="s">days</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">visible</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">when</span>
+<span class="w">          </span><span class="s">the</span><span class="nv"> </span><span class="s">clock</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">recorded</span><span class="nv"> </span><span class="s">too.'</span>
+<span class="w">      </span><span class="nt">explanation</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Which clock the original dataset used for its timestamps. If it is</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">not the clock of the delivered values, somebody converted the times along</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">the way.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Time</span><span class="nv"> </span><span class="s">zone</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">timestamps</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">published,</span>
+<span class="w">      </span><span class="s">written</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`time_zone`:</span><span class="nv"> </span><span class="s">`UTC`</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">ERA5</span><span class="nv"> </span><span class="s">hourly</span><span class="nv"> </span><span class="s">data.</span><span class="nv"> </span><span class="s">For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">product</span><span class="nv"> </span><span class="s">finer</span><span class="nv"> </span><span class="s">than</span>
+<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">day.</span><span class="nv"> </span><span class="s">Leave</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">coarser</span><span class="nv"> </span><span class="s">product,</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`day_boundary_convention`.</span>
+<span class="w">      </span><span class="s">When</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">differs</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">`time_zone`,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pipeline</span><span class="nv"> </span><span class="s">converted</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">timestamps</span><span class="nv"> </span><span class="s">before</span>
+<span class="w">      </span><span class="s">it</span><span class="nv"> </span><span class="s">cut</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">days.'</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Native Time Zone</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UTC</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'ERA5</span><span class="nv"> </span><span class="s">hourly</span><span class="nv"> </span><span class="s">data,</span><span class="nv"> </span><span class="s">delivered</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">maxima</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">Phoenix</span>
+<span class="w">        </span><span class="s">(`time_zone:</span><span class="nv"> </span><span class="s">America/Phoenix`).'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local_standard_time</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">US EPA AQS hourly files read by `Date Local` and `Time Local`.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://aqs.epa.gov/aqsweb/airdata/FileFormats.html</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TemporalReference</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^(UTC|[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+|local_standard_time|local_civil_time|local_solar_time)$</span>
 <span class="w">  </span><span class="nt">months_covered</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">months_covered</span>
 <span class="w">    </span><span class="nt">annotations</span><span class="p">:</span>
