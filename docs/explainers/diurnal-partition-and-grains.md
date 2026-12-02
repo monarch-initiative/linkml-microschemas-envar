@@ -1,6 +1,6 @@
 # Parts of the day and new time grains
 
-Issue [#44](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/44).
+Issue [#44](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/44), PR [#123](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/123).
 
 Explainer for the change that closes this issue. `temporal_resolution` gets eleven more grains, and three new slots on `TemporalReference` say when the values cover only part of the day.
 
