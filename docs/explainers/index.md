@@ -20,5 +20,6 @@ Plain-language explainers of schema changes and decisions, each with a worked ex
 | [Months covered](months-covered.md) | `months_covered` | [#28](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/28) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) |
 | [Exposure concepts](concept-mappings.md) | `concept_mappings` | [#77](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/77) | [#119](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/119) |
 | [Grain and clock of the source product](source-clock.md) | `native_temporal_resolution`, `native_time_zone` | [#107](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/107) | [#120](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/120) |
+| [Processing level of the delivered table](processing-level.md) | `resource_processing_level`, `resource_processing_level_code`, `extraction_method` | [#48](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/48) |  |
 
 The slots link back to their explainer in `see_also`.

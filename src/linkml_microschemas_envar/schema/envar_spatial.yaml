@@ -386,7 +386,9 @@ slots:
     description: >-
       How the source values were reduced to one value per
       `target_geography_type` unit. Default for DeGAUSS daymet / narr is
-      `inverse_distance_weighted_4_nearest_cells`.
+      `inverse_distance_weighted_4_nearest_cells`. Where records were only
+      indexed to the unit and no value changed, it is
+      `containing_unit_assignment`.
     examples:
     - value: inverse_distance_weighted_4_nearest_cells
       description: DeGAUSS default for point extraction (Daymet Tmax scenario)
@@ -394,6 +396,7 @@ slots:
       description: polygon aggregation (ACAG PM2.5 tract scenario)
     see_also:
     - https://degauss.org/
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
 
     annotations:
       tier: core
@@ -701,6 +704,17 @@ enums:
           `population_weighted_area_to_residence`.
       point_station_lookup:
         description: Direct lookup at a point station observation.
+      containing_unit_assignment:
+        description: >-
+          Each source record gets the identifier of the target unit (grid
+          cell or polygon) that contains it, e.g. an H3 index added to each
+          row of a point table (H3 `latLngToCell`, H3-Pandas `geo_to_h3`).
+          Values are unchanged and nothing is reduced, so a unit can hold
+          several records or none. If the records of a unit are then
+          aggregated, the aggregation is the extraction method.
+        see_also:
+        - https://h3geo.org/docs/api/indexing/
+        - https://h3-pandas.readthedocs.io/en/latest/h3pandas.html
       intersection_area_proportion:
         description: >-
           Value = fraction of the target cell covered by the source feature

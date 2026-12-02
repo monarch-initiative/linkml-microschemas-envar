@@ -1,0 +1,57 @@
+# Processing level of the delivered table
+
+Issue [#48](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/48).
+
+Explainer for the change that closes this issue. Two optional slots on `DeliveredResource` say how far the producer has processed the delivered table, and `extraction_method` gets a value for records that were only indexed to a unit.
+
+C-HER delivers its 2024 state-level TIGER table with the data level `a01`:
+
+```yaml
+delivered_resource:
+  resource_processing_level: prepared
+  resource_processing_level_code: a01
+```
+
+| `resource_processing_level` | Meaning | C-HER codes |
+|---|---|---|
+| `raw` | source data imported without substantive transformation | `000` |
+| `prepared` | basic quality checks or first preparation | `aXX` |
+| `value_added` | quality-controlled, with further processing or enrichment | `cXX` |
+| `derived` | calculated from other tables | `dXX` |
+| `modeled` | output of a model | `mXX` |
+
+A point table of monitor readings that gets an H3 column, with no value changed:
+
+```yaml
+spatial_reference:
+  extraction_method: containing_unit_assignment
+```
+
+## Level and code
+- The level is one value for the whole table. The status of single values is `value_status_column`.
+- The level counts from the source as published, not from the instrument as the NASA EOSDIS levels 0 to 4 do. An unchanged copy of a Level 3 product is `raw`.
+- The code is the producer's own label, copied as written. The number after the letter ranks tables inside a class. The same code can mean different things in two datasets, so compare codes only between tables of one producer and dataset.
+
+## Indexed or redistributed
+| | What happens to the values | `extraction_method` |
+|---|---|---|
+| Indexed | each row gets the id of the cell or polygon that contains it, values unchanged, a unit can hold several rows or none | `containing_unit_assignment` |
+| Redistributed | values are blended onto the units | `area_weighted_polygon_mean`, `intersection_area_proportion` and others |
+
+If the rows of a unit are aggregated after the indexing, that aggregation is the extraction method.
+
+## The decisions
+| Question | Decision |
+|---|---|
+| Where the slots live and their names | On `DeliveredResource`, as `resource_processing_level` and `resource_processing_level_code`, like the other `resource_` slots. The level describes the delivered table, not the upstream product. |
+| Which levels | The five classes of the public C-HER report under neutral names. `derived` and `modeled` overlap with `exposure_model_type`; the level describes the table, the model type the method. |
+| Keep the producer's code | Yes, as optional free text. |
+| Indexed only | A value of `extraction_method`, no extra slot. |
+
+## What the reference sources have
+| Slot | Support |
+|---|---|
+| `resource_processing_level` | full in C-HER (the data-level categories of the metadata overview, §2.2.1); partial in gaiaCatalog (a `dataProcessingLevel` term set without listed levels, and `data_level: derived` in one example); CHEL, amadeus, DeGAUSS and CDIF have no level |
+| `resource_processing_level_code` | full in C-HER (the two-digit suffix); partial in gaiaCatalog (`termCode`) |
+
+The issue text speaks of six C-HER levels with a separate quality-controlled one. The public report has five, so there is no `quality_controlled` value.
