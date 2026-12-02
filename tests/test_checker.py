@@ -220,6 +220,35 @@ def test_day_boundary_accepts_fixed_hour_days(checker, convention):
     assert report.valid, report.validation_messages
 
 
+@pytest.mark.parametrize(
+    ("resolution", "split"),
+    [("sub_hourly", {}), ("six_hourly", {}), ("sixteen_day", {}), ("irregular", {}), ("not_applicable", {})]
+    + [("monthly", {"diurnal_partition": "night", "diurnal_partition_basis": "fixed_local_hours"})],
+)
+def test_grain_and_day_night_split_are_separate_slots(checker, resolution, split):
+    """The day or night part is declared next to the grain, not as a grain of its own (#44)."""
+    record = yaml.safe_load((VALID_DIR / "EnvironmentalExposureRecord-tmax_core.yaml").read_text())
+    record["temporal_reference"] |= {"temporal_resolution": resolution, **split}
+    report = checker.check(record)
+    assert report.valid, report.validation_messages
+    record["temporal_reference"]["temporal_resolution"] = f"{resolution}_night"
+    assert not checker.check(record).valid
+
+
+def test_diurnal_partition_requires_its_basis(checker):
+    """A day, evening or night value makes the basis Core (#44); `unknown` is an answer."""
+    report = checker.check({"temporal_reference": {"diurnal_partition": "night"}})
+    assert "diurnal_partition_basis" in report.blocking
+    assert any("'diurnal_partition_basis' is a required property" in m for m in report.validation_messages)
+    for basis in ({"diurnal_partition_basis": "unknown"}, {"diurnal_partition_basis": "fixed_local_hours", "diurnal_partition_hours": "19:00-23:00"}):
+        given = checker.check({"temporal_reference": {"diurnal_partition": "evening", **basis}})
+        assert not any("diurnal_partition" in m for m in given.validation_messages)
+    assert "diurnal_partition_basis" not in checker.check({"temporal_reference": {}}).blocking
+    for hours in ("11pm-7am", "24:00-07:00", "23:00"):
+        bad = checker.check({"temporal_reference": {"diurnal_partition_hours": hours}})
+        assert any(hours in m for m in bad.validation_messages)
+
+
 def test_tool_run_accepts_several_located_inputs(checker):
     """Locator, hash and row count are given per input file, not once per run."""
     path = VALID_DIR / "EnvironmentalExposureRecord-tmax_core.yaml"
