@@ -1,6 +1,6 @@
 # Processing level of the delivered table
 
-Issue [#48](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/48).
+Issue [#48](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/48), PR [#124](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/124).
 
 Explainer for the change that closes this issue. Two optional slots on `DeliveredResource` say how far the producer has processed the delivered table, and `extraction_method` gets a value for records that were only indexed to a unit.
 
