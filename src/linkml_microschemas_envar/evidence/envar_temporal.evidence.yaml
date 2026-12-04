@@ -303,6 +303,238 @@ day_boundary_convention:
       status: verified
     status: unverified
 
+diurnal_partition:
+  supported_by:
+  - source: amadeus
+    support:
+    - type: schema
+      document: amadeus-modis-vignette
+      locator: subdataset names by product
+      source_slot: MOD11A1.LST_Night_1km
+      match: partial
+      explanation: >-
+        For MOD11A1 land surface temperature amadeus lists the day layer and the night layer as
+        separate subdatasets (`LST_Day_1km`, `LST_Night_1km`), so the part of the day is in the
+        subdataset name. Missing: not a field of the result, and only for MODIS products.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: output
+      document: gaiacatalog-viirs-dcat
+      field: dct:title
+      value: 2023 Miami-Dade VIIRS Nighttime Lights
+      match: partial
+      explanation: >-
+        The gaiaCatalog entry of the VIIRS nighttime lights product for 2023 says in title,
+        keyword and description that the values are night values. Missing: free text of one
+        product; neither gaiaCatalog nor gaiaDB has a field for the part of the day.
+      status: verified
+  not_supported_by:
+  - source: chel
+    reason: implicit
+    explanation: >-
+      The hex tables have a column `E_DAYPOP` next to `E_TOTPOP`, which reads as a daytime
+      population; the documentation does not describe it. No environmental indicator is split
+      into day and night values.
+    closest:
+    - type: output
+      document: chel-hex3-2024
+      field: E_DAYPOP
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: not_recorded
+    explanation: >-
+      The daymet container returns `srad`, which Daymet averages over the daylight period of
+      the day. The README calls it shortwave radiation and does not say that it is a day value.
+      A code search over the degauss-org repositories found no mention of day or night values.
+    closest:
+    - type: documentation
+      document: degauss-daymet-readme
+      locator: Background
+      snippet: shortwave radiation, snow water equivalent
+      status: verified
+    status: unverified
+  - source: cher
+    reason: not_sure
+    explanation: >-
+      The temporal resolution codes named in the report have no day or night variant. The
+      report gives examples only and the lookup table is not public. Issue #44 reports day and
+      night variants from a review with the C-HER team; that needs a confirmation.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 8
+      snippet: Examples of temporal resolution codes include
+      status: verified
+    status: unverified
+  - source: codata
+    reason: not_recorded
+    explanation: >-
+      DDI-CDI, CDIF and I-ADOPT have no field for the part of the day a value covers. Closest:
+      an I-ADOPT constraint, which can confine a variable to any state and is not specific to
+      the time of day.
+    closest:
+    - type: documentation
+      document: iadopt-i-adopt
+      locator: https://w3id.org/iadopt/ont/Constraint
+      snippet: A Constraint limits the scope of the observation and confines the context to a particular
+        state.
+      status: verified
+    status: unverified
+
+diurnal_partition_basis:
+  supported_by:
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaiacatalog-lst-dcat
+      locator: dct:description
+      snippet: captured at 11 AM EDT/12 PM EST by the Landsat 8 satellite
+      match: partial
+      explanation: >-
+        The gaiaCatalog entry of a Landsat land surface temperature average gives the local
+        time of the satellite overpass, which is the `satellite_overpass` case. Missing: free
+        text in the description of one entry; no field, and nothing for sunrise and sunset or
+        fixed hours.
+      status: verified
+  not_supported_by:
+  - source: amadeus
+    reason: implicit
+    explanation: >-
+      amadeus lists `Day_view_time` and `Night_view_time` among the MOD11A1 subdatasets, which
+      hold the local time of the day and the night observation. It does not say that the
+      overpass is what separates the day layer from the night layer.
+    closest:
+    - type: schema
+      document: amadeus-modis-vignette
+      locator: subdataset names by product
+      source_slot: MOD11A1.Night_view_time
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: implicit
+    explanation: >-
+      The daymet container returns `dayl`, the length of the daylight period that Daymet
+      averages `srad` over. The README calls it day length and does not connect it to `srad`.
+    closest:
+    - type: documentation
+      document: degauss-daymet-readme
+      locator: Background
+      snippet: Daymet weather variables include daily day length
+      status: verified
+    status: unverified
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      Nothing says which hours the daytime population in `E_DAYPOP` refers to. Nothing close
+      was found in Documentation.md, the README or the wiki.
+    closest:
+    - type: output
+      document: chel-hex3-2024
+      field: E_DAYPOP
+      status: verified
+    status: unverified
+  - source: cher
+    reason: not_sure
+    explanation: >-
+      No public C-HER document mentions day or night values, so nothing says how they are
+      separated. The lookup tables are not public. Closest: the list of example temporal
+      resolution codes.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 8
+      snippet: Examples of temporal resolution codes include
+      status: verified
+    status: unverified
+  - source: codata
+    reason: not_recorded
+    explanation: >-
+      No field says how day is separated from night. Closest: CDIF notes that ISO 8601 can
+      write a recurring interval such as 9 to 5, which could hold fixed hours; no CDIF
+      property uses it for that.
+    closest:
+    - type: documentation
+      document: cdif-univtime
+      locator: Recurring and periodic times
+      snippet: adds notation for recurring arbitrary intervals
+      status: verified
+    status: unverified
+
+diurnal_partition_hours:
+  not_supported_by:
+  - source: omop_gaia
+    reason: different_concept
+    explanation: >-
+      The gaiaCatalog entry of a Landsat land surface temperature average gives the local clock
+      time at which the scenes were taken. That is the moment of one observation, not the
+      hours of a part of the day. No field of gaiaCatalog or gaiaDB holds clock hours.
+    closest:
+    - type: documentation
+      document: gaiacatalog-lst-dcat
+      locator: dct:description
+      snippet: captured at 11 AM EDT/12 PM EST by the Landsat 8 satellite
+      status: verified
+    status: unverified
+  - source: amadeus
+    reason: different_concept
+    explanation: >-
+      The MOD11A1 subdatasets `Day_view_time` and `Night_view_time` hold the local time of the
+      day and the night observation. They are times of single observations, not the hours of
+      a part of the day.
+    closest:
+    - type: schema
+      document: amadeus-modis-vignette
+      locator: subdataset names by product
+      source_slot: MOD11A1.Day_view_time
+      status: verified
+    status: unverified
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      The hex tables have the column `E_DAYPOP`, which reads as a daytime population. Nothing
+      in Documentation.md, the README or the wiki gives the hours it covers.
+    closest:
+    - type: output
+      document: chel-hex3-2024
+      field: E_DAYPOP
+      status: verified
+    status: unverified
+  - source: cher
+    reason: not_sure
+    explanation: >-
+      No public C-HER document mentions day or night values or clock hours. The lookup tables
+      are not public. Closest: the list of example temporal resolution codes.
+    closest:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 8
+      snippet: Examples of temporal resolution codes include
+      status: verified
+    status: unverified
+  - source: codata
+    reason: not_recorded
+    explanation: >-
+      No property of DDI-CDI, CDIF or I-ADOPT holds the clock hours of a part of the day.
+      Closest: CDIF notes that ISO 8601 can write a recurring interval such as 9 to 5; no CDIF
+      property uses that notation.
+    closest:
+    - type: documentation
+      document: cdif-univtime
+      locator: Recurring and periodic times
+      snippet: adds notation for recurring arbitrary intervals
+      status: verified
+    status: unverified
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-02
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: >-
+      No source gives the clock hours of a day, evening or night value. DeGAUSS has no value
+      split by fixed hours. The slot follows Directive 2002/49/EC, Annex I, which is not a
+      registered source.
+
 temporal_alignment:
   supported_by:
   - source: omop_gaia

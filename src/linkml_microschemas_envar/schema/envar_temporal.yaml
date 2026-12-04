@@ -43,6 +43,9 @@ classes:
     - temporal_aggregation_method
     - temporal_aggregation_window_seconds
     - day_boundary_convention
+    - diurnal_partition
+    - diurnal_partition_basis
+    - diurnal_partition_hours
     - temporal_alignment
     - temporal_coverage_start
     - temporal_coverage_end
@@ -61,6 +64,20 @@ classes:
         required: true
       day_boundary_convention:
         required: true
+    rules:
+    - description: >-
+        A day, evening or night value needs the rule that separates the parts
+        of the day: night can be the dark hours, fixed clock hours or one
+        satellite observation (tier conditionally_core context "diurnal
+        partition given").
+      preconditions:
+        slot_conditions:
+          diurnal_partition:
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          diurnal_partition_basis:
+            required: true
 
 #────────────────────────────────────────────────────────────────
 # SLOTS
@@ -81,6 +98,7 @@ slots:
       description: ACAG satellite PM2.5 — one value per year.
     see_also:
     - https://cfconventions.org/cf-conventions/cf-conventions.html#time-coordinate
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/
 
     annotations:
       tier: core
@@ -100,6 +118,8 @@ slots:
     range: TemporalAggregationMethodEnum
     description: >-
       How the value summarises sub-period values. Maps 1:1 to CF cell_methods.
+      A `snapshot` and a table with no time axis (`not_applicable`) have no
+      window to summarise: use `point_in_time`.
     examples:
     - value: maximum
       description: "Daily Tmax — `time: maximum` in CF."
@@ -126,7 +146,10 @@ slots:
     range: integer
     description: >-
       Redundant with `temporal_resolution` but explicit for machine use; e.g.
-      86400 for daily, 3600 for hourly.
+      86400 for daily, 3600 for hourly. For `sub_hourly` it is the only place
+      the step is given (120 for a value every 2 minutes). Leave out for
+      `irregular`, `event_based`, `snapshot` and `not_applicable`, which have
+      no fixed window.
     examples:
     - value: "86400"
       description: Daily window (Daymet Tmax).
@@ -187,6 +210,91 @@ slots:
         time, midnight in London, or noon-to-noon? Different products
         genuinely disagree, which changes which hot afternoon lands on which
         day.
+  diurnal_partition:
+    title: Diurnal Partition
+    range: DiurnalPartitionEnum
+    description: >-
+      Part of the day the values cover, when they cover only the day, only
+      the evening or only the night. Independent of `temporal_resolution`: a
+      monthly mean of night values is `monthly` with
+      `diurnal_partition: night`. Leave out when the values cover the whole
+      24 hours (a daily mean, the EU day-evening-night noise index Lden) or
+      have no time axis.
+    examples:
+    - value: night
+      description: MOD11A1 `LST_Night_1km`, land surface temperature of the night observation.
+    - value: day
+      description: Daymet `srad`, shortwave radiation averaged over the daylight period.
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/
+    annotations:
+      tier: optional
+      justification: >-
+        A day value and a night value of the same variable at the same grain
+        are different exposures. Without this slot a monthly mean of night
+        temperatures reads as a monthly mean temperature.
+      explanation: >-
+        Some datasets only count the daytime, the evening or the night. This
+        says which, so a night-time temperature is not mistaken for the
+        temperature of the whole day.
+  diurnal_partition_basis:
+    title: Diurnal Partition Basis
+    range: DiurnalPartitionBasisEnum
+    description: >-
+      How the parts of the day are separated for `diurnal_partition`. Not
+      the day boundary: `day_boundary_convention` says where a 24-hour day
+      starts, this says which part of it counts as day. Mandatory when
+      `diurnal_partition` is given; `unknown` when the source does not state
+      it.
+    examples:
+    - value: sunrise_sunset
+      description: Daymet `srad`, averaged over the time the sun is above the horizon.
+    - value: fixed_local_hours
+      description: EU noise indicator Lnight, 23:00 to 07:00 local time by default.
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/
+    annotations:
+      tier: conditionally_core
+      justification: >-
+        Night from sunset to sunrise changes length over the year and with
+        latitude, night as fixed clock hours does not, and a satellite night
+        value is one observation. Two night values are only comparable when
+        the rule that separates day from night is known.
+      explanation: >-
+        "Night" can mean when it is dark, a fixed stretch such as 11 pm to
+        7 am, or the moment a satellite passes over at night. This says which
+        one the dataset uses.
+  diurnal_partition_hours:
+    title: Diurnal Partition Hours
+    range: string
+    pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$"
+    description: >-
+      Local clock hours of the part of the day named in `diurnal_partition`,
+      written `hh:mm-hh:mm` on the 24-hour clock, start first. A range that
+      passes midnight ends before it starts: `23:00-07:00`. For
+      `diurnal_partition_basis: fixed_local_hours`; leave out for the other
+      bases, where the hours change with the date and the place. `time_zone`
+      says which local clock is meant.
+    examples:
+    - value: "23:00-07:00"
+      description: EU noise indicator Lnight, default night period of Directive 2002/49/EC.
+    - value: "22:00-06:00"
+      description: >-
+        Night period of a member state that starts the day at 06:00; the
+        directive leaves the start of the day to the member state.
+    see_also:
+    - https://eur-lex.europa.eu/eli/dir/2002/49/oj
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/
+    annotations:
+      tier: optional
+      justification: >-
+        `fixed_local_hours` says that night is a fixed stretch of the clock,
+        not which one. Directive 2002/49/EC sets 23:00 to 07:00 as the
+        default and lets each member state choose the start of the day, so
+        two Lnight values can cover different hours.
+      explanation: >-
+        When night means fixed clock hours, this gives the hours, for
+        example 11 pm to 7 am.
   temporal_alignment:
     title: Temporal Alignment
     range: TemporalAlignmentEnum
@@ -504,20 +612,86 @@ enums:
     description: A temporal grain, as the time between two successive values.
     permissible_values:
       instantaneous:
-        description: Instantaneous snapshot at a timestamp.
+        description: >-
+          A series of values that each hold for one instant, not for a
+          window. For a single state with no series use `snapshot`.
+      sub_hourly:
+        description: >-
+          More than one value per hour at a fixed step. One value for every
+          such grain: the exact step is in
+          `temporal_aggregation_window_seconds`, so a sensor that reports
+          every 2 minutes is `sub_hourly` with 120. GOES-R ABI has an image
+          of the US mainland every 5 minutes (300) and of the full disk every
+          10 minutes (600).
+        see_also:
+        - https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/advanced-baseline-imager-abi
       hourly:
         description: One value per hour.
       three_hourly:
         title: 3-hourly
         description: One value per 3-hour window (NARR sub-daily).
+      six_hourly:
+        title: 6-hourly
+        description: One value per 6-hour window.
+      twelve_hourly:
+        title: 12-hourly
+        description: One value per 12-hour window.
       daily:
         description: One value per day.
+      weekly:
+        description: One value per week. C-HER temporal resolution code `W00`.
+        see_also:
+        - https://doi.org/10.2172/3451859
+      eight_day:
+        title: 8-day
+        description: >-
+          One value per 8-day window. The amadeus MODIS vignette lists
+          MOD11A2, "Terra 8-day land surface temperature and emissivity",
+          with the cadence "Once every 8 days".
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/vignettes/modis_workflow.Rmd
+      sixteen_day:
+        title: 16-day
+        description: >-
+          One value per 16-day window. The amadeus MODIS vignette lists
+          MOD13A2, "Terra 16-day vegetation indices", with the cadence "Once
+          every 16 days".
+        see_also:
+        - https://github.com/NIEHS/amadeus/blob/a620aca/vignettes/modis_workflow.Rmd
       monthly:
         description: One value per calendar month.
       seasonal:
         description: One value per season (3-month window).
       annual:
         description: One value per year.
+      decadal:
+        description: >-
+          One value per ten years, e.g. the counts of the US decennial census.
+        see_also:
+        - https://www.census.gov/programs-surveys/decennial-census.html
+      irregular:
+        description: >-
+          Values at intervals that are not fixed. C-HER temporal resolution
+          code `IRR`.
+        see_also:
+        - https://doi.org/10.2172/3451859
+      event_based:
+        description: >-
+          One value per event and none between events, e.g. MTBS burn severity
+          and extent, one record per large fire.
+        see_also:
+        - https://www.mtbs.gov/
+      snapshot:
+        description: >-
+          One state at a single time, with no series. C-HER temporal
+          resolution code `SNP`.
+        see_also:
+        - https://doi.org/10.2172/3451859
+      not_applicable:
+        description: >-
+          The table has no time axis. C-HER temporal resolution code `000`.
+        see_also:
+        - https://doi.org/10.2172/3451859
 
   TemporalAggregationMethodEnum:
     title: Temporal Aggregation Method
@@ -636,6 +810,62 @@ enums:
         description: >-
           No day boundary applies — e.g. an annual or monthly aggregate where
           the sub-daily window is not a meaningful concept (SPEC §5).
+
+  DiurnalPartitionEnum:
+    title: Diurnal Partition
+    description: Part of the day the values cover.
+    permissible_values:
+      day:
+        description: >-
+          The day part only, e.g. MOD11A1 `LST_Day_1km` or Daymet `srad`, an
+          average over the daylight period.
+        see_also:
+        - https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod11a1-061
+        - https://daymet.ornl.gov/overview
+      evening:
+        description: >-
+          The evening only, where the source separates it from day and night.
+          The EU noise indicator Levening covers 19:00 to 23:00 local time by
+          default (Directive 2002/49/EC, Annex I).
+        see_also:
+        - https://eur-lex.europa.eu/eli/dir/2002/49/oj
+      night:
+        description: >-
+          The night part only, e.g. MOD11A1 `LST_Night_1km` or the EU noise
+          indicator Lnight.
+        see_also:
+        - https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod11a1-061
+        - https://eur-lex.europa.eu/eli/dir/2002/49/oj
+
+  DiurnalPartitionBasisEnum:
+    title: Diurnal Partition Basis
+    description: How the parts of the day are separated.
+    permissible_values:
+      sunrise_sunset:
+        description: >-
+          Day is the time the sun is above the horizon at the location.
+          Daymet averages `srad` over this period, taking a flat horizon, and
+          gives its length as `dayl`.
+        see_also:
+        - https://daymet.ornl.gov/overview
+      fixed_local_hours:
+        description: >-
+          The parts of the day are fixed clock hours in local time, given in
+          `diurnal_partition_hours`. Directive 2002/49/EC, Annex I, sets day
+          07:00 to 19:00, evening 19:00 to 23:00 and night 23:00 to 07:00 as
+          defaults for the EU noise indicators.
+        see_also:
+        - https://eur-lex.europa.eu/eli/dir/2002/49/oj
+      satellite_overpass:
+        description: >-
+          The value is the day or the night observation of a satellite.
+          MOD11A1 gives the local time of each observation as `Day_view_time`
+          and `Night_view_time`.
+        see_also:
+        - https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod11a1-061
+      unknown:
+        description: >-
+          The source does not state how the parts of the day were separated.
 
   TemporalAlignmentEnum:
     title: Temporal Alignment
