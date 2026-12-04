@@ -354,6 +354,125 @@ resource_publisher:
         bundled SVI example gives the source agency (CDC) as provider.
       status: verified
 
+resource_processing_level:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: "§2.2.1, p. 8"
+      snippet: general processing stage represented by a resource
+      match: full
+      explanation: >-
+        Every C-HER resource has a data level from five broad categories (000, aXX, cXX, dXX,
+        mXX), which the enum follows. It is required and part of the resource identifier.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaiacatalog-schema-v2
+      locator: "classes, DefinedTerm"
+      snippet: A measurementTechnique term (data structure, geometry, processing level).
+      match: partial
+      explanation: >-
+        The graph form of a catalogue entry can give a processing level as a term of the set
+        `dataProcessingLevel`. Missing: the schema does not list the levels.
+      status: verified
+    - type: output
+      document: gaiacatalog-example-kobo
+      field: data_level
+      value: derived
+      match: partial
+      explanation: >-
+        The authoring form of the PM2.5 entry has a data level. Missing: the entries read use
+        two values only, `observed` and `derived`, and the files read do not define them.
+      status: verified
+  not_supported_by:
+  - source: chel
+    reason: implicit
+    explanation: >-
+      No table has a level. Closest: every input follows one pathway (source, cleaning,
+      spatial harmonization, hex aggregation, normalization, module assignment), and the
+      published hex tables are its end.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.1"
+      snippet: Every input entering CHEL follows a defined lineage pathway
+      status: verified
+    status: unverified
+  - source: amadeus
+    reason: implicit
+    explanation: >-
+      No object has a level. Closest: the stage follows from the wrapper that returned the
+      object: raw files from `download_data`, cleaned objects from `process_covariates`,
+      extracted values from `calculate_covariates`.
+    closest:
+    - type: documentation
+      document: amadeus-readme
+      locator: Process
+      snippet: imports and cleans raw geospatial data
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: implicit
+    explanation: >-
+      No field says how far a file has been processed. Closest: each container appends its
+      name and version to the file name, so the steps a file went through can be read from it.
+    closest:
+    - type: documentation
+      document: degauss-dht-helper-functions
+      locator: Write geomarker output file
+      snippet: writes the output csv with container name and version appended to filename
+      status: verified
+    status: unverified
+  - source: codata
+    reason: different_concept
+    explanation: >-
+      Neither DDI-CDI nor the CDIF handbook has a processing level for a dataset. Closest: CDIF
+      asks for the type of each variable (measured, statistically derived or simulated), which
+      says how a variable was produced, not how far a table was processed.
+    closest:
+    - type: documentation
+      document: cdif-discovery
+      locator: Discovery metadata requirements / Variable
+      snippet: type of the variable (e.g. measured, statistically derived, or simulated)
+      status: verified
+    status: unverified
+
+resource_processing_level_code:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: "§2.2.1, p. 8"
+      snippet: distinguishes stages within a processing category
+      match: full
+      explanation: >-
+        The data level is stored as a code such as a01: the letter of the category and a
+        two-digit rank inside it.
+      status: verified
+    - type: argument
+      document: cher-metadata-overview
+      locator: "§2.2.1, p. 8"
+      snippet: the same data-level code may mean different things in different datasets
+      explanation: >-
+        The rank does not compare across datasets, so the code is kept as the producer wrote
+        it and not mapped to a shared scale.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: schema
+      document: gaiacatalog-schema-v2
+      locator: "classes, DefinedTerm"
+      source_slot: DefinedTerm.termCode
+      match: partial
+      explanation: >-
+        The level is kept as the catalogue's own term code, next to the term set it comes
+        from. Missing: the code is the level itself, with no rank inside a level.
+      status: verified
+
 participant_coverage_pct:
   supported_by:
   - source: degauss

@@ -64,6 +64,8 @@ classes:
     - resource_identifier_scheme
     - resource_version
     - resource_publisher
+    - resource_processing_level
+    - resource_processing_level_code
 
   DepositMetadata:
     title: Deposit Metadata
@@ -300,6 +302,53 @@ slots:
         that issued it, which need not be the source's producer.
       explanation: >-
         Who prepared and numbered the table you received.
+  resource_processing_level:
+    title: Resource Processing Level
+    range: ProcessingLevelEnum
+    description: >-
+      How far the producer has processed the delivered resource from its
+      source, as a broad class. One value for the whole table; the status
+      of single values is `value_status_column`.
+    examples:
+    - value: prepared
+      description: C-HER 2024 state-level TIGER resource (data level a01)
+    see_also:
+    - https://doi.org/10.2172/3451859
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
+    annotations:
+      tier: optional
+      justification: >-
+        A producer can deliver a raw copy, a cleaned table and a table
+        calculated from other tables of the same source, and the rest of
+        the record does not say which of them this is.
+      explanation: >-
+        Whether the table is the provider's untouched copy of the original
+        data, a cleaned version, or something the provider calculated or
+        modeled from it.
+  resource_processing_level_code:
+    title: Resource Processing Level Code
+    range: string
+    description: >-
+      The producer's own code for the processing level of the delivered
+      resource, verbatim. It can rank resources inside a class of
+      `resource_processing_level`. Compare codes only between resources of
+      one producer and dataset.
+    examples:
+    - value: a01
+      description: C-HER 2024 state-level TIGER resource
+    see_also:
+    - https://doi.org/10.2172/3451859
+    - https://wiki.esipfed.org/MD_DataIdentification
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
+    annotations:
+      tier: optional
+      justification: >-
+        A producer's code can hold a finer rank than the class, and the
+        same code can mean different things in different datasets, so it
+        is kept as written and not mapped to a shared scale.
+      explanation: >-
+        The provider's own label for how far the table has been processed,
+        copied as it is.
   deposit_doi:
     title: Deposit DOI (Digital Object Identifier)
     range: string
@@ -517,6 +566,46 @@ enums:
         description: BioData Catalyst (BDC) harmonised model.
       other:
         description: Another health-data layer named out of band.
+
+  ProcessingLevelEnum:
+    title: Processing Level
+    description: >-
+      How far a producer has processed a delivered resource from its source.
+      The classes are the data-level categories of C-HER (ORNL/TM-2026/4743,
+      §2.2.1). They count from the source as published, not from the
+      instrument as the NASA EOSDIS levels 0 to 4 do: an unchanged copy of a
+      Level 3 product is `raw`.
+    see_also:
+    - https://doi.org/10.2172/3451859
+    - https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-levels
+    permissible_values:
+      raw:
+        description: >-
+          Source data imported without substantive transformation (C-HER
+          data level 000).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      prepared:
+        description: >-
+          Basic quality checks or first preparation (C-HER data levels aXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      value_added:
+        description: >-
+          Quality-controlled, with further processing or enrichment that
+          adds value (C-HER data levels cXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      derived:
+        description: >-
+          Calculated from other resources by mathematical operations or
+          transformations (C-HER data levels dXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      modeled:
+        description: Output of a model (C-HER data levels mXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
 
   DepositRepositoryEnum:
     title: Deposit Repository
