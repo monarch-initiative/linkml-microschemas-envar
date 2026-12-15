@@ -2,7 +2,7 @@
 
 Issue [#48](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/48), PR [#124](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/124).
 
-Explainer for the change that closes this issue. Two optional slots on `DeliveredResource` say how far the producer has processed the delivered table, and `extraction_method` gets a value for records that were only indexed to a unit.
+Explainer for [#124](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/124), which adds two optional slots on `DeliveredResource` for how far the producer has processed the delivered table, and an `extraction_method` value for records that were only indexed to a unit.
 
 C-HER delivers its 2024 state-level TIGER table with the data level `a01`:
 
