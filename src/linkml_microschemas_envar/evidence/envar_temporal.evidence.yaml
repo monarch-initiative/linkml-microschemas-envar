@@ -384,21 +384,20 @@ diurnal_partition:
     status: unverified
 
 diurnal_partition_basis:
-  supported_by:
+  not_supported_by:
   - source: omop_gaia
-    support:
+    reason: implicit
+    explanation: >-
+      The gaiaCatalog entry of a Landsat land surface temperature average gives the local
+      time at which the scenes were taken. It does not call the value a day value and does
+      not say that the overpass is what separates day from night.
+    closest:
     - type: documentation
       document: gaiacatalog-lst-dcat
       locator: dct:description
       snippet: captured at 11 AM EDT/12 PM EST by the Landsat 8 satellite
-      match: partial
-      explanation: >-
-        The gaiaCatalog entry of a Landsat land surface temperature average gives the local
-        time of the satellite overpass, which is the `satellite_overpass` case. Missing: free
-        text in the description of one entry; no field, and nothing for sunrise and sunset or
-        fixed hours.
       status: verified
-  not_supported_by:
+    status: unverified
   - source: amadeus
     reason: implicit
     explanation: >-
@@ -461,35 +460,44 @@ diurnal_partition_basis:
       snippet: adds notation for recurring arbitrary intervals
       status: verified
     status: unverified
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: >-
+      No source says how day is separated from night. gaiaCatalog and amadeus give the time of
+      a satellite observation, DeGAUSS returns the day length, and none of them connects it to
+      a day or night value.
 
 diurnal_partition_hours:
-  not_supported_by:
+  supported_by:
   - source: omop_gaia
-    reason: different_concept
-    explanation: >-
-      The gaiaCatalog entry of a Landsat land surface temperature average gives the local clock
-      time at which the scenes were taken. That is the moment of one observation, not the
-      hours of a part of the day. No field of gaiaCatalog or gaiaDB holds clock hours.
-    closest:
+    support:
     - type: documentation
       document: gaiacatalog-lst-dcat
       locator: dct:description
       snippet: captured at 11 AM EDT/12 PM EST by the Landsat 8 satellite
+      match: partial
+      explanation: >-
+        The gaiaCatalog entry of a Landsat land surface temperature average gives the local
+        clock time of the satellite observation, which is what the slot holds for
+        `satellite_overpass`. Missing: free text in the description of one entry and no field;
+        nothing for the hours of a fixed part of the day.
       status: verified
-    status: unverified
   - source: amadeus
-    reason: different_concept
-    explanation: >-
-      The MOD11A1 subdatasets `Day_view_time` and `Night_view_time` hold the local time of the
-      day and the night observation. They are times of single observations, not the hours of
-      a part of the day.
-    closest:
+    support:
     - type: schema
       document: amadeus-modis-vignette
       locator: subdataset names by product
       source_slot: MOD11A1.Day_view_time
+      match: partial
+      explanation: >-
+        amadeus lists `Day_view_time` and `Night_view_time` among the MOD11A1 subdatasets; in
+        MOD11A1 these layers hold the local time of the day and the night observation.
+        Missing: a layer of the source product per pixel, not one stated time and not a field
+        of the result; nothing for the hours of a fixed part of the day.
       status: verified
-    status: unverified
+  not_supported_by:
   - source: chel
     reason: not_recorded
     explanation: >-
@@ -526,14 +534,6 @@ diurnal_partition_hours:
       snippet: adds notation for recurring arbitrary intervals
       status: verified
     status: unverified
-  no_support_found:
-    by: https://orcid.org/0000-0002-7356-1779
-    date: 2026-12-02
-    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
-    note: >-
-      No source gives the clock hours of a day, evening or night value. DeGAUSS has no value
-      split by fixed hours. The slot follows Directive 2002/49/EC, Annex I, which is not a
-      registered source.
 
 temporal_alignment:
   supported_by:

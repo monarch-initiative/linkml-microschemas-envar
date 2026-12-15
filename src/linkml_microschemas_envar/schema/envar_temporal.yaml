@@ -78,6 +78,52 @@ classes:
         slot_conditions:
           diurnal_partition_basis:
             required: true
+    - description: A basis describes a part of the day, so the part must be given with it.
+      preconditions:
+        slot_conditions:
+          diurnal_partition_basis:
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          diurnal_partition:
+            required: true
+    - description: >-
+        Fixed clock hours are not comparable until the hours are known (tier
+        conditionally_core context "basis is fixed_local_hours").
+      preconditions:
+        slot_conditions:
+          diurnal_partition_basis:
+            equals_string: fixed_local_hours
+      postconditions:
+        slot_conditions:
+          diurnal_partition_hours:
+            required: true
+            pattern: "-"
+    - description: >-
+        Clock hours only belong to fixed hours or to a satellite observation;
+        the hours of a sunrise to sunset day change with date and place.
+      preconditions:
+        slot_conditions:
+          diurnal_partition_hours:
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          diurnal_partition_basis:
+            required: true
+            equals_string_in:
+            - fixed_local_hours
+            - satellite_overpass
+    - description: >-
+        `sub_hourly` does not say the step, so the window in seconds is
+        mandatory for it.
+      preconditions:
+        slot_conditions:
+          temporal_resolution:
+            equals_string: sub_hourly
+      postconditions:
+        slot_conditions:
+          temporal_aggregation_window_seconds:
+            required: true
 
 #────────────────────────────────────────────────────────────────
 # SLOTS
@@ -146,10 +192,12 @@ slots:
     range: integer
     description: >-
       Redundant with `temporal_resolution` but explicit for machine use; e.g.
-      86400 for daily, 3600 for hourly. For `sub_hourly` it is the only place
-      the step is given (120 for a value every 2 minutes). Leave out for
-      `irregular`, `event_based`, `snapshot` and `not_applicable`, which have
-      no fixed window.
+      86400 for daily, 3600 for hourly. It is the step between two values,
+      also when the values cover part of the step: 86400 for a daily night
+      mean, not the length of the night. For `sub_hourly` it is the only place
+      the step is given (120 for a value every 2 minutes) and is mandatory.
+      Leave out for `irregular`, `event_based`, `snapshot` and
+      `not_applicable`, which have no fixed window.
     examples:
     - value: "86400"
       description: Daily window (Daymet Tmax).
@@ -219,7 +267,11 @@ slots:
       monthly mean of night values is `monthly` with
       `diurnal_partition: night`. Leave out when the values cover the whole
       24 hours (a daily mean, the EU day-evening-night noise index Lden) or
-      have no time axis.
+      have no time axis. A part that passes midnight (a night of 23:00 to
+      07:00) is one value and is not cut at midnight. Which date a daily
+      value of such a part has is in `temporal_alignment`: `start` for the
+      date on which the part begins, `end` for the date on which it ends.
+      `temporal_aggregation_window_seconds` stays the step between values.
     examples:
     - value: night
       description: MOD11A1 `LST_Night_1km`, land surface temperature of the night observation.
@@ -241,9 +293,10 @@ slots:
     title: Diurnal Partition Basis
     range: DiurnalPartitionBasisEnum
     description: >-
-      How the parts of the day are separated for `diurnal_partition`. Not
+      How day, evening and night are told apart for `diurnal_partition`. Not
       the day boundary: `day_boundary_convention` says where a 24-hour day
-      starts, this says which part of it counts as day. Mandatory when
+      starts and ends. The parts are not pieces of that 24-hour day: a night
+      can pass its boundary (see `diurnal_partition`). Mandatory when
       `diurnal_partition` is given; `unknown` when the source does not state
       it.
     examples:
@@ -267,17 +320,24 @@ slots:
   diurnal_partition_hours:
     title: Diurnal Partition Hours
     range: string
-    pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$"
+    pattern: "^([01][0-9]|2[0-3]):[0-5][0-9](-([01][0-9]|2[0-3]):[0-5][0-9])?$"
     description: >-
-      Local clock hours of the part of the day named in `diurnal_partition`,
-      written `hh:mm-hh:mm` on the 24-hour clock, start first. A range that
-      passes midnight ends before it starts: `23:00-07:00`. For
-      `diurnal_partition_basis: fixed_local_hours`; leave out for the other
-      bases, where the hours change with the date and the place. `time_zone`
-      says which local clock is meant.
+      Local clock time of the part of the day named in `diurnal_partition`,
+      on the 24-hour clock. For `diurnal_partition_basis: fixed_local_hours`
+      the hours of the part as `hh:mm-hh:mm`, start first, and mandatory; a
+      range that passes midnight ends before it starts: `23:00-07:00`. For
+      `satellite_overpass` the nominal local time of the observation as one
+      time `hh:mm`, when the source states it: two night values taken at
+      22:30 and at 01:30 are different exposures. Leave out for
+      `sunrise_sunset`, where the hours change with the date and the place.
+      `time_zone` says which local clock is meant.
     examples:
     - value: "23:00-07:00"
       description: EU noise indicator Lnight, default night period of Directive 2002/49/EC.
+    - value: "22:30"
+      description: >-
+        MOD11A1 night observation: Terra passes at about 10:30 and 22:30
+        local solar time, Aqua (MYD11A1) at about 13:30 and 01:30.
     - value: "22:00-06:00"
       description: >-
         Night period of a member state that starts the day at 06:00; the
@@ -286,7 +346,7 @@ slots:
     - https://eur-lex.europa.eu/eli/dir/2002/49/oj
     - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/
     annotations:
-      tier: optional
+      tier: conditionally_core
       justification: >-
         `fixed_local_hours` says that night is a fixed stretch of the clock,
         not which one. Directive 2002/49/EC sets 23:00 to 07:00 as the
@@ -302,7 +362,10 @@ slots:
       Position of the timestamp relative to the window a value covers. For
       a value labelled with a date, month or year, use `interval`: the label
       names the whole window, and `day_boundary_convention` says which date a
-      daily window is filed under.
+      daily window is filed under. A daily value of a part of the day that
+      passes midnight (`diurnal_partition`) is the exception: `start` when
+      its date is the one on which the part begins, `end` when it is the one
+      on which it ends.
     examples:
     - value: interval
       description: Daymet Tmax, labelled with the date of the day it covers.
@@ -613,8 +676,11 @@ enums:
     permissible_values:
       instantaneous:
         description: >-
-          A series of values that each hold for one instant, not for a
-          window. For a single state with no series use `snapshot`.
+          A series of values that each hold for one instant, where the step
+          between them is not stated. When the step is known, give it as the
+          grain with `temporal_aggregation_method: point_in_time`: a spot
+          reading every hour is `hourly`. For a single state with no series
+          use `snapshot`.
       sub_hourly:
         description: >-
           More than one value per hour at a fixed step. One value for every
@@ -639,7 +705,10 @@ enums:
       daily:
         description: One value per day.
       weekly:
-        description: One value per week. C-HER temporal resolution code `W00`.
+        description: >-
+          One value per week. C-HER temporal resolution code `W00`. The start
+          of the week is not recorded: an ISO week starts on Monday, an MMWR
+          week on Sunday, a rolling 7-day window on any day.
         see_also:
         - https://doi.org/10.2172/3451859
       eight_day:
@@ -860,7 +929,8 @@ enums:
         description: >-
           The value is the day or the night observation of a satellite.
           MOD11A1 gives the local time of each observation as `Day_view_time`
-          and `Night_view_time`.
+          and `Night_view_time`. The nominal local time goes in
+          `diurnal_partition_hours`.
         see_also:
         - https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod11a1-061
       unknown:
