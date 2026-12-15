@@ -4,6 +4,7 @@ Plain-language explainers of schema changes and decisions, each with a worked ex
 
 | Explainer | Slots | Issue | PR |
 |---|---|---|---|
+| [Slot evidence](slot-evidence.md) | all slots |  |  |
 | [Spatial extensivity](spatial-extensivity.md) | `spatial_extensivity` | [#73](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/73) | [#101](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101) |
 | [Basis of spatial detail](spatial-detail-basis.md) | `exposure_model_spatial_detail_basis` | [#64](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/64) | [#103](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/103) |
 | [Vintage of the target geography](target-geography-vintage.md) | `target_geography_vintage` | [#46](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/46) | [#109](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/109) |
