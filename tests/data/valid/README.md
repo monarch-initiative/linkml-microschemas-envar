@@ -18,6 +18,9 @@ Files (the `EnvironmentalExposureRecord-` prefix is required by the
 - `EnvironmentalExposureRecord-pm25_core.yaml` · `-pm25_recommended.yaml` · `-pm25_ideal.yaml`
 - `EnvironmentalExposureRecord-pm25_county_unlinked.yaml`: outside the gradient; a public
   county file (`subject_type: population_geographic_unit`) with no `linkage_method`
+- `EnvironmentalExposureRecord-tmax_home_work.yaml` · `-tmax_person_anchored.yaml`: outside the
+  gradient; the TMAX Core record with `location_model` `fixed_places` (home and work) and
+  `person_anchored` (GPS track)
 
 Run the whole gradient (valid must pass, invalid must fail) with `just test`
 (or `just _test-examples`).

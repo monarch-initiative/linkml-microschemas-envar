@@ -26,5 +26,5 @@ linkage_method:
 Already covered before [#116](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/116): the geocoder is the `ToolRun` step in `provenance_chain`, and `geocoding_database_version` ([#53](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/53)) names the reference address database.
 
 ## Not done
-1. Home or work address (FHIR `Address.use`): every `linkage_strategy` value is about the residence.
+1. Home or work address (FHIR `Address.use`): done later with `location_model` and `places`, see [Where the person was](location-model.md).
 2. One value per record. A file that mixes address types is [#8](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/8).

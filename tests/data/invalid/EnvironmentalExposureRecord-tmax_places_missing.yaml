@@ -1,0 +1,48 @@
+# TMAX counter-example (issue #9): the record says the value was built from a
+# list of fixed places and gives no list. Must fail validation.
+schema_version: "0.1"
+provenance_id: "01HFA7K8R3M6XP-daymet-places-missing"
+phi_status: no_phi
+subject: "cohort:phoenix_aki_2022"
+
+variable_identity:
+  variable_name: tmax
+  standard_name: CF:air_temperature
+  cf_cell_methods: "time: maximum"
+  units_ucum: Cel
+  concept_status: gap
+  value_data_type: continuous_numeric
+
+data_layout:
+  table_orientation: wide
+  value_column: tmax
+
+spatial_reference:
+  native_geometry:
+    geometry_kind: RegularGrid
+    native_spatial_resolution_m: 1000
+  crs: "EPSG:4326"
+  extraction_method: inverse_distance_weighted_4_nearest_cells
+  target_geography_type: point_residence
+
+temporal_reference:
+  temporal_resolution: daily
+  temporal_aggregation_method: maximum
+  day_boundary_convention: local_midnight
+
+exposure_model:
+  exposure_model_type: spatial_interpolation
+
+source_dataset:
+  source_dataset_name: "Daymet V4 Daily Surface Weather Data"
+  source_dataset_version: "V4 R1"
+
+linkage_method:
+  linkage_strategy: point_extraction_at_location
+  location_model: fixed_places
+  time_at_place_basis: assumed_schedule
+  # GAP: no `places`
+
+tool_run:
+  tool_name: daymet
+  tool_version: "1.0.0"

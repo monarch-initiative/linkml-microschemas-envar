@@ -85,12 +85,29 @@ def test_linkage_strategy_switches_its_parameters(checker):
     report = checker.check(station)
     assert "linkage_max_distance_to_station_m" in report.blocking
     assert "linkage_buffer_radius_m" not in report.blocking
-    buffer = {"linkage_method": {"linkage_strategy": "buffer_aggregation_around_residence"}}
+    buffer = {"linkage_method": {"linkage_strategy": "buffer_aggregation_around_location"}}
     report = checker.check(buffer)
     assert "linkage_buffer_radius_m" in report.blocking
     assert "linkage_buffer_aggregation_method" in report.blocking
     # the residence buffer is not the product's extraction buffer (#69)
     assert "extraction_buffer_m" not in report.blocking
+
+
+def test_location_model_switches_the_place_list(checker):
+    """A place list and the basis of its hours are Core for fixed_places only (#9)."""
+    fixed = checker.check({"linkage_method": {"location_model": "fixed_places"}})
+    assert {"places", "place_role", "time_at_place_basis"} <= set(fixed.blocking)
+    for model in ("residence_only", "person_anchored"):
+        report = checker.check({"linkage_method": {"location_model": model}})
+        assert not {"places", "time_at_place_basis", "location_model"} & set(report.blocking)
+        assert "place_role" not in [s.name for s in report.slots]
+    assert "location_model" in checker.check({"linkage_method": {"lag_alignment_applied": "none"}}).blocking
+    # an address slot given per place counts, as it does on the linkage block
+    places = [{"place_role": "work", "address_source": "survey"}]
+    linkage = {"location_model": "fixed_places", "time_at_place_basis": "self_reported", "places": places}
+    report = checker.check({"linkage_method": linkage})
+    assert not {"places", "place_role", "time_at_place_basis"} & set(report.blocking)
+    assert {s.name: s.present for s in report.slots}["address_source"]
 
 
 def _with_geometry(**geometry) -> dict:
@@ -137,7 +154,7 @@ def test_population_weighting_context_is_cross_module(checker):
     """Either half of the two-class disjunction puts the slot in context."""
     spatial_half = {"spatial_reference": {"extraction_method": "population_weighted_mean"}}
     assert "population_weighting_source" in checker.check(spatial_half).blocking
-    linkage_half = {"linkage_method": {"linkage_strategy": "population_weighted_area_to_residence"}}
+    linkage_half = {"linkage_method": {"linkage_strategy": "population_weighted_area_to_location"}}
     assert "population_weighting_source" in checker.check(linkage_half).blocking
     neither = {"spatial_reference": {"extraction_method": "nearest_cell"}}
     assert "population_weighting_source" not in checker.check(neither).blocking
