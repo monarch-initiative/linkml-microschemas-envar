@@ -387,8 +387,9 @@ slots:
       How the source values were attached to `target_geography_type` units:
       read off, blended or aggregated into one value per unit, or, with
       `containing_unit_assignment`, only indexed to the unit that contains
-      each record, with no value changed. Default for DeGAUSS daymet / narr
-      is `inverse_distance_weighted_4_nearest_cells`.
+      each record, with no value changed. `not_extracted` when the values
+      are delivered at the source's own unit. Default for DeGAUSS daymet /
+      narr is `inverse_distance_weighted_4_nearest_cells`.
     examples:
     - value: inverse_distance_weighted_4_nearest_cells
       description: DeGAUSS default for point extraction (Daymet Tmax scenario)
@@ -717,6 +718,14 @@ enums:
         see_also:
         - https://h3geo.org/docs/api/indexing/
         - https://h3-pandas.readthedocs.io/en/latest/h3pandas.html
+      not_extracted:
+        description: >-
+          The values are delivered at the unit the source published them
+          for, e.g. a table the source publishes per county, delivered as
+          it is: nothing was read off, blended, aggregated or indexed.
+          `target_geography_type` is then the source's own unit.
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
       intersection_area_proportion:
         description: >-
           Value = fraction of the target cell covered by the source feature
