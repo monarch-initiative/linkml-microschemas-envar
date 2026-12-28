@@ -330,9 +330,9 @@ slots:
     range: string
     description: >-
       The producer's own code for the processing level of the delivered
-      resource, verbatim. It can rank resources inside a class of
-      `resource_processing_level`. Compare codes only between resources of
-      one producer and dataset.
+      resource, verbatim: `mri:processingLevel` of ISO 19115-1. It can rank
+      resources inside a class of `resource_processing_level`. Compare codes
+      only between resources of one producer and dataset.
     examples:
     - value: a01
       description: C-HER 2024 state-level TIGER resource
@@ -572,11 +572,13 @@ enums:
     description: >-
       How far a producer has processed a delivered resource from its source.
       The classes are the data-level categories of C-HER (ORNL/TM-2026/4743,
-      §2.2.1). They count from the source as published, not from the
-      instrument as the NASA EOSDIS levels 0 to 4 do: an unchanged copy of a
-      Level 3 product is `raw`.
+      §2.2.1), plus `quality_controlled` from the ARM data levels. They count
+      from the source as published, not from the instrument as the NASA
+      EOSDIS levels 0 to 4 do: an unchanged copy of a Level 3 product is
+      `raw`.
     see_also:
     - https://doi.org/10.2172/3451859
+    - https://www.arm.gov/guidance/datause/formatting-and-file-naming-protocols
     - https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-levels
     permissible_values:
       raw:
@@ -590,6 +592,14 @@ enums:
           Basic quality checks or first preparation (C-HER data levels aXX).
         see_also:
         - https://doi.org/10.2172/3451859
+      quality_controlled:
+        description: >-
+          Quality control applied to the values beyond the basic checks of
+          `prepared`, with nothing added or calculated (ARM data levels b1 to
+          b9). The public C-HER list has no such class; a C-HER code bXX
+          goes here.
+        see_also:
+        - https://www.arm.gov/guidance/datause/formatting-and-file-naming-protocols
       value_added:
         description: >-
           Quality-controlled, with further processing or enrichment that

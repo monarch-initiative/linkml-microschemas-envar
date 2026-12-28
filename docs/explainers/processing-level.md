@@ -16,6 +16,7 @@ delivered_resource:
 |---|---|---|
 | `raw` | source data imported without substantive transformation | `000` |
 | `prepared` | basic quality checks or first preparation | `aXX` |
+| `quality_controlled` | quality control applied to the values, nothing added (ARM data levels `b1` to `b9`) | none in the public list; `bXX` goes here |
 | `value_added` | quality-controlled, with further processing or enrichment | `cXX` |
 | `derived` | calculated from other tables | `dXX` |
 | `modeled` | output of a model | `mXX` |
@@ -30,6 +31,7 @@ spatial_reference:
 ## Level and code
 - The level is one value for the whole table. The status of single values is `value_status_column`.
 - The level counts from the source as published, not from the instrument as the NASA EOSDIS levels 0 to 4 do. An unchanged copy of a Level 3 product is `raw`.
+- The producer's own word for the level goes into the code and is not copied into the level. gaiaCatalog has `data_level: derived` on its PM2.5 table, which was imported, had repeated geometry points removed and was reprojected (its `process_step`), with no value changed: that is `prepared` here, with `derived` as the code.
 - The code is the producer's own label, copied as written. The number after the letter ranks tables inside a class. The same code can mean different things in two datasets, so compare codes only between tables of one producer and dataset.
 
 ## Indexed or redistributed
@@ -44,7 +46,7 @@ If the rows of a unit are aggregated after the indexing, that aggregation is the
 | Question | Decision |
 |---|---|
 | Where the slots live and their names | On `DeliveredResource`, as `resource_processing_level` and `resource_processing_level_code`, like the other `resource_` slots. The level describes the delivered table, not the upstream product. |
-| Which levels | The five classes of the public C-HER report under neutral names. `derived` and `modeled` overlap with `exposure_model_type`; the level describes the table, the model type the method. |
+| Which levels | The five classes of the public C-HER report under neutral names, plus `quality_controlled` from the [ARM data levels](https://www.arm.gov/guidance/datause/formatting-and-file-naming-protocols) (`b1`, QC checks applied to measurements). `derived` and `modeled` overlap with `exposure_model_type`; the level describes the table, the model type the method. |
 | Keep the producer's code | Yes, as optional free text. |
 | Indexed only | A value of `extraction_method`, no extra slot. |
 
@@ -54,4 +56,4 @@ If the rows of a unit are aggregated after the indexing, that aggregation is the
 | `resource_processing_level` | full in C-HER (the data-level categories of the metadata overview, §2.2.1); partial in gaiaCatalog (a `dataProcessingLevel` term set without listed levels, and `data_level: derived` in one example); CHEL, amadeus, DeGAUSS and CDIF have no level |
 | `resource_processing_level_code` | full in C-HER (the two-digit suffix); partial in gaiaCatalog (`termCode`) |
 
-The issue text speaks of six C-HER levels with a separate quality-controlled one. The public report has five, so there is no `quality_controlled` value.
+The issue text speaks of six C-HER levels with a separate quality-controlled one. The public report has five; `quality_controlled` follows the ARM `b` levels, and none of the six reference sources has a class for it.
