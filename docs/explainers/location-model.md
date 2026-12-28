@@ -1,6 +1,6 @@
 # Where the person was: location model and places
 
-Issue [#9](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/9).
+Explainer for [#130](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/130), which adds `location_model` and the slots for a list of places and for recorded positions to the linkage ([#9](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/9)).
 
 A value linked at the home address assumes the person was at home all day. `location_model` states that assumption, and two other cases get their own slots: a list of fixed places (home and work), and positions recorded for the person.
 
