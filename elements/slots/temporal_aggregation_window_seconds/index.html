@@ -1035,6 +1035,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../explainers/diurnal-partition-and-grains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts of the day and new time grains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../explainers/processing-level/" class="md-nav__link">
         
   
@@ -1282,7 +1310,7 @@
 
 
 <h1 id="slot-aggregation-window-seconds-temporal_aggregation_window_seconds">Slot: Aggregation Window (seconds) (temporal_aggregation_window_seconds)</h1>
-<p><em>Redundant with <code>temporal_resolution</code> but explicit for machine use; e.g. 86400 for daily, 3600 for hourly.</em></p>
+<p><em>Redundant with <code>temporal_resolution</code> but explicit for machine use; e.g. 86400 for daily, 3600 for hourly. It is the step between two values, also when the values cover part of the step: 86400 for a daily night mean, not the length of the night. For <code>sub_hourly</code> it is the only place the step is given (120 for a value every 2 minutes) and is mandatory. Leave out for <code>irregular</code>, <code>event_based</code>, <code>snapshot</code> and <code>not_applicable</code>, which have no fixed window.</em></p>
 <p><strong>Tier:</strong> <code>recommended</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>A machine-checkable twin of <code>temporal_resolution</code>: an explicit numeric window (86400 for daily) lets validators verify the declared grain arithmetically instead of interpreting an enum label, catching a mislabelled resolution before it corrupts a temporal join.</p>
@@ -1424,8 +1452,12 @@
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The same &quot;how long is one time step&quot; answer, but written as a plain number</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of seconds — a day is 86,400 seconds. Computers can check and compare numbers</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">much more reliably than words like &quot;daily&quot;, so the redundancy is deliberate.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Redundant with `temporal_resolution` but explicit for machine use; e.g.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">86400 for daily, 3600 for hourly.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Redundant</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">`temporal_resolution`</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">machine</span><span class="nv"> </span><span class="s">use;</span><span class="nv"> </span><span class="s">e.g.</span>
+<span class="w">  </span><span class="s">86400</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">daily,</span><span class="nv"> </span><span class="s">3600</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">hourly.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">step</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">values,</span><span class="nv"> </span><span class="s">also</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">  </span><span class="s">values</span><span class="nv"> </span><span class="s">cover</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">step:</span><span class="nv"> </span><span class="s">86400</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">night</span><span class="nv"> </span><span class="s">mean,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">length</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">  </span><span class="s">night.</span><span class="nv"> </span><span class="s">For</span><span class="nv"> </span><span class="s">`sub_hourly`</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">place</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">step</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">(120</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span>
+<span class="w">  </span><span class="s">every</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">minutes)</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">mandatory.</span><span class="nv"> </span><span class="s">Leave</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">`irregular`,</span><span class="nv"> </span><span class="s">`event_based`,</span><span class="nv"> </span><span class="s">`snapshot`</span>
+<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">`not_applicable`,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">have</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">window.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Aggregation Window (seconds)</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;86400&#39;</span>

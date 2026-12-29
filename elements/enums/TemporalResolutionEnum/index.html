@@ -1035,6 +1035,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../explainers/diurnal-partition-and-grains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts of the day and new time grains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../explainers/processing-level/" class="md-nav__link">
         
   
@@ -1216,7 +1244,13 @@
 <tr>
 <td>instantaneous</td>
 <td>None</td>
-<td>Instantaneous snapshot at a timestamp</td>
+<td>A series of values that each hold for one instant, where the step between the...</td>
+<td></td>
+</tr>
+<tr>
+<td>sub_hourly</td>
+<td>None</td>
+<td>More than one value per hour at a fixed step</td>
 <td></td>
 </tr>
 <tr>
@@ -1232,10 +1266,40 @@
 <td>Title: 3-hourly<br></td>
 </tr>
 <tr>
+<td>six_hourly</td>
+<td>None</td>
+<td>One value per 6-hour window</td>
+<td>Title: 6-hourly<br></td>
+</tr>
+<tr>
+<td>twelve_hourly</td>
+<td>None</td>
+<td>One value per 12-hour window</td>
+<td>Title: 12-hourly<br></td>
+</tr>
+<tr>
 <td>daily</td>
 <td>None</td>
 <td>One value per day</td>
 <td></td>
+</tr>
+<tr>
+<td>weekly</td>
+<td>None</td>
+<td>One value per week</td>
+<td></td>
+</tr>
+<tr>
+<td>eight_day</td>
+<td>None</td>
+<td>One value per 8-day window</td>
+<td>Title: 8-day<br></td>
+</tr>
+<tr>
+<td>sixteen_day</td>
+<td>None</td>
+<td>One value per 16-day window</td>
+<td>Title: 16-day<br></td>
 </tr>
 <tr>
 <td>monthly</td>
@@ -1253,6 +1317,36 @@
 <td>annual</td>
 <td>None</td>
 <td>One value per year</td>
+<td></td>
+</tr>
+<tr>
+<td>decadal</td>
+<td>None</td>
+<td>One value per ten years, e</td>
+<td></td>
+</tr>
+<tr>
+<td>irregular</td>
+<td>None</td>
+<td>Values at intervals that are not fixed</td>
+<td></td>
+</tr>
+<tr>
+<td>event_based</td>
+<td>None</td>
+<td>One value per event and none between events, e</td>
+<td></td>
+</tr>
+<tr>
+<td>snapshot</td>
+<td>None</td>
+<td>One state at a single time, with no series</td>
+<td></td>
+</tr>
+<tr>
+<td>not_applicable</td>
+<td>None</td>
+<td>The table has no time axis</td>
 <td></td>
 </tr>
 </tbody>
@@ -1291,7 +1385,19 @@
 <span class="nt">permissible_values</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">instantaneous</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">instantaneous</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Instantaneous snapshot at a timestamp.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;A</span><span class="nv"> </span><span class="s">series</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">hold</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">instant,</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">step</span>
+<span class="w">      </span><span class="s">between</span><span class="nv"> </span><span class="s">them</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">stated.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">step</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">known,</span><span class="nv"> </span><span class="s">give</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">grain</span><span class="nv"> </span><span class="s">with</span>
+<span class="w">      </span><span class="s">`temporal_aggregation_method:</span><span class="nv"> </span><span class="s">point_in_time`:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">spot</span><span class="nv"> </span><span class="s">reading</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">hour</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`hourly`.</span>
+<span class="w">      </span><span class="s">For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">single</span><span class="nv"> </span><span class="s">state</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">series</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">`snapshot`.&#39;</span>
+<span class="w">  </span><span class="nt">sub_hourly</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sub_hourly</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;More</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">hour</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">step.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">every</span>
+<span class="w">      </span><span class="s">such</span><span class="nv"> </span><span class="s">grain:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">exact</span><span class="nv"> </span><span class="s">step</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`temporal_aggregation_window_seconds`,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">sensor</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">reports</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">minutes</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`sub_hourly`</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">120.</span><span class="nv"> </span><span class="s">GOES-R</span><span class="nv"> </span><span class="s">ABI</span><span class="nv"> </span><span class="s">has</span>
+<span class="w">      </span><span class="s">an</span><span class="nv"> </span><span class="s">image</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">US</span><span class="nv"> </span><span class="s">mainland</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">5</span><span class="nv"> </span><span class="s">minutes</span><span class="nv"> </span><span class="s">(300)</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">full</span><span class="nv"> </span><span class="s">disk</span><span class="nv"> </span><span class="s">every</span>
+<span class="w">      </span><span class="s">10</span><span class="nv"> </span><span class="s">minutes</span><span class="nv"> </span><span class="s">(600).&#39;</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/advanced-baseline-imager-abi</span>
 <span class="w">  </span><span class="nt">hourly</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hourly</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per hour.</span>
@@ -1299,9 +1405,39 @@
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">three_hourly</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per 3-hour window (NARR sub-daily).</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3-hourly</span>
+<span class="w">  </span><span class="nt">six_hourly</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">six_hourly</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per 6-hour window.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6-hourly</span>
+<span class="w">  </span><span class="nt">twelve_hourly</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">twelve_hourly</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per 12-hour window.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12-hourly</span>
 <span class="w">  </span><span class="nt">daily</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">daily</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per day.</span>
+<span class="w">  </span><span class="nt">weekly</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">weekly</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;One</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">week.</span><span class="nv"> </span><span class="s">C-HER</span><span class="nv"> </span><span class="s">temporal</span><span class="nv"> </span><span class="s">resolution</span><span class="nv"> </span><span class="s">code</span><span class="nv"> </span><span class="s">`W00`.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">start</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">week</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">recorded:</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">ISO</span><span class="nv"> </span><span class="s">week</span><span class="nv"> </span><span class="s">starts</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">Monday,</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">MMWR</span><span class="nv"> </span><span class="s">week</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">Sunday,</span>
+<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">rolling</span><span class="nv"> </span><span class="s">7-day</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">day.&#39;</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.2172/3451859</span>
+<span class="w">  </span><span class="nt">eight_day</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eight_day</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per 8-day window. The amadeus MODIS vignette lists MOD11A2,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">&quot;Terra 8-day land surface temperature and emissivity&quot;, with the cadence &quot;Once</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">every 8 days&quot;.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8-day</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/amadeus/blob/a620aca/vignettes/modis_workflow.Rmd</span>
+<span class="w">  </span><span class="nt">sixteen_day</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sixteen_day</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per 16-day window. The amadeus MODIS vignette lists MOD13A2,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">&quot;Terra 16-day vegetation indices&quot;, with the cadence &quot;Once every 16 days&quot;.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16-day</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/NIEHS/amadeus/blob/a620aca/vignettes/modis_workflow.Rmd</span>
 <span class="w">  </span><span class="nt">monthly</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">monthly</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per calendar month.</span>
@@ -1311,6 +1447,34 @@
 <span class="w">  </span><span class="nt">annual</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">annual</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per year.</span>
+<span class="w">  </span><span class="nt">decadal</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decadal</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per ten years, e.g. the counts of the US decennial census.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.census.gov/programs-surveys/decennial-census.html</span>
+<span class="w">  </span><span class="nt">irregular</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">irregular</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Values at intervals that are not fixed. C-HER temporal resolution</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">code `IRR`.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.2172/3451859</span>
+<span class="w">  </span><span class="nt">event_based</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">event_based</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One value per event and none between events, e.g. MTBS burn severity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and extent, one record per large fire.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.mtbs.gov/</span>
+<span class="w">  </span><span class="nt">snapshot</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One state at a single time, with no series. C-HER temporal resolution</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">code `SNP`.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.2172/3451859</span>
+<span class="w">  </span><span class="nt">not_applicable</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not_applicable</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The table has no time axis. C-HER temporal resolution code `000`.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.2172/3451859</span>
 </code></pre></div>
 </details>
 </div>

@@ -1035,6 +1035,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../explainers/diurnal-partition-and-grains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts of the day and new time grains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../explainers/processing-level/" class="md-nav__link">
         
   
@@ -1293,7 +1321,7 @@
 
 
 <h1 id="slot-temporal-aggregation-method-temporal_aggregation_method">Slot: Temporal Aggregation Method (temporal_aggregation_method)</h1>
-<p><em>How the value summarises sub-period values. Maps 1:1 to CF cell_methods.</em></p>
+<p><em>How the value summarises sub-period values. Maps 1:1 to CF cell_methods. A <code>snapshot</code> and a table with no time axis (<code>not_applicable</code>) have no window to summarise: use <code>point_in_time</code>.</em></p>
 <p><strong>Tier:</strong> <code>core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>"Daily maximum" and "daily mean" temperature are different exposures with different health associations, and this is the field that separates them. Omitting it lets two studies silently compare a maximum against a mean and reach opposite conclusions about the same heat event.</p>
@@ -1440,7 +1468,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">single number was kept — the highest, the average, the total. The hottest moment</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a day and the average across the whole day can differ by many degrees, so</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it matters which one the value represents.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">How the value summarises sub-period values. Maps 1:1 to CF cell_methods.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">summarises</span><span class="nv"> </span><span class="s">sub-period</span><span class="nv"> </span><span class="s">values.</span><span class="nv"> </span><span class="s">Maps</span><span class="nv"> </span><span class="s">1:1</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">CF</span><span class="nv"> </span><span class="s">cell_methods.</span>
+<span class="w">  </span><span class="s">A</span><span class="nv"> </span><span class="s">`snapshot`</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">table</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">axis</span><span class="nv"> </span><span class="s">(`not_applicable`)</span><span class="nv"> </span><span class="s">have</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">to</span>
+<span class="w">  </span><span class="s">summarise:</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">`point_in_time`.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal Aggregation Method</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maximum</span>

@@ -1035,6 +1035,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../explainers/diurnal-partition-and-grains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts of the day and new time grains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../explainers/processing-level/" class="md-nav__link">
         
   
@@ -1293,7 +1321,7 @@
 
 
 <h1 id="slot-temporal-alignment-temporal_alignment">Slot: Temporal Alignment (temporal_alignment)</h1>
-<p><em>Position of the timestamp relative to the window a value covers. For a value labelled with a date, month or year, use <code>interval</code>: the label names the whole window, and <code>day_boundary_convention</code> says which date a daily window is filed under.</em></p>
+<p><em>Position of the timestamp relative to the window a value covers. For a value labelled with a date, month or year, use <code>interval</code>: the label names the whole window, and <code>day_boundary_convention</code> says which date a daily window is filed under. A daily value of a part of the day that passes midnight (<code>diurnal_partition</code>) is the exception: <code>start</code> when its date is the one on which the part begins, <code>end</code> when it is the one on which it ends.</em></p>
 <p><strong>Tier:</strong> <code>recommended</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>An hourly or 3-hourly value stamped 12:00 can cover the window that starts, is centred on or ends at 12:00. Joining it to an event time without knowing which shifts the exposure by up to one window.</p>
@@ -1441,7 +1469,9 @@
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Position</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">timestamp</span><span class="nv"> </span><span class="s">relative</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">covers.</span><span class="nv"> </span><span class="s">For</span>
 <span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">labelled</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">month</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year,</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">`interval`:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">label</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">the</span>
 <span class="w">  </span><span class="s">whole</span><span class="nv"> </span><span class="s">window,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">`day_boundary_convention`</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">window</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">filed</span>
-<span class="w">  </span><span class="s">under.&#39;</span>
+<span class="w">  </span><span class="s">under.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">daily</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">passes</span><span class="nv"> </span><span class="s">midnight</span><span class="nv"> </span><span class="s">(`diurnal_partition`)</span>
+<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">exception:</span><span class="nv"> </span><span class="s">`start`</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">begins,</span><span class="nv"> </span><span class="s">`end`</span>
+<span class="w">  </span><span class="s">when</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">ends.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporal Alignment</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interval</span>

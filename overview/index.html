@@ -1288,21 +1288,21 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>Temporal Resolution</strong><br><small><code>temporal_resolution</code> · <a href="#temporal-resolution">Temporal Resolution</a> value</small></td>
-<td>Temporal grain of the values in the record. The grain of the source product is <code>native_temporal_resolution</code>.<br>💡 <em>How often does this dataset produce a number — one per hour, one per day, one per year? A daily temperature and a yearly average temperature are very different things, so you need to know which kind of value you are looking at before comparing anything.</em><br>↗ <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#time-coordinate">CF Conventions</a></td>
+<td>Temporal grain of the values in the record. The grain of the source product is <code>native_temporal_resolution</code>.<br>💡 <em>How often does this dataset produce a number — one per hour, one per day, one per year? A daily temperature and a yearly average temperature are very different things, so you need to know which kind of value you are looking at before comparing anything.</em><br>↗ <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#time-coordinate">CF Conventions</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/">monarch-initiative.github.io</a></td>
 <td>A daily value and an annual value of the same variable are different exposures with different health associations; without the native grain an analyst cannot tell whether a series supports an acute (day-level) analysis or only a chronic one, and silent resampling between products goes undetected.</td>
 <td><code>daily</code> — Daymet Tmax — one value per day.<br><code>annual</code> — ACAG satellite PM2.5 — one value per year.</td>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
 <td><strong>Temporal Aggregation Method</strong><br><small><code>temporal_aggregation_method</code> · <a href="#temporal-aggregation-method">Temporal Aggregation Method</a> value</small></td>
-<td>How the value summarises sub-period values. Maps 1:1 to CF cell_methods.<br>💡 <em>Within each time window there are many raw measurements; this says which single number was kept — the highest, the average, the total. The hottest moment of a day and the average across the whole day can differ by many degrees, so it matters which one the value represents.</em><br>↗ <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods">CF cell_methods</a></td>
+<td>How the value summarises sub-period values. Maps 1:1 to CF cell_methods. A <code>snapshot</code> and a table with no time axis (<code>not_applicable</code>) have no window to summarise: use <code>point_in_time</code>.<br>💡 <em>Within each time window there are many raw measurements; this says which single number was kept — the highest, the average, the total. The hottest moment of a day and the average across the whole day can differ by many degrees, so it matters which one the value represents.</em><br>↗ <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-methods">CF cell_methods</a></td>
 <td>"Daily maximum" and "daily mean" temperature are different exposures with different health associations, and this is the field that separates them. Omitting it lets two studies silently compare a maximum against a mean and reach opposite conclusions about the same heat event.</td>
 <td><code>maximum</code> — Daily Tmax — <code>time: maximum</code> in CF.<br><code>mean</code> — Annual-mean PM2.5 — <code>time: mean</code> in CF.</td>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
 <td><strong>Aggregation Window (seconds)</strong><br><small><code>temporal_aggregation_window_seconds</code> · whole number</small></td>
-<td>Redundant with <code>temporal_resolution</code> but explicit for machine use; e.g. 86400 for daily, 3600 for hourly.<br>💡 <em>The same "how long is one time step" answer, but written as a plain number of seconds — a day is 86,400 seconds. Computers can check and compare numbers much more reliably than words like "daily", so the redundancy is deliberate.</em></td>
+<td>Redundant with <code>temporal_resolution</code> but explicit for machine use; e.g. 86400 for daily, 3600 for hourly. It is the step between two values, also when the values cover part of the step: 86400 for a daily night mean, not the length of the night. For <code>sub_hourly</code> it is the only place the step is given (120 for a value every 2 minutes) and is mandatory. Leave out for <code>irregular</code>, <code>event_based</code>, <code>snapshot</code> and <code>not_applicable</code>, which have no fixed window.<br>💡 <em>The same "how long is one time step" answer, but written as a plain number of seconds — a day is 86,400 seconds. Computers can check and compare numbers much more reliably than words like "daily", so the redundancy is deliberate.</em></td>
 <td>A machine-checkable twin of <code>temporal_resolution</code>: an explicit numeric window (86400 for daily) lets validators verify the declared grain arithmetically instead of interpreting an enum label, catching a mislabelled resolution before it corrupts a temporal join.</td>
 <td><code>86400</code> — Daily window (Daymet Tmax).<br><code>31536000</code> — Annual window (satellite PM2.5).</td>
 <td>🟨 Recommended</td>
@@ -1315,8 +1315,29 @@ name and value type in small print), then four columns:</p>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
+<td><strong>Diurnal Partition</strong><br><small><code>diurnal_partition</code> · <a href="#diurnal-partition">Diurnal Partition</a> value</small></td>
+<td>Part of the day the values cover, when they cover only the day, only the evening or only the night. Independent of <code>temporal_resolution</code>: a monthly mean of night values is <code>monthly</code> with <code>diurnal_partition: night</code>. Leave out when the values cover the whole 24 hours (a daily mean, the EU day-evening-night noise index Lden) or have no time axis. A part that passes midnight (a night of 23:00 to 07:00) is one value and is not cut at midnight. Which date a daily value of such a part has is in <code>temporal_alignment</code>: <code>start</code> for the date on which the part begins, <code>end</code> for the date on which it ends. <code>temporal_aggregation_window_seconds</code> stays the step between values.<br>💡 <em>Some datasets only count the daytime, the evening or the night. This says which, so a night-time temperature is not mistaken for the temperature of the whole day.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/">monarch-initiative.github.io</a></td>
+<td>A day value and a night value of the same variable at the same grain are different exposures. Without this slot a monthly mean of night temperatures reads as a monthly mean temperature.</td>
+<td><code>night</code> — MOD11A1 <code>LST_Night_1km</code>, land surface temperature of the night observation.<br><code>day</code> — Daymet <code>srad</code>, shortwave radiation averaged over the daylight period.</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Diurnal Partition Basis</strong><br><small><code>diurnal_partition_basis</code> · <a href="#diurnal-partition-basis">Diurnal Partition Basis</a> value</small></td>
+<td>How day, evening and night are told apart for <code>diurnal_partition</code>. Not the day boundary: <code>day_boundary_convention</code> says where a 24-hour day starts and ends. The parts are not pieces of that 24-hour day: a night can pass its boundary (see <code>diurnal_partition</code>). Mandatory when <code>diurnal_partition</code> is given; <code>unknown</code> when the source does not state it.<br>💡 <em>"Night" can mean when it is dark, a fixed stretch such as 11 pm to 7 am, or the moment a satellite passes over at night. This says which one the dataset uses.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/">monarch-initiative.github.io</a></td>
+<td>Night from sunset to sunrise changes length over the year and with latitude, night as fixed clock hours does not, and a satellite night value is one observation. Two night values are only comparable when the rule that separates day from night is known.</td>
+<td><code>sunrise_sunset</code> — Daymet <code>srad</code>, averaged over the time the sun is above the horizon.<br><code>fixed_local_hours</code> — EU noise indicator Lnight, 23:00 to 07:00 local time by default.</td>
+<td>🟧 Core (conditional)</td>
+</tr>
+<tr>
+<td><strong>Diurnal Partition Hours</strong><br><small><code>diurnal_partition_hours</code> · text</small></td>
+<td>Local clock time of the part of the day named in <code>diurnal_partition</code>, on the 24-hour clock. For <code>diurnal_partition_basis: fixed_local_hours</code> the hours of the part as <code>hh:mm-hh:mm</code>, start first, and mandatory; a range that passes midnight ends before it starts: <code>23:00-07:00</code>. For <code>satellite_overpass</code> the nominal local time of the observation as one time <code>hh:mm</code>, when the source states it: two night values taken at 22:30 and at 01:30 are different exposures. Leave out for <code>sunrise_sunset</code>, where the hours change with the date and the place. <code>time_zone</code> says which local clock is meant.<br>💡 <em>When night means fixed clock hours, this gives the hours, for example 11 pm to 7 am.</em><br>↗ <a href="https://eur-lex.europa.eu/eli/dir/2002/49/oj">eur-lex.europa.eu</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/diurnal-partition-and-grains/">monarch-initiative.github.io</a></td>
+<td><code>fixed_local_hours</code> says that night is a fixed stretch of the clock, not which one. Directive 2002/49/EC sets 23:00 to 07:00 as the default and lets each member state choose the start of the day, so two Lnight values can cover different hours.</td>
+<td><code>23:00-07:00</code> — EU noise indicator Lnight, default night period of Directive 2002/49/EC.<br><code>22:30</code> — MOD11A1 night observation: Terra passes at about 10:30 and 22:30 local solar time, Aqua (MYD11A1) at about 13:30 and 01:30.<br><code>22:00-06:00</code> — Night period of a member state that starts the day at 06:00; the directive leaves the start of the day to the member state.</td>
+<td>🟧 Core (conditional)</td>
+</tr>
+<tr>
 <td><strong>Temporal Alignment</strong><br><small><code>temporal_alignment</code> · <a href="#temporal-alignment">Temporal Alignment</a> value</small></td>
-<td>Position of the timestamp relative to the window a value covers. For a value labelled with a date, month or year, use <code>interval</code>: the label names the whole window, and <code>day_boundary_convention</code> says which date a daily window is filed under.<br>💡 <em>A clock time on an hourly average can mean the hour that starts then or the hour that ends then. This says which.</em><br>↗ <a href="https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml">github.com</a> · <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries">CF Conventions</a></td>
+<td>Position of the timestamp relative to the window a value covers. For a value labelled with a date, month or year, use <code>interval</code>: the label names the whole window, and <code>day_boundary_convention</code> says which date a daily window is filed under. A daily value of a part of the day that passes midnight (<code>diurnal_partition</code>) is the exception: <code>start</code> when its date is the one on which the part begins, <code>end</code> when it is the one on which it ends.<br>💡 <em>A clock time on an hourly average can mean the hour that starts then or the hour that ends then. This says which.</em><br>↗ <a href="https://github.com/NIEHS/HEW_Catalog_Data_Model/blob/develop/hew-model/schema/modules/hew_ext_geospatial.yaml">github.com</a> · <a href="https://cfconventions.org/cf-conventions/cf-conventions.html#cell-boundaries">CF Conventions</a></td>
 <td>An hourly or 3-hourly value stamped 12:00 can cover the window that starts, is centred on or ends at 12:00. Joining it to an event time without knowing which shifts the exposure by up to one window.</td>
 <td><code>interval</code> — Daymet Tmax, labelled with the date of the day it covers.<br><code>end</code> — An hourly mean stamped 12:00 for the hour 11:00 to 12:00.</td>
 <td>🟨 Recommended</td>
@@ -1405,7 +1426,11 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>instantaneous</strong></td>
-<td>Instantaneous snapshot at a timestamp.</td>
+<td>A series of values that each hold for one instant, where the step between them is not stated. When the step is known, give it as the grain with <code>temporal_aggregation_method: point_in_time</code>: a spot reading every hour is <code>hourly</code>. For a single state with no series use <code>snapshot</code>.</td>
+</tr>
+<tr>
+<td><strong>sub hourly</strong></td>
+<td>More than one value per hour at a fixed step. One value for every such grain: the exact step is in <code>temporal_aggregation_window_seconds</code>, so a sensor that reports every 2 minutes is <code>sub_hourly</code> with 120. GOES-R ABI has an image of the US mainland every 5 minutes (300) and of the full disk every 10 minutes (600).</td>
 </tr>
 <tr>
 <td><strong>hourly</strong></td>
@@ -1416,8 +1441,28 @@ name and value type in small print), then four columns:</p>
 <td>One value per 3-hour window (NARR sub-daily).</td>
 </tr>
 <tr>
+<td><strong>6-hourly</strong></td>
+<td>One value per 6-hour window.</td>
+</tr>
+<tr>
+<td><strong>12-hourly</strong></td>
+<td>One value per 12-hour window.</td>
+</tr>
+<tr>
 <td><strong>daily</strong></td>
 <td>One value per day.</td>
+</tr>
+<tr>
+<td><strong>weekly</strong></td>
+<td>One value per week. C-HER temporal resolution code <code>W00</code>. The start of the week is not recorded: an ISO week starts on Monday, an MMWR week on Sunday, a rolling 7-day window on any day.</td>
+</tr>
+<tr>
+<td><strong>8-day</strong></td>
+<td>One value per 8-day window. The amadeus MODIS vignette lists MOD11A2, "Terra 8-day land surface temperature and emissivity", with the cadence "Once every 8 days".</td>
+</tr>
+<tr>
+<td><strong>16-day</strong></td>
+<td>One value per 16-day window. The amadeus MODIS vignette lists MOD13A2, "Terra 16-day vegetation indices", with the cadence "Once every 16 days".</td>
 </tr>
 <tr>
 <td><strong>monthly</strong></td>
@@ -1430,6 +1475,26 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>annual</strong></td>
 <td>One value per year.</td>
+</tr>
+<tr>
+<td><strong>decadal</strong></td>
+<td>One value per ten years, e.g. the counts of the US decennial census.</td>
+</tr>
+<tr>
+<td><strong>irregular</strong></td>
+<td>Values at intervals that are not fixed. C-HER temporal resolution code <code>IRR</code>.</td>
+</tr>
+<tr>
+<td><strong>event based</strong></td>
+<td>One value per event and none between events, e.g. MTBS burn severity and extent, one record per large fire.</td>
+</tr>
+<tr>
+<td><strong>snapshot</strong></td>
+<td>One state at a single time, with no series. C-HER temporal resolution code <code>SNP</code>.</td>
+</tr>
+<tr>
+<td><strong>not applicable</strong></td>
+<td>The table has no time axis. C-HER temporal resolution code <code>000</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1539,6 +1604,58 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>not applicable</strong></td>
 <td>No day boundary applies — e.g. an annual or monthly aggregate where the sub-daily window is not a meaningful concept (SPEC §5).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diurnal-partition">Diurnal Partition<a class="headerlink" href="#diurnal-partition" title="Permanent link">¶</a></h3>
+<p>Part of the day the values cover.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>day</strong></td>
+<td>The day part only, e.g. MOD11A1 <code>LST_Day_1km</code> or Daymet <code>srad</code>, an average over the daylight period.</td>
+</tr>
+<tr>
+<td><strong>evening</strong></td>
+<td>The evening only, where the source separates it from day and night. The EU noise indicator Levening covers 19:00 to 23:00 local time by default (Directive 2002/49/EC, Annex I).</td>
+</tr>
+<tr>
+<td><strong>night</strong></td>
+<td>The night part only, e.g. MOD11A1 <code>LST_Night_1km</code> or the EU noise indicator Lnight.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diurnal-partition-basis">Diurnal Partition Basis<a class="headerlink" href="#diurnal-partition-basis" title="Permanent link">¶</a></h3>
+<p>How the parts of the day are separated.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>sunrise sunset</strong></td>
+<td>Day is the time the sun is above the horizon at the location. Daymet averages <code>srad</code> over this period, taking a flat horizon, and gives its length as <code>dayl</code>.</td>
+</tr>
+<tr>
+<td><strong>fixed local hours</strong></td>
+<td>The parts of the day are fixed clock hours in local time, given in <code>diurnal_partition_hours</code>. Directive 2002/49/EC, Annex I, sets day 07:00 to 19:00, evening 19:00 to 23:00 and night 23:00 to 07:00 as defaults for the EU noise indicators.</td>
+</tr>
+<tr>
+<td><strong>satellite overpass</strong></td>
+<td>The value is the day or the night observation of a satellite. MOD11A1 gives the local time of each observation as <code>Day_view_time</code> and <code>Night_view_time</code>. The nominal local time goes in <code>diurnal_partition_hours</code>.</td>
+</tr>
+<tr>
+<td><strong>unknown</strong></td>
+<td>The source does not state how the parts of the day were separated.</td>
 </tr>
 </tbody>
 </table>
