@@ -181,6 +181,20 @@ def test_participant_coverage_is_a_percentage(schema_view: SchemaView, pct: floa
     assert (not report.results) == valid
 
 
+@pytest.mark.parametrize("level, valid", [("prepared", True), ("quality_controlled", True), ("b01", False)])
+def test_processing_level_is_a_class_and_the_code_is_free_text(schema_view: SchemaView, level: str, valid: bool) -> None:
+    record = {"resource_processing_level": level, "resource_processing_level_code": "b01"}  # ARM-style QC level
+    report = validate(record, schema_view.schema, "DeliveredResource")
+    assert (not report.results) == valid
+
+
+@pytest.mark.parametrize("method, valid", [("containing_unit_assignment", True), ("not_extracted", True), ("none", False)])
+def test_extraction_method_covers_tables_with_no_reduction(schema_view: SchemaView, method: str, valid: bool) -> None:
+    record = yaml.safe_load((VALID_DIR / f"{TARGET_CLASS}-pm25_county_unlinked.yaml").read_text())
+    record["spatial_reference"]["extraction_method"] = method
+    assert (not _messages(schema_view, record)) == valid
+
+
 @pytest.mark.parametrize(
     "slot, value, valid",
     [
