@@ -21,6 +21,7 @@ Plain-language explainers of schema changes and decisions, each with a worked ex
 | [Months covered](months-covered.md) | `months_covered` | [#28](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/28) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) |
 | [Exposure concepts](concept-mappings.md) | `concept_mappings` | [#77](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/77) | [#119](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/119) |
 | [Grain and clock of the source product](source-clock.md) | `native_temporal_resolution`, `native_time_zone` | [#107](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/107) | [#120](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/120) |
+| [Parts of the day and new time grains](diurnal-partition-and-grains.md) | `temporal_resolution`, `diurnal_partition`, `diurnal_partition_basis`, `diurnal_partition_hours` | [#44](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/44) | [#123](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/123) |
 | [Processing level of the delivered table](processing-level.md) | `resource_processing_level`, `resource_processing_level_code`, `extraction_method` | [#48](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/48) | [#124](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/124) |
 
 The slots link back to their explainer in `see_also`.

@@ -220,6 +220,69 @@ def test_day_boundary_accepts_fixed_hour_days(checker, convention):
     assert report.valid, report.validation_messages
 
 
+NIGHT = {"diurnal_partition": "night", "diurnal_partition_basis": "unknown"}
+
+
+def _temporal(checker, **slots):
+    """Validation messages and blocking slots of tmax_core with the given temporal slots set."""
+    record = yaml.safe_load((VALID_DIR / "EnvironmentalExposureRecord-tmax_core.yaml").read_text())
+    record["temporal_reference"] |= slots
+    report = checker.check(record)
+    return report.validation_messages, report.blocking
+
+
+@pytest.mark.parametrize("resolution", ["six_hourly", "sixteen_day", "monthly", "irregular", "not_applicable"])
+def test_part_of_the_day_combines_with_any_grain(checker, resolution):
+    """The part of the day is a slot next to the grain (#44): each new grain validates with and without it."""
+    assert _temporal(checker, temporal_resolution=resolution)[0] == []
+    if resolution != "not_applicable":
+        assert _temporal(checker, temporal_resolution=resolution, **NIGHT)[0] == []
+
+
+def test_sub_hourly_needs_its_step(checker):
+    """`sub_hourly` is one value for every step below an hour, so the window in seconds is required."""
+    messages, _ = _temporal(checker, temporal_resolution="sub_hourly")
+    assert any("'temporal_aggregation_window_seconds' is a required property" in m for m in messages)
+    assert _temporal(checker, temporal_resolution="sub_hourly", temporal_aggregation_window_seconds=120)[0] == []
+
+
+def test_diurnal_partition_requires_its_basis(checker):
+    """A day, evening or night value makes the basis Core (#44); `unknown` is an answer."""
+    messages, blocking = _temporal(checker, diurnal_partition="night")
+    assert "diurnal_partition_basis" in blocking
+    assert any("'diurnal_partition_basis' is a required property" in m for m in messages)
+    assert _temporal(checker, **NIGHT) == ([], [])
+    assert "diurnal_partition_basis" not in _temporal(checker)[1]
+    messages, _ = _temporal(checker, diurnal_partition_basis="unknown")
+    assert any("'diurnal_partition' is a required property" in m for m in messages)
+
+
+def test_fixed_local_hours_need_the_hours(checker):
+    """Fixed clock hours make the hours Core; a satellite observation may give one local time."""
+    fixed = {"diurnal_partition": "night", "diurnal_partition_basis": "fixed_local_hours"}
+    messages, blocking = _temporal(checker, **fixed)
+    assert "diurnal_partition_hours" in blocking
+    assert any("'diurnal_partition_hours' is a required property" in m for m in messages)
+    assert _temporal(checker, **fixed, diurnal_partition_hours="23:00-07:00") == ([], [])
+    assert _temporal(checker, **fixed, diurnal_partition_hours="23:00")[0], "one time is not a range"
+    overpass = {"diurnal_partition": "night", "diurnal_partition_basis": "satellite_overpass"}
+    assert _temporal(checker, **overpass) == ([], [])
+    assert _temporal(checker, **overpass, diurnal_partition_hours="22:30") == ([], [])
+
+
+@pytest.mark.parametrize("basis", [{}, {"diurnal_partition_basis": "sunrise_sunset"}, {"diurnal_partition_basis": "unknown"}])
+def test_clock_hours_only_with_fixed_hours_or_an_overpass(checker, basis):
+    """Hours with no basis, or with a basis whose hours change with date and place, are rejected."""
+    assert _temporal(checker, diurnal_partition="night", diurnal_partition_hours="23:00-07:00", **basis)[0]
+
+
+@pytest.mark.parametrize("hours", ["11pm-7am", "24:00-07:00", "7:00"])
+def test_diurnal_partition_hours_are_24_hour_clock_times(checker, hours):
+    messages, _ = _temporal(checker, **NIGHT, diurnal_partition_hours=hours)
+    assert any(hours in m for m in messages)
+
+
+
 def test_tool_run_accepts_several_located_inputs(checker):
     """Locator, hash and row count are given per input file, not once per run."""
     path = VALID_DIR / "EnvironmentalExposureRecord-tmax_core.yaml"
