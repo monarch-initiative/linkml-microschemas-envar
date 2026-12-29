@@ -1,0 +1,56 @@
+# TMAX at home and at work (issue #9). The Core record of tmax_core with
+# another linkage block: home outside working hours, work from 09:00 to 17:00
+# on weekdays, the same schedule assumed for everyone.
+schema_version: "0.1"
+provenance_id: "01HFA7K8R3M6XP-daymet-home-work"
+phi_status: no_phi
+subject: "cohort:phoenix_aki_2022"
+
+variable_identity:
+  variable_name: tmax
+  standard_name: CF:air_temperature
+  cf_cell_methods: "time: maximum"
+  units_ucum: Cel
+  concept_status: gap
+  value_data_type: continuous_numeric
+
+data_layout:
+  table_orientation: wide
+  value_column: tmax
+
+spatial_reference:
+  native_geometry:
+    geometry_kind: RegularGrid
+    native_spatial_resolution_m: 1000
+  crs: "EPSG:4326"
+  extraction_method: inverse_distance_weighted_4_nearest_cells
+  target_geography_type: point_residence
+
+temporal_reference:
+  temporal_resolution: daily
+  temporal_aggregation_method: maximum
+  day_boundary_convention: local_midnight
+
+exposure_model:
+  exposure_model_type: spatial_interpolation
+
+source_dataset:
+  source_dataset_name: "Daymet V4 Daily Surface Weather Data"
+  source_dataset_version: "V4 R1"
+
+linkage_method:
+  linkage_strategy: point_extraction_at_location
+  location_model: fixed_places
+  time_at_place_basis: assumed_schedule
+  places:
+  - place_role: home
+    place_clock_hours: "17:00-09:00"
+    address_source: ehr
+  - place_role: work
+    place_clock_hours: "09:00-17:00"
+    place_days_of_week: [1, 2, 3, 4, 5]
+    address_source: survey
+
+tool_run:
+  tool_name: daymet
+  tool_version: "1.0.0"

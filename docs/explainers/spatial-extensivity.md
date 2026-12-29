@@ -36,7 +36,8 @@ variable_identity:
   value_data_type: count
   spatial_extensivity: extensive
 linkage_method:
-  linkage_strategy: buffer_aggregation_around_residence
+  linkage_strategy: buffer_aggregation_around_location
+  location_model: residence_only
   linkage_buffer_radius_m: 500
   linkage_buffer_aggregation_method: mean
 ```

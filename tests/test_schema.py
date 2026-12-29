@@ -313,9 +313,46 @@ def test_only_geographic_unit_subjects_may_omit_linkage(
     report = CompletenessChecker(SCHEMA_PATH, target_class).check(record)
     missing = "'linkage_method' is a required property in /"
     assert report.validation_messages == ([missing] if needs_linkage else [])
-    assert report.blocking == (["linkage_method", "linkage_strategy"] if needs_linkage else [])
+    assert report.blocking == (["linkage_method", "linkage_strategy", "location_model"] if needs_linkage else [])
     record["linkage_method"] = None  # an explicit null must not pass for a value
     assert needs_linkage == bool(validate(record, schema_view.schema, target_class).results)
+
+
+WORK = {"place_role": "work", "place_clock_hours": "09:00-17:00", "place_days_of_week": [1, 2, 3, 4, 5]}
+FIXED = {"location_model": "fixed_places", "time_at_place_basis": "assumed_schedule"}
+
+
+@pytest.mark.parametrize(
+    ("linkage", "problem"),
+    [
+        pytest.param({"location_model": "residence_only"}, None, id="home-needs-no-list"),
+        pytest.param({"location_model": "person_anchored"}, None, id="person-anchored-alone"),
+        pytest.param({"location_model": "person_anchored", "position_sampling_interval_seconds": 60}, None, id="gps"),
+        pytest.param(FIXED | {"places": [{"place_role": "school"}]}, None, id="one-place-not-the-home"),
+        pytest.param(FIXED | {"places": [{"place_role": "home", "place_clock_hours": "17:00-09:00"}, WORK]}, None, id="home-and-work"),
+        pytest.param(FIXED | {"places": [{"place_role": "work", "place_hours_per_day": 8}]}, None, id="duration-only"),
+        pytest.param({}, "'location_model' is a required property", id="no-location-model"),
+        pytest.param(FIXED, "'places' is a required property", id="fixed-without-places"),
+        pytest.param({"location_model": "fixed_places", "places": [WORK]}, "'time_at_place_basis' is a required property", id="fixed-without-basis"),
+        pytest.param(FIXED | {"places": [{"place_clock_hours": "09:00-17:00"}]}, "'place_role' is a required property", id="place-without-role"),
+        pytest.param(FIXED | {"places": [WORK | {"place_clock_hours": "9-17"}]}, "does not match", id="hours-not-a-clock-range"),
+        pytest.param(FIXED | {"places": [WORK | {"place_days_of_week": [0]}]}, "minimum of 1", id="day-0"),
+        pytest.param(FIXED | {"places": [WORK | {"place_days_of_week": [8]}]}, "maximum of 7", id="day-8"),
+        pytest.param(FIXED | {"places": [WORK | {"place_hours_per_day": 25}]}, "maximum of 24", id="25-hours"),
+        pytest.param({"location_model": "residence_only", "places": [WORK]}, "fixed_places", id="places-with-home-only"),
+        pytest.param({"location_model": "person_anchored", "time_at_place_basis": "measured"}, "fixed_places", id="basis-with-a-track"),
+        pytest.param({"location_model": "residence_only", "position_sampling_interval_seconds": 60}, "person_anchored", id="interval-with-home-only"),
+        pytest.param(FIXED | {"places": [WORK], "position_accuracy_m": 10}, "person_anchored", id="accuracy-with-places"),
+        pytest.param({"location_model": "residence_only", "position_gap_rule": "dropped"}, "person_anchored", id="gap-rule-with-home-only"),
+    ],
+)
+def test_location_model_decides_what_the_linkage_needs(schema_view: SchemaView, linkage: dict, problem: str | None) -> None:
+    """Home is one line, a place list needs its entries and the basis of the hours (#9)."""
+    record = yaml.safe_load((VALID_DIR / f"{TARGET_CLASS}-tmax_core.yaml").read_text())
+    record["linkage_method"] = {"linkage_strategy": "point_extraction_at_location", **linkage}
+    messages = _messages(schema_view, record)
+    # linkage_method is validated under an anyOf, so one problem is reported more than once
+    assert any(problem in m for m in messages) if problem else not messages, messages
 
 
 @pytest.mark.parametrize(

@@ -57,6 +57,14 @@ DATASET_GROUPS = [
         "The subject is a county, so the linkage module does not apply.",
     ),
     (
+        "Places other than the home",
+        [
+            "tests/data/valid/EnvironmentalExposureRecord-tmax_home_work.yaml",
+            "tests/data/valid/EnvironmentalExposureRecord-tmax_person_anchored.yaml",
+        ],
+        "The TMAX Core record linked at home and work, and along a GPS track.",
+    ),
+    (
         "Heat Index scenario (derived metric with two upstream inputs)",
         [
             "examples/scenarios/heat_index/heat_index_input_a_tmax_daymet.yaml",
@@ -83,6 +91,7 @@ DATASET_GROUPS = [
         [
             "tests/data/invalid/EnvironmentalExposureRecord-tmax_core_missing.yaml",
             "tests/data/invalid/EnvironmentalExposureRecord-pm25_core_missing.yaml",
+            "tests/data/invalid/EnvironmentalExposureRecord-tmax_places_missing.yaml",
         ],
         "Core fields deliberately dropped: the checker stamps them BLOCKED.",
     ),

@@ -19,4 +19,4 @@ Descriptions and SPEC.md only. No slot, enum value or tier changes.
 - [#39](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/39): no file shows the OMOP row next to the sidecar.
 - [#106](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/106) (option 1 of the issue): the second side and the size in degrees are free text only. For MERRA-2 the producer's nominal figure (about 50 km) and the equator rule (about 70 km) differ.
 
-Also in SPEC.md: three rows named slots that do not exist (`exposure_model_uncertainty_field`, `per_value_uncertainty_field_name`, `quality_flag_field_name`); they now name the real slots and point to the column bindings in `DataLayout`. `area_membership_residence_in_polygon` said "a ZIP code" for a polygon, now ZCTA.
+Also in SPEC.md: three rows named slots that do not exist (`exposure_model_uncertainty_field`, `per_value_uncertainty_field_name`, `quality_flag_field_name`); they now name the real slots and point to the column bindings in `DataLayout`. `area_membership_location_in_polygon` said "a ZIP code" for a polygon, now ZCTA.

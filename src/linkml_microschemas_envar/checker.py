@@ -78,7 +78,7 @@ def _block(instance: dict, name: str) -> dict:
 RESIDUAL_CONTEXT_PREDICATES: dict[str, Callable[[dict], bool]] = {
     "population_weighting_source": lambda r: (
         _block(r, "spatial_reference").get("extraction_method") == "population_weighted_mean"
-        or _block(r, "linkage_method").get("linkage_strategy") == "population_weighted_area_to_residence"
+        or _block(r, "linkage_method").get("linkage_strategy") == "population_weighted_area_to_location"
     ),
     "vertical_level_type": lambda r: bool(_block(r, "data_layout").get("vertical_level_column")),
 }

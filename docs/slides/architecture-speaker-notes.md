@@ -143,8 +143,8 @@ the map between the two — which column carries the values, which the subject, 
 **Say:** "How a place-based value was attached to a patient location — the join itself."
 
 **Examples:**
-- `linkage_strategy`: `point_extraction_at_residence` vs `buffer_aggregation_around_residence` vs
-  `nearest_station_with_max_distance` vs `population_weighted_area_to_residence`.
+- `linkage_strategy`: `point_extraction_at_location` vs `buffer_aggregation_around_location` vs
+  `nearest_station_with_max_distance` vs `population_weighted_area_to_location`.
 - `geocoding_precision_propagated` (`range`/`street`/`zip`/`city`) + `geocoding_score_propagated: 0.95`
   — rural addresses geocode coarser; ignoring that gives **differential exposure misclassification**.
 - `linkage_max_distance_to_station_m`: beyond it the nearest-station assignment is meaningless and

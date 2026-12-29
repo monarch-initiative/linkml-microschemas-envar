@@ -89,6 +89,84 @@ linkage_strategy:
       status: verified
     status: unverified
 
+location_model:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: §3.4
+      snippet: point-level linkages of residential history data
+      match: partial
+      explanation: >-
+        The paper says the exposure is linked at the residential addresses of the patients,
+        which is `residence_only`. Missing: stated for the SEER pipeline in the paper, not a
+        field of C-HER metadata.
+      status: verified
+  not_supported_by:
+  - source: chel
+    reason: implicit
+    explanation: >-
+      The README says CHEL is for studying where people live and their health. It does not
+      say that values are linked at the residence, and the participant points of the example
+      are not said to be residences.
+    closest:
+    - type: documentation
+      document: chel-readme
+      locator: first paragraph
+      snippet: study the relationship between where people live and their health
+      status: verified
+    status: unverified
+  - source: degauss
+    reason: implicit
+    explanation: >-
+      The containers link at the coordinates of the rows of the input file. That these are
+      residences follows only from the geocoder, which does not geocode a known institutional
+      address because it is not residential. Closest: that value of `geocode_result`.
+    closest:
+    - type: documentation
+      document: degauss-geocoder-readme
+      locator: Using, `geocode_result`
+      snippet: it is a known institutional address, not a residential address
+      status: verified
+    status: unverified
+  - source: omop_gaia
+    reason: not_recorded
+    explanation: >-
+      The vector join reads the rows of `location_merge` and does not look at the
+      relationship type, and no exposure row says whether the locations were residences only.
+      Closest: the relationship type of a person and a location.
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location_history
+      source_slot: location_history.relationship_type_concept_id
+      status: verified
+    status: unverified
+  - source: amadeus
+    reason: not_recorded
+    explanation: 'Locations are points the user supplies, and nothing says what they stand for (a
+      monitor site, a residence, another place). Closest: the `locs` argument.'
+    closest:
+    - type: schema
+      document: amadeus-calculate-covariates
+      locator: arguments
+      source_slot: calculate_covariates.locs
+      status: verified
+    status: unverified
+  - source: codata
+    reason: not_recorded
+    explanation: >-
+      DDI-CDI does not describe at which locations of a person a value is linked. Closest: the
+      type of location of an address (home, regional office).
+    closest:
+    - type: schema
+      document: ddi-cdi-address
+      locator: Address, attributes
+      source_slot: Address.typeOfLocation
+      status: verified
+    status: unverified
+
 geocoding_precision_propagated:
   supported_by:
   - source: cher
@@ -528,6 +606,78 @@ address_period_alignment:
       status: verified
     status: unverified
 
+places:
+  supported_by:
+  - source: omop_gaia
+    support:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location_history
+      source_slot: location_history.location_id
+      match: partial
+      explanation: >-
+        `location_history` has one row per person, location and period, with a relationship
+        type, so a person can have more than one place. Missing: the periods are dates, so the
+        hours at each place within a day cannot be given, and values are written per location
+        and not combined.
+      status: verified
+  not_supported_by:
+  - source: degauss
+    reason: not_recorded
+    explanation: >-
+      The input file has one row per location and date range, with no column for which place
+      a row is, and the values are returned per row. Closest: the date columns of the input
+      file.
+    closest:
+    - type: schema
+      document: degauss-daymet-readme
+      locator: Using
+      source_slot: start_date
+      status: verified
+    status: unverified
+
+time_at_place_basis:
+  not_supported_by:
+  - source: omop_gaia
+    reason: not_recorded
+    explanation: >-
+      The period of a person at a location is a start and an end date, with no field for how
+      it is known (assumed, reported or measured). Closest: the period columns of
+      `location_history`.
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location_history
+      source_slot: location_history.start_date
+      status: verified
+    status: unverified
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No public source says how the time a person spends at a place is known.
+
+position_sampling_interval_seconds:
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No public source links values along a position track, so none states a sampling interval.
+
+position_accuracy_m:
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No public source links values along a position track, so none states the accuracy of positions.
+
+position_gap_rule:
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No public source links values along a position track, so none has a rule for gaps in it.
+
 partial_day_attribution_rule:
   not_supported_by:
   - source: codata
@@ -708,3 +858,101 @@ privacy_transformation_note:
     reason: not_recorded
     explanation: 'No privacy transformation is applied, so there is no detail to record. Closest: nothing.'
     status: unverified
+
+place_role:
+  supported_by:
+  - source: omop_gaia
+    support:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location_history
+      source_slot: location_history.relationship_type_concept_id
+      match: partial
+      explanation: >-
+        Each row of person and location has a concept for the relationship between the two.
+        Missing: the gaiaDB schema does not say which concepts, and the vector join does not
+        read the column.
+      status: verified
+    - type: documentation
+      document: omop-cdm60-field-level
+      locator: LOCATION_HISTORY, relationship_type_concept_id
+      snippet: This is the relationship between the location and the entity
+      match: partial
+      explanation: >-
+        OMOP CDM v6.0, which has the same table, defines the column and takes its concepts
+        from the Location class. Missing: the documentation names one concept only (Office,
+        for a provider) and none for a person.
+      status: verified
+  - source: codata
+    support:
+    - type: schema
+      document: ddi-cdi-address
+      locator: Address, attributes
+      source_slot: Address.typeOfLocation
+      match: partial
+      explanation: >-
+        DDI-CDI can record the type or purpose of the location of an address (regional office,
+        distribution center, home). Missing: the datatype is used for contact information,
+        not for the places where a study subject spends time, and no code list is given.
+      status: verified
+
+place_clock_hours:
+  not_supported_by:
+  - source: omop_gaia
+    reason: different_granularity
+    explanation: >-
+      The time of a person at a location is given in dates, not in hours of the day. Closest:
+      the period columns of `location_history`.
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location_history
+      source_slot: location_history.start_date
+      status: verified
+    status: unverified
+  - source: codata
+    reason: different_concept
+    explanation: >-
+      The CDIF handbook points to the ISO 8601 notation for recurring intervals such as 9 to
+      5 on weekdays, for the times of a time series. Neither CDIF nor DDI-CDI has a field for
+      the hours a person is at a place.
+    closest:
+    - type: documentation
+      document: cdif-univtime
+      locator: Recurring and periodic times, Usage
+      snippet: adds notation for recurring arbitrary intervals
+      status: verified
+    status: unverified
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No public source records the clock hours a person is assigned to a place.
+
+place_days_of_week:
+  not_supported_by:
+  - source: codata
+    reason: different_concept
+    explanation: >-
+      The CDIF handbook points to the ISO 8601 notation for recurring intervals such as every
+      Monday to Friday, for the times of a time series. It has no field for the days a person
+      is at a place.
+    closest:
+    - type: documentation
+      document: cdif-univtime
+      locator: Recurring and periodic times, Usage
+      snippet: adds notation for recurring arbitrary intervals
+      status: verified
+    status: unverified
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No public source records the days of the week a person is assigned to a place.
+
+place_hours_per_day:
+  no_support_found:
+    by: https://orcid.org/0000-0002-7356-1779
+    date: 2026-12-15
+    searched: [chel, omop_gaia, degauss, amadeus, cher, codata]
+    note: No public source records how many hours of a day a person is assigned to a place.
