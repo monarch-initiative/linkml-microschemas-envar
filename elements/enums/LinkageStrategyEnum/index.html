@@ -1084,6 +1084,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explainers/location-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where the person was: location model and places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1241,29 +1269,29 @@
 </thead>
 <tbody>
 <tr>
-<td>point_extraction_at_residence</td>
+<td>point_extraction_at_location</td>
 <td>None</td>
 <td>Take the single value at the exact grid cell (or interpolated point) that con...</td>
 </tr>
 <tr>
-<td>buffer_aggregation_around_residence</td>
+<td>buffer_aggregation_around_location</td>
 <td>None</td>
-<td>Draw a circle of a fixed radius around the residence and summarise every valu...</td>
+<td>Draw a circle of a fixed radius around the location (the residence, or each p...</td>
 </tr>
 <tr>
-<td>area_membership_residence_in_polygon</td>
+<td>area_membership_location_in_polygon</td>
 <td>None</td>
 <td>Give the patient the value already attached to whichever administrative or se...</td>
 </tr>
 <tr>
 <td>nearest_station_with_max_distance</td>
 <td>None</td>
-<td>Use the reading from the closest monitoring station to the residence, but onl...</td>
+<td>Use the reading from the closest monitoring station to the location (the resi...</td>
 </tr>
 <tr>
-<td>population_weighted_area_to_residence</td>
+<td>population_weighted_area_to_location</td>
 <td>None</td>
-<td>Combine the values over an area around the residence, but weight each part of...</td>
+<td>Combine the values over an area around the location (the residence, or each p...</td>
 </tr>
 </tbody>
 </table>
@@ -1301,50 +1329,52 @@
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">permissible_values</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">point_extraction_at_residence</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">point_extraction_at_residence</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Take the single value at the exact grid cell (or interpolated point)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that contains the patient&#39;s residence coordinates — one location in, one value</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">out. The simplest and most precise strategy when the residence geocode is accurate</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the surface is fine-grained, but also the most sensitive to geocoding error,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">since a misplaced point reads the wrong cell.</span>
-<span class="w">  </span><span class="nt">buffer_aggregation_around_residence</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">buffer_aggregation_around_residence</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draw a circle of a fixed radius around the residence and summarise</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">every value that falls inside it into one number. This deliberately blurs the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">exact point, smoothing over geocoding uncertainty and describing a neighbourhood</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than a single spot, at the cost of flattening sharp local gradients.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Requires a buffer radius (`linkage_buffer_radius_m`) and a summary function</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(`linkage_buffer_aggregation_method`, e.g. mean or max).</span>
-<span class="w">  </span><span class="nt">area_membership_residence_in_polygon</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">area_membership_residence_in_polygon</span>
+<span class="w">  </span><span class="nt">point_extraction_at_location</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">point_extraction_at_location</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Take</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">single</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">exact</span><span class="nv"> </span><span class="s">grid</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">(or</span><span class="nv"> </span><span class="s">interpolated</span><span class="nv"> </span><span class="s">point)</span>
+<span class="w">      </span><span class="s">that</span><span class="nv"> </span><span class="s">contains</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">coordinates</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">location</span><span class="nv"> </span><span class="s">(the</span><span class="nv"> </span><span class="s">residence,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">place</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">`places`):</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">location</span><span class="nv"> </span><span class="s">in,</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">out.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">simplest</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span>
+<span class="w">      </span><span class="s">strategy</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">geocode</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">accurate</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">surface</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">fine-grained,</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">also</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">sensitive</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">geocoding</span><span class="nv"> </span><span class="s">error,</span><span class="nv"> </span><span class="s">since</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">misplaced</span><span class="nv"> </span><span class="s">point</span><span class="nv"> </span><span class="s">reads</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">wrong</span>
+<span class="w">      </span><span class="s">cell.&#39;</span>
+<span class="w">  </span><span class="nt">buffer_aggregation_around_location</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">buffer_aggregation_around_location</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draw a circle of a fixed radius around the location (the residence,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or each place of `places`) and summarise every value that falls inside it into</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one number. This deliberately blurs the exact point, smoothing over geocoding</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">uncertainty and describing a neighbourhood rather than a single spot, at the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cost of flattening sharp local gradients. Requires a buffer radius (`linkage_buffer_radius_m`)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and a summary function (`linkage_buffer_aggregation_method`, e.g. mean or max).</span>
+<span class="w">  </span><span class="nt">area_membership_location_in_polygon</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">area_membership_location_in_polygon</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Give the patient the value already attached to whichever administrative</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or service-area polygon their residence falls in — for instance a census tract,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a ZIP Code Tabulation Area (ZCTA), or a public water system&#39;s service area.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Everyone inside the polygon inherits its single value regardless of where in</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it they live. Appropriate when the exposure is genuinely defined at the area</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">level (such as a regulated water supply) rather than varying continuously across</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">space. Requires a summary function (`linkage_buffer_aggregation_method`) stating</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">how the polygon&#39;s value was derived.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or service-area polygon the location (the residence, or each place of `places`)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">falls in, for instance a census tract, a ZIP Code Tabulation Area (ZCTA), or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a public water system&#39;s service area. Everyone inside the polygon inherits its</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">single value regardless of where in it they live. Appropriate when the exposure</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is genuinely defined at the area level (such as a regulated water supply) rather</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than varying continuously across space. Requires a summary function (`linkage_buffer_aggregation_method`)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">stating how the polygon&#39;s value was derived.</span>
 <span class="w">  </span><span class="nt">nearest_station_with_max_distance</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nearest_station_with_max_distance</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use the reading from the closest monitoring station to the residence,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">but only if that station lies within a stated maximum distance; past that cutoff</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">no value is assigned rather than trusting a far-off station. Typical for sparse</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">observing networks (air-quality or weather stations) where a distant station</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is not representative of local conditions. Requires the distance cutoff (`linkage_max_distance_to_station_m`),</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use the reading from the closest monitoring station to the location</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(the residence, or each place of `places`), but only if that station lies within</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a stated maximum distance; past that cutoff no value is assigned rather than</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">trusting a far-off station. Typical for sparse observing networks (air-quality</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or weather stations) where a distant station is not representative of local</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">conditions. Requires the distance cutoff (`linkage_max_distance_to_station_m`),</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">without which &quot;nearest&quot; is unbounded and the join is irreproducible.</span>
-<span class="w">  </span><span class="nt">population_weighted_area_to_residence</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population_weighted_area_to_residence</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Combine the values over an area around the residence, but weight</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">each part of that area by how many people live there, so densely populated locations</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">count for more than empty ones. The result approximates the exposure of a typical</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resident rather than a plain geographic average — useful when population is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unevenly spread across the area. Requires a summary function (`linkage_buffer_aggregation_method`)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for how the weighted values were combined. The area depends on the residence,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">so this is a linkage step; a population-weighted mean over a fixed unit such</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as a tract, computed before any patient is involved, is `extraction_method`</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">`population_weighted_mean`.</span>
+<span class="w">  </span><span class="nt">population_weighted_area_to_location</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population_weighted_area_to_location</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Combine the values over an area around the location (the residence,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or each place of `places`), but weight each part of that area by how many people</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">live there, so densely populated locations count for more than empty ones. The</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">result approximates the exposure of a typical resident rather than a plain geographic</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">average — useful when population is unevenly spread across the area. Requires</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a summary function (`linkage_buffer_aggregation_method`) for how the weighted</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values were combined. The area depends on the location, so this is a linkage</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">step; a population-weighted mean over a fixed unit such as a tract, computed</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">before any patient is involved, is `extraction_method` `population_weighted_mean`.</span>
 </code></pre></div>
 </details>
 </div>

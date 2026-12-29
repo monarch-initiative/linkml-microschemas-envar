@@ -482,7 +482,7 @@ name and value type in small print), then four columns:</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Linkage Method</strong><br><small><code>linkage_method</code> · <a href="#linkage-method-gridded-patient">Linkage Method</a> block</small></td>
+<td><strong>Linkage Method</strong><br><small><code>linkage_method</code> · <a href="#linkage-method">Linkage Method</a> block</small></td>
 <td>Linkage-method object (see envar_linkage). Required unless <code>subject_type</code> is population_geographic_unit. Written by whoever links the values to persons: the producer, when it delivers person-linked values, or the institution that receives the values and links them. A record of values not yet linked to a person has <code>subject_type</code> population_geographic_unit and no <code>linkage_method</code>. The schema has no separate status slot.<br>💡 <em>Environmental data describes places, but health research is about people. This block records how the value for a place was attached to a particular person — for example, by looking up the map cell containing their home address — since that step involves real choices that affect the result.</em></td>
 <td>Attaching a place-based value to a person is a lossy, choice-laden step (geocoding, point vs buffer extraction, date alignment) — the "linkage descriptor" gap the GECC/EIRENE forum names as central. Without it, two studies using the same data product can differ solely through undocumented joins.</td>
 <td>abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml for a full instance</td>
@@ -1143,7 +1143,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>population weighted mean</strong></td>
-<td>Population-weighted mean over a fixed target geography unit (e.g. tract), computed from the source with no patient involved. Weighting over an area that depends on a residence is the linkage strategy <code>population_weighted_area_to_residence</code>.</td>
+<td>Population-weighted mean over a fixed target geography unit (e.g. tract), computed from the source with no patient involved. Weighting over an area that depends on a residence is the linkage strategy <code>population_weighted_area_to_location</code>.</td>
 </tr>
 <tr>
 <td><strong>point station lookup</strong></td>
@@ -2411,6 +2411,7 @@ name and value type in small print), then four columns:</p>
 <h2 id="linkage-method-gridded-patient">🔗 Linkage Method (gridded → patient)<a class="headerlink" href="#linkage-method-gridded-patient" title="Permanent link">¶</a></h2>
 <p><strong>How gridded values met patient locations — geocoding, lag alignment, and join rules.</strong></p>
 <p>Linkage-method slots: how a gridded value is attached to a patient's location and clinical date — the spatiotemporal trajectory-resolution step. Linkage strategy, buffer parameters, propagated geocoder quality, address-period alignment (spatial axis), and clinical-date-assignment convention, partial-day attribution, and lag alignment (temporal axis). Covers §9 and the temporal-linkage parts of §4 of envar-heat-scenario-requirements.md.</p>
+<h3 id="linkage-method">Linkage Method<a class="headerlink" href="#linkage-method" title="Permanent link">¶</a></h3>
 <p>How a gridded environmental value gets attached to a patient: the resolution of the patient's spatiotemporal trajectory down to the resolution the exposure data supports. Covers the linkage strategy and buffer parameters, the propagated geocoder precision and score, how patient location-over-time is modelled (the spatial axis), and the clinical-date-assignment convention, partial-day attribution, and lag alignment (the temporal axis). One per record.</p>
 <p><strong>Standards &amp; references:</strong> <a href="https://degauss.org/">DeGAUSS</a></p>
 <table>
@@ -2426,9 +2427,16 @@ name and value type in small print), then four columns:</p>
 <tbody>
 <tr>
 <td><strong>Linkage Strategy</strong><br><small><code>linkage_strategy</code> · <a href="#linkage-strategy">Linkage Strategy</a> value</small></td>
-<td>How a gridded value is attached to a patient location.<br>💡 <em>Environmental data comes as a map of values, but health data belongs to people. This slot records the rule used to pick a person's value off that map — for example reading the value exactly at their home, or averaging the values in a circle around it.</em></td>
+<td>How a gridded value is attached to a patient location.<br>💡 <em>Environmental data comes as a map of values, but health data belongs to people. This slot records the rule used to pick a person's value off that map — for example reading the value exactly at their home, or averaging the values in a circle around it.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
 <td>The strategy determines which grid cells or stations contribute to a patient's value: point extraction, buffer aggregation, and population weighting can assign materially different exposures to the same address. Without it the person-level value cannot be reproduced or compared across studies — this is the "linkage descriptor" gap named by the GECC/EIRENE forum.</td>
-<td><code>point_extraction_at_residence</code> — extract the grid-cell value at the geocoded residence (Daymet tmax scenario)<br><code>population_weighted_area_to_residence</code> — population-weighted aggregation over the residence tract (ACAG PM2.5 scenario)</td>
+<td><code>point_extraction_at_location</code> — extract the grid-cell value at the geocoded residence (Daymet tmax scenario)<br><code>population_weighted_area_to_location</code> — population-weighted aggregation over the residence tract (ACAG PM2.5 scenario)</td>
+<td>🟥 Core<br><em>(required)</em></td>
+</tr>
+<tr>
+<td><strong>Location Model</strong><br><small><code>location_model</code> · <a href="#location-model">Location Model</a> value</small></td>
+<td>Where the person is taken to have been while the value applies: at the residence at all times, at a list of fixed places (<code>places</code>), or wherever a device recorded the person. Always stated: a record that assumed the residence says so with <code>residence_only</code>.<br>💡 <em>People are not at home all day. This says what the record assumed: always at home, at a few known places such as home and work, or wherever a phone or GPS device recorded them.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>A value at the home address and a value along a GPS track are different exposures of the same person on the same day. If the assumption is not stated, a record that never considered where the person was reads the same as one that assumed the home.</td>
+<td><code>residence_only</code> — the value at the geocoded home address stands for the whole day (Daymet tmax scenario)<br><code>fixed_places</code> — home and work addresses, each with its hours</td>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
@@ -2530,6 +2538,41 @@ name and value type in small print), then four columns:</p>
 <td>🟨 Recommended</td>
 </tr>
 <tr>
+<td><strong>Places</strong><br><small><code>places</code> · list of <a href="#linked-place">Linked Place</a> block</small></td>
+<td>The fixed places the value was built from, one entry per place and time window. Mandatory when <code>location_model</code> is <code>fixed_places</code>. A single home entry is not written as a list: that is <code>location_model</code> <code>residence_only</code>. A record for one place that is not the home (a school) is <code>fixed_places</code> with one entry. How the places are combined in time follows from the windows of the entries (<code>place_clock_hours</code>, <code>place_days_of_week</code>, <code>place_hours_per_day</code>) and from <code>temporal_aggregation_method</code>; no slot repeats it. The same place may appear in more than one entry, for example with other hours at the weekend.<br>💡 <em>The list of places a person's value is made from, such as home and work, each with the hours the person is counted there.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>A value for home and work depends on which places were used and for which hours. Without the list the value cannot be rebuilt, and it cannot be told from a value at the home alone.</td>
+<td>one entry of the list, the home outside working hours<br>a second entry, the workplace on weekdays</td>
+<td>🟧 Core (conditional)</td>
+</tr>
+<tr>
+<td><strong>Basis of the Time at Each Place</strong><br><small><code>time_at_place_basis</code> · <a href="#basis-of-the-time-at-each-place">Basis of the Time at Each Place</a> value</small></td>
+<td>How the hours at each place of <code>places</code> are known: a schedule assumed for everyone, the person's own report, or device data. Mandatory when <code>location_model</code> is <code>fixed_places</code>.<br>💡 <em>Says whether the hours at home and at work are a general rule, what the person reported, or what a device measured.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>An assumed 09:00 to 17:00 working day and a diary of the hours really spent at work weight the same two addresses differently. The basis tells a consumer how far the windows describe the person.</td>
+<td><code>assumed_schedule</code> — work from 09:00 to 17:00 on weekdays, applied to every person</td>
+<td>🟧 Core (conditional)</td>
+</tr>
+<tr>
+<td><strong>Position Sampling Interval (Seconds)</strong><br><small><code>position_sampling_interval_seconds</code> · number</small></td>
+<td>Seconds between two recorded positions of the person. Only for <code>location_model</code> <code>person_anchored</code>.<br>💡 <em>How often the device noted where the person was.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>A position every minute follows a commute through a street canyon; a position every hour misses it. The interval limits how fine a value along the track can be.</td>
+<td><code>60</code> — a GPS device that records one position per minute</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Position Accuracy (Metres)</strong><br><small><code>position_accuracy_m</code> · number</small></td>
+<td>Stated horizontal accuracy of the recorded positions, in metres. Only for <code>location_model</code> <code>person_anchored</code>.<br>💡 <em>How far off a recorded position can be from where the person really was.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>A position that is off by 500 m can fall into another grid cell. Phone location history is often much coarser than a GPS logger, and the accuracy says which of the two a record is closer to.</td>
+<td><code>10</code> — positions of a GPS device with a stated accuracy of 10 m</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Position Gap Rule</strong><br><small><code>position_gap_rule</code> · text</small></td>
+<td>What was done where positions are missing (device off, no signal). Only for <code>location_model</code> <code>person_anchored</code>.<br>💡 <em>The rule used for the times at which the device recorded no position.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>Tracks have gaps indoors and when the device is off. Whether the missing hours were dropped, interpolated or assigned to the home changes the value.</td>
+<td><code>gaps under 10 minutes interpolated, longer gaps assigned to the residence</code></td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
 <td><strong>Clinical Date Assignment Convention</strong><br><small><code>clinical_date_assignment_convention</code> · <a href="#clinical-date-assignment">Clinical Date Assignment</a> value</small></td>
 <td>The clinical-side mirror of <code>day_boundary_convention</code> (envar_temporal): which timezone / day-boundary rule collapsed the clinical timestamp to the date used in the join. A boundary mismatch between this and the exposure-side <code>day_boundary_convention</code> silently misattributes boundary-hour events to the wrong day, which is what makes the Core <code>day_boundary_convention</code> checkable at all. Metadata <em>about the join</em> — never the clinical timestamp itself; carries no PHI.<br>💡 <em>A hospital visit at 11 pm can count as "today" or "tomorrow" depending on which clock and cutoff you use. This records the rule the clinical data used to turn a timestamp into a calendar date.</em></td>
 <td>If the clinical side collapsed timestamps to dates with a different day-boundary rule than the exposure side, events near midnight are silently joined to the wrong day's exposure; recording both rules is what makes that mismatch detectable at all.</td>
@@ -2594,6 +2637,158 @@ name and value type in small print), then four columns:</p>
 </tr>
 </tbody>
 </table>
+<h3 id="linked-place">Linked Place<a class="headerlink" href="#linked-place" title="Permanent link">¶</a></h3>
+<p>One entry of <code>places</code>: a place where the person is taken to have been and the time the person is assigned to it. The address slots describe the address of this place.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it captures</th>
+<th>Why it matters</th>
+<th>Examples</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Place Role</strong><br><small><code>place_role</code> · <a href="#place-role">Place Role</a> value</small></td>
+<td>What the place is to the person: home, work, school, childcare, the commute or another place.<br>💡 <em>Says what kind of place an entry is, for example the home or the workplace.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>A consumer who wants the exposure at work only, or a comparison of home and school, has to know which entry is which place.</td>
+<td><code>work</code></td>
+<td>🟧 Core (conditional)<br><em>(required)</em></td>
+</tr>
+<tr>
+<td><strong>Clock Hours at the Place</strong><br><small><code>place_clock_hours</code> · text</small></td>
+<td>Local clock time range during which the person is assigned to the place, written <code>09:00-17:00</code>. A range may cross midnight (<code>17:00-09:00</code>). Preferred over <code>place_hours_per_day</code>, because the exposure can differ by hour of the day.<br>💡 <em>From when to when on the clock the person is counted at this place.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>Ozone peaks in the afternoon and traffic pollution at rush hour, so eight hours at work during the day and eight hours at night are not the same exposure. A duration alone does not say which hours.</td>
+<td><code>09:00-17:00</code> — a working day<br><code>17:00-09:00</code> — the home, from the evening to the next morning</td>
+<td>🟨 Recommended</td>
+</tr>
+<tr>
+<td><strong>Days of the Week at the Place</strong><br><small><code>place_days_of_week</code> · list of DayOfWeek</small></td>
+<td>Days of the week (1 to 7, ISO 8601, 1 is Monday) on which the entry holds: <code>[1, 2, 3, 4, 5]</code> for weekdays. Leave out when the entry holds for every day.<br>💡 <em>The days of the week on which the person is counted at this place, by number, Monday being 1.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>Most people are at work on weekdays only. Without the days, the work hours would be applied to the weekend too.</td>
+<td><code>1</code> — Monday</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Hours per Day at the Place</strong><br><small><code>place_hours_per_day</code> · number</small></td>
+<td>Hours per day the person is assigned to the place, for when only a duration is known and not the clock hours (a questionnaire says "8 hours at work").<br>💡 <em>How many hours of a day the person is counted at this place, when the exact times are not known.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/">monarch-initiative.github.io</a></td>
+<td>Questionnaires often ask for the hours spent at a place and not for the times. The duration still fixes the weight of the place in the value.</td>
+<td><code>8</code></td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Address Type</strong><br><small><code>address_type</code> · <a href="#address-type">Address Type</a> value</small></td>
+<td>Whether the person addresses that were geocoded are physical addresses, mailing addresses (PO boxes, care-of addresses) or both, in the codes of FHIR <code>Address.type</code>.<br>💡 <em>An address can be the place where a person lives or only the place where their mail goes, such as a post office box. This says which kind was turned into map coordinates.</em><br>↗ <a href="https://hl7.org/fhir/R4/datatypes.html#Address">hl7.org</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/address-type-and-source/">monarch-initiative.github.io</a></td>
+<td>A geocoded PO box is the location of a post office, not of the person, so the value linked to it is not the exposure at the residence. Records that geocoded residences and records that geocoded mailing addresses are not comparable, even at the same geocoding precision.</td>
+<td><code>both</code> — street addresses of homes, which can be visited and receive mail</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Address Source</strong><br><small><code>address_source</code> · <a href="#address-source">Address Source</a> value</small></td>
+<td>The kind of record the person addresses were taken from. How the addresses were laid out over time is <code>address_period_alignment</code>.<br>💡 <em>Where the addresses came from, for example the hospital's patient file or a form the participants filled in.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/address-type-and-source/">monarch-initiative.github.io</a></td>
+<td>A health record, a questionnaire and a commercial residential history can hold different addresses for the same person and date, and each is kept up to date in its own way. The source tells a consumer how well the address stands for where the person was.</td>
+<td><code>ehr</code> — addresses from the patient registration of the health record<br><code>survey</code> — addresses the participants gave in a study questionnaire</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Propagated Geocoding Precision</strong><br><small><code>geocoding_precision_propagated</code> · <a href="#geocoding-precision">Geocoding Precision</a> value</small></td>
+<td>Quality category propagated from the upstream geocoder (DeGAUSS <code>precision</code> column): the level the geocoder ended at. It does not say whether the address was only given to that level or whether a finer match failed and the geocoder fell back to it; the DeGAUSS output has no column that tells the two apart. What was done with coarse geocodes is part of the geocoding <code>ToolRun</code> step in <code>provenance_chain</code>: by default DeGAUSS returns no coordinates for <code>intersection</code>, <code>zip</code> and <code>city</code>, or for a score under its <code>score_threshold</code> argument (<code>run_arguments</code>). Persons left without a value count in <code>participant_coverage_pct</code>.<br>💡 <em>Geocoding means turning a street address into map coordinates, and it does not always land on the exact house — sometimes only on the street, the ZIP area, or the city. This records how exact the landing was.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/geocoding-fallback/">monarch-initiative.github.io</a></td>
+<td>Geocoding precision determines whether "residence" means the actual house or a ZIP-code centroid kilometres away — which changes which grid cell the patient falls in and therefore their assigned exposure. Propagating it lets analysts filter or down-weight coarsely located records.</td>
+<td><code>range</code> — street-centerline point interpolated within an address-range segment</td>
+<td>🟨 Recommended</td>
+</tr>
+</tbody>
+</table>
+<h3 id="location-model">Location Model<a class="headerlink" href="#location-model" title="Permanent link">¶</a></h3>
+<p>Where the person is taken to have been while the value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>residence only</strong></td>
+<td>The person is taken to be at the residence at all times. There is no place list; the address slots of <code>LinkageMethod</code> describe the residence.</td>
+</tr>
+<tr>
+<td><strong>fixed places</strong></td>
+<td>The value is built from the list <code>places</code>, for example home and work. Each entry has its own time window and address slots.</td>
+</tr>
+<tr>
+<td><strong>person anchored</strong></td>
+<td>The value follows where the person was: positions from a GPS device or a phone location history, or a monitor worn on the body.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="basis-of-the-time-at-each-place">Basis of the Time at Each Place<a class="headerlink" href="#basis-of-the-time-at-each-place" title="Permanent link">¶</a></h3>
+<p>How the hours a person spends at each place are known.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>assumed schedule</strong></td>
+<td>A fixed schedule applied to everyone, for example work from 09:00 to 17:00 on weekdays.</td>
+</tr>
+<tr>
+<td><strong>self reported</strong></td>
+<td>The person reported the hours in a diary or a questionnaire.</td>
+</tr>
+<tr>
+<td><strong>measured</strong></td>
+<td>The hours were derived from device data.</td>
+</tr>
+<tr>
+<td><strong>unknown</strong></td>
+<td>The basis of the hours is unknown.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="place-role">Place Role<a class="headerlink" href="#place-role" title="Permanent link">¶</a></h3>
+<p>What a place is to the person.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>home</strong></td>
+<td>The residence.</td>
+</tr>
+<tr>
+<td><strong>work</strong></td>
+<td>The workplace.</td>
+</tr>
+<tr>
+<td><strong>school</strong></td>
+<td>A school or university the person attends.</td>
+</tr>
+<tr>
+<td><strong>childcare</strong></td>
+<td>A nursery, kindergarten or other childcare the person attends.</td>
+</tr>
+<tr>
+<td><strong>commute</strong></td>
+<td>The way between two of the other places.</td>
+</tr>
+<tr>
+<td><strong>other</strong></td>
+<td>Any other place.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="linkage-strategy">Linkage Strategy<a class="headerlink" href="#linkage-strategy" title="Permanent link">¶</a></h3>
 <p>The spatial rule used to read an environmental value out of the exposure surface (a grid, a monitoring network, or a set of administrative areas) and assign it to one patient at their location. This is the core geographic-join decision, and it trades spatial precision against robustness to location error: a point read is precise but breaks if the geocode is wrong, whereas an area or buffer read is coarser but more forgiving. Each value below names the companion fields it makes required.</p>
 <table>
@@ -2605,24 +2800,24 @@ name and value type in small print), then four columns:</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>point extraction at residence</strong></td>
-<td>Take the single value at the exact grid cell (or interpolated point) that contains the patient's residence coordinates — one location in, one value out. The simplest and most precise strategy when the residence geocode is accurate and the surface is fine-grained, but also the most sensitive to geocoding error, since a misplaced point reads the wrong cell.</td>
+<td><strong>point extraction at location</strong></td>
+<td>Take the single value at the exact grid cell (or interpolated point) that contains the coordinates of the location (the residence, or each place of <code>places</code>): one location in, one value out. The simplest and most precise strategy when the geocode is accurate and the surface is fine-grained, but also the most sensitive to geocoding error, since a misplaced point reads the wrong cell.</td>
 </tr>
 <tr>
-<td><strong>buffer aggregation around residence</strong></td>
-<td>Draw a circle of a fixed radius around the residence and summarise every value that falls inside it into one number. This deliberately blurs the exact point, smoothing over geocoding uncertainty and describing a neighbourhood rather than a single spot, at the cost of flattening sharp local gradients. Requires a buffer radius (<code>linkage_buffer_radius_m</code>) and a summary function (<code>linkage_buffer_aggregation_method</code>, e.g. mean or max).</td>
+<td><strong>buffer aggregation around location</strong></td>
+<td>Draw a circle of a fixed radius around the location (the residence, or each place of <code>places</code>) and summarise every value that falls inside it into one number. This deliberately blurs the exact point, smoothing over geocoding uncertainty and describing a neighbourhood rather than a single spot, at the cost of flattening sharp local gradients. Requires a buffer radius (<code>linkage_buffer_radius_m</code>) and a summary function (<code>linkage_buffer_aggregation_method</code>, e.g. mean or max).</td>
 </tr>
 <tr>
-<td><strong>area membership residence in polygon</strong></td>
-<td>Give the patient the value already attached to whichever administrative or service-area polygon their residence falls in — for instance a census tract, a ZIP Code Tabulation Area (ZCTA), or a public water system's service area. Everyone inside the polygon inherits its single value regardless of where in it they live. Appropriate when the exposure is genuinely defined at the area level (such as a regulated water supply) rather than varying continuously across space. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) stating how the polygon's value was derived.</td>
+<td><strong>area membership location in polygon</strong></td>
+<td>Give the patient the value already attached to whichever administrative or service-area polygon the location (the residence, or each place of <code>places</code>) falls in, for instance a census tract, a ZIP Code Tabulation Area (ZCTA), or a public water system's service area. Everyone inside the polygon inherits its single value regardless of where in it they live. Appropriate when the exposure is genuinely defined at the area level (such as a regulated water supply) rather than varying continuously across space. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) stating how the polygon's value was derived.</td>
 </tr>
 <tr>
 <td><strong>nearest station with max distance</strong></td>
-<td>Use the reading from the closest monitoring station to the residence, but only if that station lies within a stated maximum distance; past that cutoff no value is assigned rather than trusting a far-off station. Typical for sparse observing networks (air-quality or weather stations) where a distant station is not representative of local conditions. Requires the distance cutoff (<code>linkage_max_distance_to_station_m</code>), without which "nearest" is unbounded and the join is irreproducible.</td>
+<td>Use the reading from the closest monitoring station to the location (the residence, or each place of <code>places</code>), but only if that station lies within a stated maximum distance; past that cutoff no value is assigned rather than trusting a far-off station. Typical for sparse observing networks (air-quality or weather stations) where a distant station is not representative of local conditions. Requires the distance cutoff (<code>linkage_max_distance_to_station_m</code>), without which "nearest" is unbounded and the join is irreproducible.</td>
 </tr>
 <tr>
-<td><strong>population weighted area to residence</strong></td>
-<td>Combine the values over an area around the residence, but weight each part of that area by how many people live there, so densely populated locations count for more than empty ones. The result approximates the exposure of a typical resident rather than a plain geographic average — useful when population is unevenly spread across the area. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) for how the weighted values were combined. The area depends on the residence, so this is a linkage step; a population-weighted mean over a fixed unit such as a tract, computed before any patient is involved, is <code>extraction_method</code> <code>population_weighted_mean</code>.</td>
+<td><strong>population weighted area to location</strong></td>
+<td>Combine the values over an area around the location (the residence, or each place of <code>places</code>), but weight each part of that area by how many people live there, so densely populated locations count for more than empty ones. The result approximates the exposure of a typical resident rather than a plain geographic average — useful when population is unevenly spread across the area. Requires a summary function (<code>linkage_buffer_aggregation_method</code>) for how the weighted values were combined. The area depends on the location, so this is a linkage step; a population-weighted mean over a fixed unit such as a tract, computed before any patient is involved, is <code>extraction_method</code> <code>population_weighted_mean</code>.</td>
 </tr>
 </tbody>
 </table>

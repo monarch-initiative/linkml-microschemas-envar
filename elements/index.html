@@ -1175,6 +1175,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explainers/location-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where the person was: location model and places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1316,7 +1344,7 @@
 </div>
 <div class="envar-tiergroup">
 <div class="envar-grouphead"><span class="envar-groupname">Conditionally core</span><span class="envar-groupnote">Required in specific contexts</span><span class="envar-groupcount">2 components</span></div>
-<div class="envar-tiles"><a class="envar-tile conditionally_core" href="classes/DerivedHeatMetric/"><span class="envar-tilehead"><span class="envar-tilename">Derived Heat Metric</span><span class="envar-tileslot">DerivedHeatMetric · via derived_heat_metric</span></span><span class="envar-tiledesc">Methodology slots specific to derived heat metrics (WBGT, Heat Index, UTCI, a...</span><span class="envar-tilefoot"><span class="envar-tierbadge conditionally_core">conditionally core</span> · 26 fields</span></a><a class="envar-tile conditionally_core" href="classes/LinkageMethod/"><span class="envar-tilehead"><span class="envar-tilename">Linkage Method</span><span class="envar-tileslot">LinkageMethod · via linkage_method</span></span><span class="envar-tiledesc">How a gridded environmental value gets attached to a patient: the resolution ...</span><span class="envar-tilefoot"><span class="envar-tierbadge conditionally_core">conditionally core</span> · 24 fields</span></a></div>
+<div class="envar-tiles"><a class="envar-tile conditionally_core" href="classes/DerivedHeatMetric/"><span class="envar-tilehead"><span class="envar-tilename">Derived Heat Metric</span><span class="envar-tileslot">DerivedHeatMetric · via derived_heat_metric</span></span><span class="envar-tiledesc">Methodology slots specific to derived heat metrics (WBGT, Heat Index, UTCI, a...</span><span class="envar-tilefoot"><span class="envar-tierbadge conditionally_core">conditionally core</span> · 26 fields</span></a><a class="envar-tile conditionally_core" href="classes/LinkageMethod/"><span class="envar-tilehead"><span class="envar-tilename">Linkage Method</span><span class="envar-tileslot">LinkageMethod · via linkage_method</span></span><span class="envar-tiledesc">How a gridded environmental value gets attached to a patient: the resolution ...</span><span class="envar-tilefoot"><span class="envar-tierbadge conditionally_core">conditionally core</span> · 30 fields</span></a></div>
 </div>
 <div class="envar-tiergroup">
 <div class="envar-grouphead"><span class="envar-groupname">Recommended</span><span class="envar-groupnote">Strongly encouraged</span><span class="envar-groupcount">3 components</span></div>
@@ -1434,6 +1462,10 @@
 <tr>
 <td><a href="classes/LinkageMethod/">LinkageMethod</a></td>
 <td>How a gridded environmental value gets attached to a patient: the resolution ...</td>
+</tr>
+<tr>
+<td><a href="classes/LinkedPlace/">LinkedPlace</a></td>
+<td>One entry of <code>places</code>: a place where the person is taken to have been and the...</td>
 </tr>
 <tr>
 <td><a href="classes/MicroschemaDefinition/">MicroschemaDefinition</a></td>
@@ -1599,6 +1631,10 @@
 <td>The spatial rule used to read an environmental value out of the exposure surf...</td>
 </tr>
 <tr>
+<td><a href="enums/LocationModelEnum/">LocationModelEnum</a></td>
+<td>Where the person is taken to have been while the value applies</td>
+</tr>
+<tr>
 <td><a href="enums/MissingDataHandlingEnum/">MissingDataHandlingEnum</a></td>
 <td>How the source handles missing values</td>
 </tr>
@@ -1625,6 +1661,10 @@
 <tr>
 <td><a href="enums/PhiStatusEnum/">PhiStatusEnum</a></td>
 <td>PHI content of the sidecar</td>
+</tr>
+<tr>
+<td><a href="enums/PlaceRoleEnum/">PlaceRoleEnum</a></td>
+<td>What a place is to the person</td>
 </tr>
 <tr>
 <td><a href="enums/PrivacyTransformationEnum/">PrivacyTransformationEnum</a></td>
@@ -1683,6 +1723,10 @@
 <td>A temporal grain, as the time between two successive values</td>
 </tr>
 <tr>
+<td><a href="enums/TimeAtPlaceBasisEnum/">TimeAtPlaceBasisEnum</a></td>
+<td>How the hours a person spends at each place are known</td>
+</tr>
+<tr>
 <td><a href="enums/UncertaintyTypeEnum/">UncertaintyTypeEnum</a></td>
 <td>Kind of per-value uncertainty</td>
 </tr>
@@ -1724,6 +1768,10 @@
 <tr>
 <td><a href="types/Datetime/">Datetime</a></td>
 <td>The combination of a date and time</td>
+</tr>
+<tr>
+<td><a href="types/DayOfWeek/">DayOfWeek</a></td>
+<td>A day of the week as a number, 1 (Monday) to 7 (Sunday), as in ISO 8601</td>
 </tr>
 <tr>
 <td><a href="types/Decimal/">Decimal</a></td>
@@ -2229,6 +2277,10 @@
 <td>Spatial metadata specifying where the observation was made - geolocation, pla...</td>
 </tr>
 <tr>
+<td><a href="slots/location_model/">location_model</a></td>
+<td>Where the person is taken to have been while the value applies: at the reside...</td>
+</tr>
+<tr>
 <td><a href="slots/methodology/">methodology</a></td>
 <td>Information about how an observation was made - method, instrument, reagent k...</td>
 </tr>
@@ -2401,12 +2453,44 @@
 <td>Whether the sidecar carries any Protected Health Information</td>
 </tr>
 <tr>
+<td><a href="slots/place_clock_hours/">place_clock_hours</a></td>
+<td>Local clock time range during which the person is assigned to the place, writ...</td>
+</tr>
+<tr>
+<td><a href="slots/place_days_of_week/">place_days_of_week</a></td>
+<td>Days of the week (1 to 7, ISO 8601, 1 is Monday) on which the entry holds: `[...</td>
+</tr>
+<tr>
+<td><a href="slots/place_hours_per_day/">place_hours_per_day</a></td>
+<td>Hours per day the person is assigned to the place, for when only a duration i...</td>
+</tr>
+<tr>
+<td><a href="slots/place_role/">place_role</a></td>
+<td>What the place is to the person: home, work, school, childcare, the commute o...</td>
+</tr>
+<tr>
+<td><a href="slots/places/">places</a></td>
+<td>The fixed places the value was built from, one entry per place and time windo...</td>
+</tr>
+<tr>
 <td><a href="slots/population_weighting_source/">population_weighting_source</a></td>
 <td>Population dataset and reference year used as weights: a gridded population d...</td>
 </tr>
 <tr>
 <td><a href="slots/population_weighting_source_missing_reason/">population_weighting_source_missing_reason</a></td>
 <td>Reason <code>population_weighting_source</code> is null</td>
+</tr>
+<tr>
+<td><a href="slots/position_accuracy_m/">position_accuracy_m</a></td>
+<td>Stated horizontal accuracy of the recorded positions, in metres</td>
+</tr>
+<tr>
+<td><a href="slots/position_gap_rule/">position_gap_rule</a></td>
+<td>What was done where positions are missing (device off, no signal)</td>
+</tr>
+<tr>
+<td><a href="slots/position_sampling_interval_seconds/">position_sampling_interval_seconds</a></td>
+<td>Seconds between two recorded positions of the person</td>
 </tr>
 <tr>
 <td><a href="slots/privacy_transformation/">privacy_transformation</a></td>
@@ -2715,6 +2799,10 @@
 <tr>
 <td><a href="slots/temporality/">temporality</a></td>
 <td>Temporal metadata specifying when an observation was made</td>
+</tr>
+<tr>
+<td><a href="slots/time_at_place_basis/">time_at_place_basis</a></td>
+<td>How the hours at each place of <code>places</code> are known: a schedule assumed for eve...</td>
 </tr>
 <tr>
 <td><a href="slots/time_column/">time_column</a></td>

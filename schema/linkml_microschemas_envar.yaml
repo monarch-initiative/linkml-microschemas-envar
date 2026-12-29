@@ -311,6 +311,14 @@ types:
     typeof: integer
     minimum_value: 1
     maximum_value: 12
+  DayOfWeek:
+    name: DayOfWeek
+    description: A day of the week as a number, 1 (Monday) to 7 (Sunday), as in ISO
+      8601.
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    typeof: integer
+    minimum_value: 1
+    maximum_value: 7
 enums:
   MissingReasonEnum:
     name: MissingReasonEnum
@@ -534,7 +542,7 @@ enums:
         text: population_weighted_mean
         description: Population-weighted mean over a fixed target geography unit (e.g.
           tract), computed from the source with no patient involved. Weighting over
-          an area that depends on a residence is the linkage strategy `population_weighted_area_to_residence`.
+          an area that depends on a residence is the linkage strategy `population_weighted_area_to_location`.
       point_station_lookup:
         text: point_station_lookup
         description: Direct lookup at a point station observation.
@@ -1285,6 +1293,67 @@ enums:
       nearest_neighbour:
         text: nearest_neighbour
         description: Fill from the nearest non-missing neighbour cell.
+  LocationModelEnum:
+    name: LocationModelEnum
+    description: Where the person is taken to have been while the value applies.
+    title: Location Model
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    permissible_values:
+      residence_only:
+        text: residence_only
+        description: The person is taken to be at the residence at all times. There
+          is no place list; the address slots of `LinkageMethod` describe the residence.
+      fixed_places:
+        text: fixed_places
+        description: The value is built from the list `places`, for example home and
+          work. Each entry has its own time window and address slots.
+      person_anchored:
+        text: person_anchored
+        description: 'The value follows where the person was: positions from a GPS
+          device or a phone location history, or a monitor worn on the body.'
+  TimeAtPlaceBasisEnum:
+    name: TimeAtPlaceBasisEnum
+    description: How the hours a person spends at each place are known.
+    title: Basis of the Time at Each Place
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    permissible_values:
+      assumed_schedule:
+        text: assumed_schedule
+        description: A fixed schedule applied to everyone, for example work from 09:00
+          to 17:00 on weekdays.
+      self_reported:
+        text: self_reported
+        description: The person reported the hours in a diary or a questionnaire.
+      measured:
+        text: measured
+        description: The hours were derived from device data.
+      unknown:
+        text: unknown
+        description: The basis of the hours is unknown.
+  PlaceRoleEnum:
+    name: PlaceRoleEnum
+    description: What a place is to the person.
+    title: Place Role
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    permissible_values:
+      home:
+        text: home
+        description: The residence.
+      work:
+        text: work
+        description: The workplace.
+      school:
+        text: school
+        description: A school or university the person attends.
+      childcare:
+        text: childcare
+        description: A nursery, kindergarten or other childcare the person attends.
+      commute:
+        text: commute
+        description: The way between two of the other places.
+      other:
+        text: other
+        description: Any other place.
   LinkageStrategyEnum:
     name: LinkageStrategyEnum
     description: 'The spatial rule used to read an environmental value out of the
@@ -1297,51 +1366,55 @@ enums:
     title: Linkage Strategy
     from_schema: https://w3id.org/linkml/microschemas/envar
     permissible_values:
-      point_extraction_at_residence:
-        text: point_extraction_at_residence
-        description: Take the single value at the exact grid cell (or interpolated
-          point) that contains the patient's residence coordinates — one location
-          in, one value out. The simplest and most precise strategy when the residence
-          geocode is accurate and the surface is fine-grained, but also the most sensitive
-          to geocoding error, since a misplaced point reads the wrong cell.
-      buffer_aggregation_around_residence:
-        text: buffer_aggregation_around_residence
-        description: Draw a circle of a fixed radius around the residence and summarise
-          every value that falls inside it into one number. This deliberately blurs
-          the exact point, smoothing over geocoding uncertainty and describing a neighbourhood
-          rather than a single spot, at the cost of flattening sharp local gradients.
-          Requires a buffer radius (`linkage_buffer_radius_m`) and a summary function
-          (`linkage_buffer_aggregation_method`, e.g. mean or max).
-      area_membership_residence_in_polygon:
-        text: area_membership_residence_in_polygon
+      point_extraction_at_location:
+        text: point_extraction_at_location
+        description: 'Take the single value at the exact grid cell (or interpolated
+          point) that contains the coordinates of the location (the residence, or
+          each place of `places`): one location in, one value out. The simplest and
+          most precise strategy when the geocode is accurate and the surface is fine-grained,
+          but also the most sensitive to geocoding error, since a misplaced point
+          reads the wrong cell.'
+      buffer_aggregation_around_location:
+        text: buffer_aggregation_around_location
+        description: Draw a circle of a fixed radius around the location (the residence,
+          or each place of `places`) and summarise every value that falls inside it
+          into one number. This deliberately blurs the exact point, smoothing over
+          geocoding uncertainty and describing a neighbourhood rather than a single
+          spot, at the cost of flattening sharp local gradients. Requires a buffer
+          radius (`linkage_buffer_radius_m`) and a summary function (`linkage_buffer_aggregation_method`,
+          e.g. mean or max).
+      area_membership_location_in_polygon:
+        text: area_membership_location_in_polygon
         description: Give the patient the value already attached to whichever administrative
-          or service-area polygon their residence falls in — for instance a census
-          tract, a ZIP Code Tabulation Area (ZCTA), or a public water system's service
-          area. Everyone inside the polygon inherits its single value regardless of
-          where in it they live. Appropriate when the exposure is genuinely defined
-          at the area level (such as a regulated water supply) rather than varying
-          continuously across space. Requires a summary function (`linkage_buffer_aggregation_method`)
-          stating how the polygon's value was derived.
+          or service-area polygon the location (the residence, or each place of `places`)
+          falls in, for instance a census tract, a ZIP Code Tabulation Area (ZCTA),
+          or a public water system's service area. Everyone inside the polygon inherits
+          its single value regardless of where in it they live. Appropriate when the
+          exposure is genuinely defined at the area level (such as a regulated water
+          supply) rather than varying continuously across space. Requires a summary
+          function (`linkage_buffer_aggregation_method`) stating how the polygon's
+          value was derived.
       nearest_station_with_max_distance:
         text: nearest_station_with_max_distance
-        description: Use the reading from the closest monitoring station to the residence,
-          but only if that station lies within a stated maximum distance; past that
-          cutoff no value is assigned rather than trusting a far-off station. Typical
-          for sparse observing networks (air-quality or weather stations) where a
-          distant station is not representative of local conditions. Requires the
-          distance cutoff (`linkage_max_distance_to_station_m`), without which "nearest"
-          is unbounded and the join is irreproducible.
-      population_weighted_area_to_residence:
-        text: population_weighted_area_to_residence
-        description: Combine the values over an area around the residence, but weight
-          each part of that area by how many people live there, so densely populated
-          locations count for more than empty ones. The result approximates the exposure
-          of a typical resident rather than a plain geographic average — useful when
-          population is unevenly spread across the area. Requires a summary function
-          (`linkage_buffer_aggregation_method`) for how the weighted values were combined.
-          The area depends on the residence, so this is a linkage step; a population-weighted
-          mean over a fixed unit such as a tract, computed before any patient is involved,
-          is `extraction_method` `population_weighted_mean`.
+        description: Use the reading from the closest monitoring station to the location
+          (the residence, or each place of `places`), but only if that station lies
+          within a stated maximum distance; past that cutoff no value is assigned
+          rather than trusting a far-off station. Typical for sparse observing networks
+          (air-quality or weather stations) where a distant station is not representative
+          of local conditions. Requires the distance cutoff (`linkage_max_distance_to_station_m`),
+          without which "nearest" is unbounded and the join is irreproducible.
+      population_weighted_area_to_location:
+        text: population_weighted_area_to_location
+        description: Combine the values over an area around the location (the residence,
+          or each place of `places`), but weight each part of that area by how many
+          people live there, so densely populated locations count for more than empty
+          ones. The result approximates the exposure of a typical resident rather
+          than a plain geographic average — useful when population is unevenly spread
+          across the area. Requires a summary function (`linkage_buffer_aggregation_method`)
+          for how the weighted values were combined. The area depends on the location,
+          so this is a linkage step; a population-weighted mean over a fixed unit
+          such as a tract, computed before any patient is involved, is `extraction_method`
+          `population_weighted_mean`.
   BufferAggregationEnum:
     name: BufferAggregationEnum
     description: Aggregation within a buffer.
@@ -3497,7 +3570,7 @@ slots:
       tier_context:
         tag: tier_context
         value: cross-module — Core iff spatial_reference.extraction_method is population_weighted_mean
-          OR linkage_method.linkage_strategy is population_weighted_area_to_residence.
+          OR linkage_method.linkage_strategy is population_weighted_area_to_location.
           The disjunction spans two classes, so it is not expressible as a class rule;
           the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Also Core iff spatial_aggregation_preserves
           is population_weighted_mean_intensity (class rule on SpatialReference).
@@ -5664,16 +5737,52 @@ slots:
     description: How a gridded value is attached to a patient location.
     title: Linkage Strategy
     examples:
-    - value: point_extraction_at_residence
+    - value: point_extraction_at_location
       description: extract the grid-cell value at the geocoded residence (Daymet tmax
         scenario)
-    - value: population_weighted_area_to_residence
+    - value: population_weighted_area_to_location
       description: population-weighted aggregation over the residence tract (ACAG
         PM2.5 scenario)
     from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
     domain_of:
     - LinkageMethod
     range: LinkageStrategyEnum
+  location_model:
+    name: location_model
+    annotations:
+      tier:
+        tag: tier
+        value: core
+      justification:
+        tag: justification
+        value: A value at the home address and a value along a GPS track are different
+          exposures of the same person on the same day. If the assumption is not stated,
+          a record that never considered where the person was reads the same as one
+          that assumed the home.
+      explanation:
+        tag: explanation
+        value: 'People are not at home all day. This says what the record assumed:
+          always at home, at a few known places such as home and work, or wherever
+          a phone or GPS device recorded them.'
+    description: 'Where the person is taken to have been while the value applies:
+      at the residence at all times, at a list of fixed places (`places`), or wherever
+      a device recorded the person. Always stated: a record that assumed the residence
+      says so with `residence_only`.'
+    title: Location Model
+    examples:
+    - value: residence_only
+      description: the value at the geocoded home address stands for the whole day
+        (Daymet tmax scenario)
+    - value: fixed_places
+      description: home and work addresses, each with its hours
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkageMethod
+    range: LocationModelEnum
   linkage_buffer_radius_m:
     name: linkage_buffer_radius_m
     annotations:
@@ -5898,6 +6007,7 @@ slots:
     - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/geocoding-fallback/
     domain_of:
     - LinkageMethod
+    - LinkedPlace
     range: GeocodingPrecisionEnum
   geocoding_score_propagated:
     name: geocoding_score_propagated
@@ -6012,6 +6122,7 @@ slots:
     - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/address-type-and-source/
     domain_of:
     - LinkageMethod
+    - LinkedPlace
     range: AddressTypeEnum
   address_source:
     name: address_source
@@ -6042,6 +6153,7 @@ slots:
     - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/address-type-and-source/
     domain_of:
     - LinkageMethod
+    - LinkedPlace
     range: AddressSourceEnum
   address_period_alignment:
     name: address_period_alignment
@@ -6069,6 +6181,271 @@ slots:
     domain_of:
     - LinkageMethod
     range: AddressPeriodAlignmentEnum
+  places:
+    name: places
+    annotations:
+      tier:
+        tag: tier
+        value: conditionally_core
+      justification:
+        tag: justification
+        value: A value for home and work depends on which places were used and for
+          which hours. Without the list the value cannot be rebuilt, and it cannot
+          be told from a value at the home alone.
+      explanation:
+        tag: explanation
+        value: The list of places a person's value is made from, such as home and
+          work, each with the hours the person is counted there.
+    description: 'The fixed places the value was built from, one entry per place and
+      time window. Mandatory when `location_model` is `fixed_places`. A single home
+      entry is not written as a list: that is `location_model` `residence_only`. A
+      record for one place that is not the home (a school) is `fixed_places` with
+      one entry. How the places are combined in time follows from the windows of the
+      entries (`place_clock_hours`, `place_days_of_week`, `place_hours_per_day`) and
+      from `temporal_aggregation_method`; no slot repeats it. The same place may appear
+      in more than one entry, for example with other hours at the weekend.'
+    title: Places
+    examples:
+    - description: one entry of the list, the home outside working hours
+      object:
+        place_role: home
+        place_clock_hours: 17:00-09:00
+        address_source: ehr
+    - description: a second entry, the workplace on weekdays
+      object:
+        place_role: work
+        place_clock_hours: 09:00-17:00
+        place_days_of_week:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        address_source: survey
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkageMethod
+    range: LinkedPlace
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  time_at_place_basis:
+    name: time_at_place_basis
+    annotations:
+      tier:
+        tag: tier
+        value: conditionally_core
+      justification:
+        tag: justification
+        value: An assumed 09:00 to 17:00 working day and a diary of the hours really
+          spent at work weight the same two addresses differently. The basis tells
+          a consumer how far the windows describe the person.
+      explanation:
+        tag: explanation
+        value: Says whether the hours at home and at work are a general rule, what
+          the person reported, or what a device measured.
+    description: 'How the hours at each place of `places` are known: a schedule assumed
+      for everyone, the person''s own report, or device data. Mandatory when `location_model`
+      is `fixed_places`.'
+    title: Basis of the Time at Each Place
+    examples:
+    - value: assumed_schedule
+      description: work from 09:00 to 17:00 on weekdays, applied to every person
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkageMethod
+    range: TimeAtPlaceBasisEnum
+  position_sampling_interval_seconds:
+    name: position_sampling_interval_seconds
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: A position every minute follows a commute through a street canyon;
+          a position every hour misses it. The interval limits how fine a value along
+          the track can be.
+      explanation:
+        tag: explanation
+        value: How often the device noted where the person was.
+    description: Seconds between two recorded positions of the person. Only for `location_model`
+      `person_anchored`.
+    title: Position Sampling Interval (Seconds)
+    examples:
+    - value: '60'
+      description: a GPS device that records one position per minute
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkageMethod
+    range: float
+  position_accuracy_m:
+    name: position_accuracy_m
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: A position that is off by 500 m can fall into another grid cell. Phone
+          location history is often much coarser than a GPS logger, and the accuracy
+          says which of the two a record is closer to.
+      explanation:
+        tag: explanation
+        value: How far off a recorded position can be from where the person really
+          was.
+    description: Stated horizontal accuracy of the recorded positions, in metres.
+      Only for `location_model` `person_anchored`.
+    title: Position Accuracy (Metres)
+    examples:
+    - value: '10'
+      description: positions of a GPS device with a stated accuracy of 10 m
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkageMethod
+    range: float
+  position_gap_rule:
+    name: position_gap_rule
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: Tracks have gaps indoors and when the device is off. Whether the missing
+          hours were dropped, interpolated or assigned to the home changes the value.
+      explanation:
+        tag: explanation
+        value: The rule used for the times at which the device recorded no position.
+    description: What was done where positions are missing (device off, no signal).
+      Only for `location_model` `person_anchored`.
+    title: Position Gap Rule
+    examples:
+    - value: gaps under 10 minutes interpolated, longer gaps assigned to the residence
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkageMethod
+    range: string
+  place_role:
+    name: place_role
+    annotations:
+      tier:
+        tag: tier
+        value: conditionally_core
+      justification:
+        tag: justification
+        value: A consumer who wants the exposure at work only, or a comparison of
+          home and school, has to know which entry is which place.
+      explanation:
+        tag: explanation
+        value: Says what kind of place an entry is, for example the home or the workplace.
+    description: 'What the place is to the person: home, work, school, childcare,
+      the commute or another place.'
+    title: Place Role
+    examples:
+    - value: work
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkedPlace
+    range: PlaceRoleEnum
+  place_clock_hours:
+    name: place_clock_hours
+    annotations:
+      tier:
+        tag: tier
+        value: recommended
+      justification:
+        tag: justification
+        value: Ozone peaks in the afternoon and traffic pollution at rush hour, so
+          eight hours at work during the day and eight hours at night are not the
+          same exposure. A duration alone does not say which hours.
+      explanation:
+        tag: explanation
+        value: From when to when on the clock the person is counted at this place.
+    description: Local clock time range during which the person is assigned to the
+      place, written `09:00-17:00`. A range may cross midnight (`17:00-09:00`). Preferred
+      over `place_hours_per_day`, because the exposure can differ by hour of the day.
+    title: Clock Hours at the Place
+    examples:
+    - value: 09:00-17:00
+      description: a working day
+    - value: 17:00-09:00
+      description: the home, from the evening to the next morning
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkedPlace
+    range: string
+    pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$
+  place_days_of_week:
+    name: place_days_of_week
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: Most people are at work on weekdays only. Without the days, the work
+          hours would be applied to the weekend too.
+      explanation:
+        tag: explanation
+        value: The days of the week on which the person is counted at this place,
+          by number, Monday being 1.
+    description: 'Days of the week (1 to 7, ISO 8601, 1 is Monday) on which the entry
+      holds: `[1, 2, 3, 4, 5]` for weekdays. Leave out when the entry holds for every
+      day.'
+    title: Days of the Week at the Place
+    examples:
+    - value: '1'
+      description: Monday
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkedPlace
+    range: DayOfWeek
+    multivalued: true
+  place_hours_per_day:
+    name: place_hours_per_day
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: Questionnaires often ask for the hours spent at a place and not for
+          the times. The duration still fixes the weight of the place in the value.
+      explanation:
+        tag: explanation
+        value: How many hours of a day the person is counted at this place, when the
+          exact times are not known.
+    description: Hours per day the person is assigned to the place, for when only
+      a duration is known and not the clock hours (a questionnaire says "8 hours at
+      work").
+    title: Hours per Day at the Place
+    examples:
+    - value: '8'
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    domain_of:
+    - LinkedPlace
+    range: float
+    minimum_value: 0
+    maximum_value: 24
   clinical_date_assignment_convention:
     name: clinical_date_assignment_convention
     annotations:
@@ -8717,7 +9094,8 @@ slots:
     - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
         for a full instance
       object:
-        linkage_strategy: point_extraction_at_residence
+        linkage_strategy: point_extraction_at_location
+        location_model: residence_only
         address_period_alignment: address_history_from_emr
         clinical_date_assignment_convention: local_midnight
         lag_alignment_applied: none
@@ -10708,7 +11086,7 @@ classes:
           tier_context:
             tag: tier_context
             value: cross-module — Core iff spatial_reference.extraction_method is
-              population_weighted_mean OR linkage_method.linkage_strategy is population_weighted_area_to_residence.
+              population_weighted_mean OR linkage_method.linkage_strategy is population_weighted_area_to_location.
               The disjunction spans two classes, so it is not expressible as a class
               rule; the checker evaluates it in RESIDUAL_CONTEXT_PREDICATES. Also
               Core iff spatial_aggregation_preserves is population_weighted_mean_intensity
@@ -13668,6 +14046,7 @@ classes:
     - https://degauss.org/
     slots:
     - linkage_strategy
+    - location_model
     - linkage_buffer_radius_m
     - linkage_buffer_radius_m_missing_reason
     - linkage_buffer_aggregation_method
@@ -13682,6 +14061,11 @@ classes:
     - address_type
     - address_source
     - address_period_alignment
+    - places
+    - time_at_place_basis
+    - position_sampling_interval_seconds
+    - position_accuracy_m
+    - position_gap_rule
     - clinical_date_assignment_convention
     - clinical_date_assignment_convention_missing_reason
     - partial_day_attribution_rule
@@ -13694,6 +14078,9 @@ classes:
     slot_usage:
       linkage_strategy:
         name: linkage_strategy
+        required: true
+      location_model:
+        name: location_model
         required: true
     attributes:
       linkage_strategy:
@@ -13719,17 +14106,55 @@ classes:
         description: How a gridded value is attached to a patient location.
         title: Linkage Strategy
         examples:
-        - value: point_extraction_at_residence
+        - value: point_extraction_at_location
           description: extract the grid-cell value at the geocoded residence (Daymet
             tmax scenario)
-        - value: population_weighted_area_to_residence
+        - value: population_weighted_area_to_location
           description: population-weighted aggregation over the residence tract (ACAG
             PM2.5 scenario)
         from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
         owner: LinkageMethod
         domain_of:
         - LinkageMethod
         range: LinkageStrategyEnum
+        required: true
+      location_model:
+        name: location_model
+        annotations:
+          tier:
+            tag: tier
+            value: core
+          justification:
+            tag: justification
+            value: A value at the home address and a value along a GPS track are different
+              exposures of the same person on the same day. If the assumption is not
+              stated, a record that never considered where the person was reads the
+              same as one that assumed the home.
+          explanation:
+            tag: explanation
+            value: 'People are not at home all day. This says what the record assumed:
+              always at home, at a few known places such as home and work, or wherever
+              a phone or GPS device recorded them.'
+        description: 'Where the person is taken to have been while the value applies:
+          at the residence at all times, at a list of fixed places (`places`), or
+          wherever a device recorded the person. Always stated: a record that assumed
+          the residence says so with `residence_only`.'
+        title: Location Model
+        examples:
+        - value: residence_only
+          description: the value at the geocoded home address stands for the whole
+            day (Daymet tmax scenario)
+        - value: fixed_places
+          description: home and work addresses, each with its hours
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkageMethod
+        domain_of:
+        - LinkageMethod
+        range: LocationModelEnum
         required: true
       linkage_buffer_radius_m:
         name: linkage_buffer_radius_m
@@ -13968,6 +14393,7 @@ classes:
         owner: LinkageMethod
         domain_of:
         - LinkageMethod
+        - LinkedPlace
         range: GeocodingPrecisionEnum
       geocoding_score_propagated:
         name: geocoding_score_propagated
@@ -14087,6 +14513,7 @@ classes:
         owner: LinkageMethod
         domain_of:
         - LinkageMethod
+        - LinkedPlace
         range: AddressTypeEnum
       address_source:
         name: address_source
@@ -14118,6 +14545,7 @@ classes:
         owner: LinkageMethod
         domain_of:
         - LinkageMethod
+        - LinkedPlace
         range: AddressSourceEnum
       address_period_alignment:
         name: address_period_alignment
@@ -14147,6 +14575,167 @@ classes:
         domain_of:
         - LinkageMethod
         range: AddressPeriodAlignmentEnum
+      places:
+        name: places
+        annotations:
+          tier:
+            tag: tier
+            value: conditionally_core
+          justification:
+            tag: justification
+            value: A value for home and work depends on which places were used and
+              for which hours. Without the list the value cannot be rebuilt, and it
+              cannot be told from a value at the home alone.
+          explanation:
+            tag: explanation
+            value: The list of places a person's value is made from, such as home
+              and work, each with the hours the person is counted there.
+        description: 'The fixed places the value was built from, one entry per place
+          and time window. Mandatory when `location_model` is `fixed_places`. A single
+          home entry is not written as a list: that is `location_model` `residence_only`.
+          A record for one place that is not the home (a school) is `fixed_places`
+          with one entry. How the places are combined in time follows from the windows
+          of the entries (`place_clock_hours`, `place_days_of_week`, `place_hours_per_day`)
+          and from `temporal_aggregation_method`; no slot repeats it. The same place
+          may appear in more than one entry, for example with other hours at the weekend.'
+        title: Places
+        examples:
+        - description: one entry of the list, the home outside working hours
+          object:
+            place_role: home
+            place_clock_hours: 17:00-09:00
+            address_source: ehr
+        - description: a second entry, the workplace on weekdays
+          object:
+            place_role: work
+            place_clock_hours: 09:00-17:00
+            place_days_of_week:
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            address_source: survey
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkageMethod
+        domain_of:
+        - LinkageMethod
+        range: LinkedPlace
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      time_at_place_basis:
+        name: time_at_place_basis
+        annotations:
+          tier:
+            tag: tier
+            value: conditionally_core
+          justification:
+            tag: justification
+            value: An assumed 09:00 to 17:00 working day and a diary of the hours
+              really spent at work weight the same two addresses differently. The
+              basis tells a consumer how far the windows describe the person.
+          explanation:
+            tag: explanation
+            value: Says whether the hours at home and at work are a general rule,
+              what the person reported, or what a device measured.
+        description: 'How the hours at each place of `places` are known: a schedule
+          assumed for everyone, the person''s own report, or device data. Mandatory
+          when `location_model` is `fixed_places`.'
+        title: Basis of the Time at Each Place
+        examples:
+        - value: assumed_schedule
+          description: work from 09:00 to 17:00 on weekdays, applied to every person
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkageMethod
+        domain_of:
+        - LinkageMethod
+        range: TimeAtPlaceBasisEnum
+      position_sampling_interval_seconds:
+        name: position_sampling_interval_seconds
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A position every minute follows a commute through a street canyon;
+              a position every hour misses it. The interval limits how fine a value
+              along the track can be.
+          explanation:
+            tag: explanation
+            value: How often the device noted where the person was.
+        description: Seconds between two recorded positions of the person. Only for
+          `location_model` `person_anchored`.
+        title: Position Sampling Interval (Seconds)
+        examples:
+        - value: '60'
+          description: a GPS device that records one position per minute
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkageMethod
+        domain_of:
+        - LinkageMethod
+        range: float
+      position_accuracy_m:
+        name: position_accuracy_m
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A position that is off by 500 m can fall into another grid cell.
+              Phone location history is often much coarser than a GPS logger, and
+              the accuracy says which of the two a record is closer to.
+          explanation:
+            tag: explanation
+            value: How far off a recorded position can be from where the person really
+              was.
+        description: Stated horizontal accuracy of the recorded positions, in metres.
+          Only for `location_model` `person_anchored`.
+        title: Position Accuracy (Metres)
+        examples:
+        - value: '10'
+          description: positions of a GPS device with a stated accuracy of 10 m
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkageMethod
+        domain_of:
+        - LinkageMethod
+        range: float
+      position_gap_rule:
+        name: position_gap_rule
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: Tracks have gaps indoors and when the device is off. Whether the
+              missing hours were dropped, interpolated or assigned to the home changes
+              the value.
+          explanation:
+            tag: explanation
+            value: The rule used for the times at which the device recorded no position.
+        description: What was done where positions are missing (device off, no signal).
+          Only for `location_model` `person_anchored`.
+        title: Position Gap Rule
+        examples:
+        - value: gaps under 10 minutes interpolated, longer gaps assigned to the residence
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkageMethod
+        domain_of:
+        - LinkageMethod
+        range: string
       clinical_date_assignment_convention:
         name: clinical_date_assignment_convention
         annotations:
@@ -14428,9 +15017,81 @@ classes:
     rules:
     - preconditions:
         slot_conditions:
+          location_model:
+            name: location_model
+            equals_string: fixed_places
+      postconditions:
+        slot_conditions:
+          places:
+            name: places
+            required: true
+          time_at_place_basis:
+            name: time_at_place_basis
+            required: true
+      description: A value built from a list of places needs the list and the basis
+        of the hours at each place (tier conditionally_core context "location_model
+        fixed_places").
+    - preconditions:
+        slot_conditions:
+          places:
+            name: places
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          location_model:
+            name: location_model
+            equals_string: fixed_places
+      description: '`places` is only for `location_model` `fixed_places`.'
+    - preconditions:
+        slot_conditions:
+          time_at_place_basis:
+            name: time_at_place_basis
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          location_model:
+            name: location_model
+            equals_string: fixed_places
+      description: '`time_at_place_basis` is only for `location_model` `fixed_places`.'
+    - preconditions:
+        slot_conditions:
+          position_sampling_interval_seconds:
+            name: position_sampling_interval_seconds
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          location_model:
+            name: location_model
+            equals_string: person_anchored
+      description: '`position_sampling_interval_seconds` is only for `location_model`
+        `person_anchored`.'
+    - preconditions:
+        slot_conditions:
+          position_accuracy_m:
+            name: position_accuracy_m
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          location_model:
+            name: location_model
+            equals_string: person_anchored
+      description: '`position_accuracy_m` is only for `location_model` `person_anchored`.'
+    - preconditions:
+        slot_conditions:
+          position_gap_rule:
+            name: position_gap_rule
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          location_model:
+            name: location_model
+            equals_string: person_anchored
+      description: '`position_gap_rule` is only for `location_model` `person_anchored`.'
+    - preconditions:
+        slot_conditions:
           linkage_strategy:
             name: linkage_strategy
-            equals_string: buffer_aggregation_around_residence
+            equals_string: buffer_aggregation_around_location
       postconditions:
         slot_conditions:
           linkage_buffer_radius_m:
@@ -14444,9 +15105,9 @@ classes:
           linkage_strategy:
             name: linkage_strategy
             equals_string_in:
-            - buffer_aggregation_around_residence
-            - area_membership_residence_in_polygon
-            - population_weighted_area_to_residence
+            - buffer_aggregation_around_location
+            - area_membership_location_in_polygon
+            - population_weighted_area_to_location
       postconditions:
         slot_conditions:
           linkage_buffer_aggregation_method:
@@ -14484,6 +15145,254 @@ classes:
         analysis is declared, the clinical-side date convention is required so the
         two declared day rulers can be compared (tier conditionally_core context "lag_alignment_applied
         != none").'
+  LinkedPlace:
+    name: LinkedPlace
+    annotations:
+      domain_of_use:
+        tag: domain_of_use
+        value: environmental_exposure
+    description: 'One entry of `places`: a place where the person is taken to have
+      been and the time the person is assigned to it. The address slots describe the
+      address of this place.'
+    title: Linked Place
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    slots:
+    - place_role
+    - place_clock_hours
+    - place_days_of_week
+    - place_hours_per_day
+    - address_type
+    - address_source
+    - geocoding_precision_propagated
+    slot_usage:
+      place_role:
+        name: place_role
+        required: true
+    attributes:
+      place_role:
+        name: place_role
+        annotations:
+          tier:
+            tag: tier
+            value: conditionally_core
+          justification:
+            tag: justification
+            value: A consumer who wants the exposure at work only, or a comparison
+              of home and school, has to know which entry is which place.
+          explanation:
+            tag: explanation
+            value: Says what kind of place an entry is, for example the home or the
+              workplace.
+        description: 'What the place is to the person: home, work, school, childcare,
+          the commute or another place.'
+        title: Place Role
+        examples:
+        - value: work
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkedPlace
+        domain_of:
+        - LinkedPlace
+        range: PlaceRoleEnum
+        required: true
+      place_clock_hours:
+        name: place_clock_hours
+        annotations:
+          tier:
+            tag: tier
+            value: recommended
+          justification:
+            tag: justification
+            value: Ozone peaks in the afternoon and traffic pollution at rush hour,
+              so eight hours at work during the day and eight hours at night are not
+              the same exposure. A duration alone does not say which hours.
+          explanation:
+            tag: explanation
+            value: From when to when on the clock the person is counted at this place.
+        description: Local clock time range during which the person is assigned to
+          the place, written `09:00-17:00`. A range may cross midnight (`17:00-09:00`).
+          Preferred over `place_hours_per_day`, because the exposure can differ by
+          hour of the day.
+        title: Clock Hours at the Place
+        examples:
+        - value: 09:00-17:00
+          description: a working day
+        - value: 17:00-09:00
+          description: the home, from the evening to the next morning
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkedPlace
+        domain_of:
+        - LinkedPlace
+        range: string
+        pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$
+      place_days_of_week:
+        name: place_days_of_week
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: Most people are at work on weekdays only. Without the days, the
+              work hours would be applied to the weekend too.
+          explanation:
+            tag: explanation
+            value: The days of the week on which the person is counted at this place,
+              by number, Monday being 1.
+        description: 'Days of the week (1 to 7, ISO 8601, 1 is Monday) on which the
+          entry holds: `[1, 2, 3, 4, 5]` for weekdays. Leave out when the entry holds
+          for every day.'
+        title: Days of the Week at the Place
+        examples:
+        - value: '1'
+          description: Monday
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkedPlace
+        domain_of:
+        - LinkedPlace
+        range: DayOfWeek
+        multivalued: true
+      place_hours_per_day:
+        name: place_hours_per_day
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: Questionnaires often ask for the hours spent at a place and not
+              for the times. The duration still fixes the weight of the place in the
+              value.
+          explanation:
+            tag: explanation
+            value: How many hours of a day the person is counted at this place, when
+              the exact times are not known.
+        description: Hours per day the person is assigned to the place, for when only
+          a duration is known and not the clock hours (a questionnaire says "8 hours
+          at work").
+        title: Hours per Day at the Place
+        examples:
+        - value: '8'
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+        owner: LinkedPlace
+        domain_of:
+        - LinkedPlace
+        range: float
+        minimum_value: 0
+        maximum_value: 24
+      address_type:
+        name: address_type
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A geocoded PO box is the location of a post office, not of the
+              person, so the value linked to it is not the exposure at the residence.
+              Records that geocoded residences and records that geocoded mailing addresses
+              are not comparable, even at the same geocoding precision.
+          explanation:
+            tag: explanation
+            value: An address can be the place where a person lives or only the place
+              where their mail goes, such as a post office box. This says which kind
+              was turned into map coordinates.
+        description: Whether the person addresses that were geocoded are physical
+          addresses, mailing addresses (PO boxes, care-of addresses) or both, in the
+          codes of FHIR `Address.type`.
+        title: Address Type
+        examples:
+        - value: both
+          description: street addresses of homes, which can be visited and receive
+            mail
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://hl7.org/fhir/R4/datatypes.html#Address
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/address-type-and-source/
+        owner: LinkedPlace
+        domain_of:
+        - LinkageMethod
+        - LinkedPlace
+        range: AddressTypeEnum
+      address_source:
+        name: address_source
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A health record, a questionnaire and a commercial residential history
+              can hold different addresses for the same person and date, and each
+              is kept up to date in its own way. The source tells a consumer how well
+              the address stands for where the person was.
+          explanation:
+            tag: explanation
+            value: Where the addresses came from, for example the hospital's patient
+              file or a form the participants filled in.
+        description: The kind of record the person addresses were taken from. How
+          the addresses were laid out over time is `address_period_alignment`.
+        title: Address Source
+        examples:
+        - value: ehr
+          description: addresses from the patient registration of the health record
+        - value: survey
+          description: addresses the participants gave in a study questionnaire
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/address-type-and-source/
+        owner: LinkedPlace
+        domain_of:
+        - LinkageMethod
+        - LinkedPlace
+        range: AddressSourceEnum
+      geocoding_precision_propagated:
+        name: geocoding_precision_propagated
+        annotations:
+          tier:
+            tag: tier
+            value: recommended
+          justification:
+            tag: justification
+            value: Geocoding precision determines whether "residence" means the actual
+              house or a ZIP-code centroid kilometres away — which changes which grid
+              cell the patient falls in and therefore their assigned exposure. Propagating
+              it lets analysts filter or down-weight coarsely located records.
+          explanation:
+            tag: explanation
+            value: Geocoding means turning a street address into map coordinates,
+              and it does not always land on the exact house — sometimes only on the
+              street, the ZIP area, or the city. This records how exact the landing
+              was.
+        description: 'Quality category propagated from the upstream geocoder (DeGAUSS
+          `precision` column): the level the geocoder ended at. It does not say whether
+          the address was only given to that level or whether a finer match failed
+          and the geocoder fell back to it; the DeGAUSS output has no column that
+          tells the two apart. What was done with coarse geocodes is part of the geocoding
+          `ToolRun` step in `provenance_chain`: by default DeGAUSS returns no coordinates
+          for `intersection`, `zip` and `city`, or for a score under its `score_threshold`
+          argument (`run_arguments`). Persons left without a value count in `participant_coverage_pct`.'
+        title: Propagated Geocoding Precision
+        examples:
+        - value: range
+          description: street-centerline point interpolated within an address-range
+            segment
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://degauss.org/
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/geocoding-fallback/
+        owner: LinkedPlace
+        domain_of:
+        - LinkageMethod
+        - LinkedPlace
+        range: GeocodingPrecisionEnum
   ToolRun:
     name: ToolRun
     annotations:
@@ -17449,7 +18358,8 @@ classes:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
             for a full instance
           object:
-            linkage_strategy: point_extraction_at_residence
+            linkage_strategy: point_extraction_at_location
+            location_model: residence_only
             address_period_alignment: address_history_from_emr
             clinical_date_assignment_convention: local_midnight
             lag_alignment_applied: none
@@ -18497,7 +19407,8 @@ classes:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
             for a full instance
           object:
-            linkage_strategy: point_extraction_at_residence
+            linkage_strategy: point_extraction_at_location
+            location_model: residence_only
             address_period_alignment: address_history_from_emr
             clinical_date_assignment_convention: local_midnight
             lag_alignment_applied: none
@@ -19247,7 +20158,8 @@ classes:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
             for a full instance
           object:
-            linkage_strategy: point_extraction_at_residence
+            linkage_strategy: point_extraction_at_location
+            location_model: residence_only
             address_period_alignment: address_history_from_emr
             clinical_date_assignment_convention: local_midnight
             lag_alignment_applied: none
@@ -19985,7 +20897,8 @@ classes:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
             for a full instance
           object:
-            linkage_strategy: point_extraction_at_residence
+            linkage_strategy: point_extraction_at_location
+            location_model: residence_only
             address_period_alignment: address_history_from_emr
             clinical_date_assignment_convention: local_midnight
             lag_alignment_applied: none
@@ -20735,7 +21648,8 @@ classes:
         - description: abridged — see tests/data/valid/EnvironmentalExposureRecord-tmax_ideal.yaml
             for a full instance
           object:
-            linkage_strategy: point_extraction_at_residence
+            linkage_strategy: point_extraction_at_location
+            location_model: residence_only
             address_period_alignment: address_history_from_emr
             clinical_date_assignment_convention: local_midnight
             lag_alignment_applied: none
