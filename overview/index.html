@@ -964,7 +964,7 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Extraction Method</strong><br><small><code>extraction_method</code> · <a href="#extraction-method">Extraction Method</a> value</small></td>
-<td>How the source values were reduced to one value per <code>target_geography_type</code> unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.<br>💡 <em>A target point, such as a home, almost never sits at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a></td>
+<td>How the source values were attached to <code>target_geography_type</code> units: read off, blended or aggregated into one value per unit, or, with <code>containing_unit_assignment</code>, only indexed to the unit that contains each record, with no value changed. <code>not_extracted</code> when the values are delivered at the source's own unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.<br>💡 <em>A target point, such as a home, almost never sits at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</em><br>↗ <a href="https://degauss.org/">DeGAUSS</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/">monarch-initiative.github.io</a></td>
 <td>This is the single biggest lever in turning a grid into a value for the target geography: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</td>
 <td><code>inverse_distance_weighted_4_nearest_cells</code> — DeGAUSS default for point extraction (Daymet Tmax scenario)<br><code>area_weighted_polygon_mean</code> — polygon aggregation (ACAG PM2.5 tract scenario)</td>
 <td>🟥 Core<br><em>(required)</em></td>
@@ -1148,6 +1148,14 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>point station lookup</strong></td>
 <td>Direct lookup at a point station observation.</td>
+</tr>
+<tr>
+<td><strong>containing unit assignment</strong></td>
+<td>Each source record gets the identifier of the target unit (grid cell or polygon) that contains it, e.g. an H3 index added to each row of a point table (H3 <code>latLngToCell</code>, H3-Pandas <code>geo_to_h3</code>). Values are unchanged and nothing is reduced, so a unit can hold several records or none. <code>target_geography_type</code> is then the kind of unit whose identifier was added (<code>h3_hex</code> for an H3 index), not one value per unit. If the records of a unit are then aggregated, the aggregation is the extraction method.</td>
+</tr>
+<tr>
+<td><strong>not extracted</strong></td>
+<td>The values are delivered at the unit the source published them for, e.g. a table the source publishes per county, delivered as it is: nothing was read off, blended, aggregated or indexed. <code>target_geography_type</code> is then the source's own unit.</td>
 </tr>
 <tr>
 <td><strong>intersection area proportion</strong></td>
@@ -3591,6 +3599,20 @@ name and value type in small print), then four columns:</p>
 <td><code>C-HER (ORNL)</code></td>
 <td>⬜ Optional</td>
 </tr>
+<tr>
+<td><strong>Resource Processing Level</strong><br><small><code>resource_processing_level</code> · <a href="#processing-level">Processing Level</a> value</small></td>
+<td>How far the producer has processed the delivered resource from its source, as a broad class. One value for the whole table; the status of single values is <code>value_status_column</code>.<br>💡 <em>Whether the table is the provider's untouched copy of the original data, a cleaned version, or something the provider calculated or modeled from it.</em><br>↗ <a href="https://doi.org/10.2172/3451859">DOI Foundation</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/">monarch-initiative.github.io</a></td>
+<td>A producer can deliver a raw copy, a cleaned table and a table calculated from other tables of the same source, and the rest of the record does not say which of them this is.</td>
+<td><code>prepared</code> — C-HER 2024 state-level TIGER resource (data level a01)</td>
+<td>⬜ Optional</td>
+</tr>
+<tr>
+<td><strong>Resource Processing Level Code</strong><br><small><code>resource_processing_level_code</code> · text</small></td>
+<td>The producer's own code for the processing level of the delivered resource, verbatim: <code>mri:processingLevel</code> of ISO 19115-1. It can rank resources inside a class of <code>resource_processing_level</code>. Compare codes only between resources of one producer and dataset.<br>💡 <em>The provider's own label for how far the table has been processed, copied as it is.</em><br>↗ <a href="https://doi.org/10.2172/3451859">DOI Foundation</a> · <a href="https://wiki.esipfed.org/MD_DataIdentification">ACDD</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/">monarch-initiative.github.io</a></td>
+<td>A producer's code can hold a finer rank than the class, and the same code can mean different things in different datasets, so it is kept as written and not mapped to a shared scale.</td>
+<td><code>a01</code> — C-HER 2024 state-level TIGER resource</td>
+<td>⬜ Optional</td>
+</tr>
 </tbody>
 </table>
 <h3 id="deposit-metadata">Deposit Metadata<a class="headerlink" href="#deposit-metadata" title="Permanent link">¶</a></h3>
@@ -3694,6 +3716,43 @@ name and value type in small print), then four columns:</p>
 <tr>
 <td><strong>other</strong></td>
 <td>Another health-data layer named out of band.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="processing-level">Processing Level<a class="headerlink" href="#processing-level" title="Permanent link">¶</a></h3>
+<p>How far a producer has processed a delivered resource from its source. The classes are the data-level categories of C-HER (ORNL/TM-2026/4743, §2.2.1), plus <code>quality_controlled</code> from the ARM data levels. They count from the source as published, not from the instrument as the NASA EOSDIS levels 0 to 4 do: an unchanged copy of a Level 3 product is <code>raw</code>.</p>
+<p><strong>Standards &amp; references:</strong> <a href="https://doi.org/10.2172/3451859">DOI Foundation</a> · <a href="https://www.arm.gov/guidance/datause/formatting-and-file-naming-protocols">arm.gov</a> · <a href="https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-levels">earthdata.nasa.gov</a></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>raw</strong></td>
+<td>Source data imported without substantive transformation (C-HER data level 000).</td>
+</tr>
+<tr>
+<td><strong>prepared</strong></td>
+<td>Basic quality checks or first preparation (C-HER data levels aXX).</td>
+</tr>
+<tr>
+<td><strong>quality controlled</strong></td>
+<td>Quality control applied to the values beyond the basic checks of <code>prepared</code>, with nothing added or calculated (ARM data levels b1 to b9). The public C-HER list has no such class; a C-HER code bXX goes here.</td>
+</tr>
+<tr>
+<td><strong>value added</strong></td>
+<td>Quality-controlled, with further processing or enrichment that adds value (C-HER data levels cXX).</td>
+</tr>
+<tr>
+<td><strong>derived</strong></td>
+<td>Calculated from other resources by mathematical operations or transformations (C-HER data levels dXX).</td>
+</tr>
+<tr>
+<td><strong>modeled</strong></td>
+<td>Output of a model (C-HER data levels mXX).</td>
 </tr>
 </tbody>
 </table>

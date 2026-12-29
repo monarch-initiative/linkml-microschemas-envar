@@ -1028,6 +1028,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explainers/processing-level/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing level of the delivered table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1265,7 +1293,7 @@
 
 
 <h1 id="slot-extraction-method-extraction_method">Slot: Extraction Method (extraction_method)</h1>
-<p><em>How the source values were reduced to one value per <code>target_geography_type</code> unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.</em></p>
+<p><em>How the source values were attached to <code>target_geography_type</code> units: read off, blended or aggregated into one value per unit, or, with <code>containing_unit_assignment</code>, only indexed to the unit that contains each record, with no value changed. <code>not_extracted</code> when the values are delivered at the source's own unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.</em></p>
 <p><strong>Tier:</strong> <code>core</code></p>
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>This is the single biggest lever in turning a grid into a value for the target geography: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</p>
@@ -1345,6 +1373,7 @@
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="https://degauss.org/">https://degauss.org/</a></li>
+<li><a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/">https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
@@ -1412,8 +1441,11 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">tile, so a rule is needed to pick or blend nearby tile values into one number</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for that spot — take the closest tile, average the four nearest ones, and so</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">on. This field records which rule was used.</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">How the source values were reduced to one value per `target_geography_type`</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">attached</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">`target_geography_type`</span><span class="nv"> </span><span class="s">units:</span>
+<span class="w">  </span><span class="s">read</span><span class="nv"> </span><span class="s">off,</span><span class="nv"> </span><span class="s">blended</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">aggregated</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">unit,</span><span class="nv"> </span><span class="s">or,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">`containing_unit_assignment`,</span>
+<span class="w">  </span><span class="s">only</span><span class="nv"> </span><span class="s">indexed</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">contains</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">record,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">changed.</span><span class="nv"> </span><span class="s">`not_extracted`</span>
+<span class="w">  </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">delivered</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="se">&#39;&#39;</span><span class="s">s</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">unit.</span><span class="nv"> </span><span class="s">Default</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">DeGAUSS</span><span class="nv"> </span><span class="s">daymet</span>
+<span class="w">  </span><span class="s">/</span><span class="nv"> </span><span class="s">narr</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`inverse_distance_weighted_4_nearest_cells`.&#39;</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extraction Method</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inverse_distance_weighted_4_nearest_cells</span>
@@ -1423,6 +1455,7 @@
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://degauss.org/</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>

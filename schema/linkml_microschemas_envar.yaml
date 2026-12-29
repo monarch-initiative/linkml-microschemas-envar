@@ -538,6 +538,26 @@ enums:
       point_station_lookup:
         text: point_station_lookup
         description: Direct lookup at a point station observation.
+      containing_unit_assignment:
+        text: containing_unit_assignment
+        description: Each source record gets the identifier of the target unit (grid
+          cell or polygon) that contains it, e.g. an H3 index added to each row of
+          a point table (H3 `latLngToCell`, H3-Pandas `geo_to_h3`). Values are unchanged
+          and nothing is reduced, so a unit can hold several records or none. `target_geography_type`
+          is then the kind of unit whose identifier was added (`h3_hex` for an H3
+          index), not one value per unit. If the records of a unit are then aggregated,
+          the aggregation is the extraction method.
+        see_also:
+        - https://h3geo.org/docs/api/indexing/
+        - https://h3-pandas.readthedocs.io/en/latest/h3pandas.html
+      not_extracted:
+        text: not_extracted
+        description: 'The values are delivered at the unit the source published them
+          for, e.g. a table the source publishes per county, delivered as it is: nothing
+          was read off, blended, aggregated or indexed. `target_geography_type` is
+          then the source''s own unit.'
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
       intersection_area_proportion:
         text: intersection_area_proportion
         description: Value = fraction of the target cell covered by the source feature
@@ -1683,6 +1703,56 @@ enums:
       other:
         text: other
         description: Another health-data layer named out of band.
+  ProcessingLevelEnum:
+    name: ProcessingLevelEnum
+    description: 'How far a producer has processed a delivered resource from its source.
+      The classes are the data-level categories of C-HER (ORNL/TM-2026/4743, §2.2.1),
+      plus `quality_controlled` from the ARM data levels. They count from the source
+      as published, not from the instrument as the NASA EOSDIS levels 0 to 4 do: an
+      unchanged copy of a Level 3 product is `raw`.'
+    title: Processing Level
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://doi.org/10.2172/3451859
+    - https://www.arm.gov/guidance/datause/formatting-and-file-naming-protocols
+    - https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-levels
+    permissible_values:
+      raw:
+        text: raw
+        description: Source data imported without substantive transformation (C-HER
+          data level 000).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      prepared:
+        text: prepared
+        description: Basic quality checks or first preparation (C-HER data levels
+          aXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      quality_controlled:
+        text: quality_controlled
+        description: Quality control applied to the values beyond the basic checks
+          of `prepared`, with nothing added or calculated (ARM data levels b1 to b9).
+          The public C-HER list has no such class; a C-HER code bXX goes here.
+        see_also:
+        - https://www.arm.gov/guidance/datause/formatting-and-file-naming-protocols
+      value_added:
+        text: value_added
+        description: Quality-controlled, with further processing or enrichment that
+          adds value (C-HER data levels cXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      derived:
+        text: derived
+        description: Calculated from other resources by mathematical operations or
+          transformations (C-HER data levels dXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
+      modeled:
+        text: modeled
+        description: Output of a model (C-HER data levels mXX).
+        see_also:
+        - https://doi.org/10.2172/3451859
   DepositRepositoryEnum:
     name: DepositRepositoryEnum
     description: Repository hosting a FAIR deposit.
@@ -3214,8 +3284,11 @@ slots:
           a data tile, so a rule is needed to pick or blend nearby tile values into
           one number for that spot — take the closest tile, average the four nearest
           ones, and so on. This field records which rule was used.
-    description: How the source values were reduced to one value per `target_geography_type`
-      unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.
+    description: 'How the source values were attached to `target_geography_type` units:
+      read off, blended or aggregated into one value per unit, or, with `containing_unit_assignment`,
+      only indexed to the unit that contains each record, with no value changed. `not_extracted`
+      when the values are delivered at the source''s own unit. Default for DeGAUSS
+      daymet / narr is `inverse_distance_weighted_4_nearest_cells`.'
     title: Extraction Method
     examples:
     - value: inverse_distance_weighted_4_nearest_cells
@@ -3225,6 +3298,7 @@ slots:
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
     - https://degauss.org/
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
     domain_of:
     - SpatialReference
     range: ExtractionMethodEnum
@@ -7642,6 +7716,67 @@ slots:
     domain_of:
     - DeliveredResource
     range: string
+  resource_processing_level:
+    name: resource_processing_level
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: A producer can deliver a raw copy, a cleaned table and a table calculated
+          from other tables of the same source, and the rest of the record does not
+          say which of them this is.
+      explanation:
+        tag: explanation
+        value: Whether the table is the provider's untouched copy of the original
+          data, a cleaned version, or something the provider calculated or modeled
+          from it.
+    description: How far the producer has processed the delivered resource from its
+      source, as a broad class. One value for the whole table; the status of single
+      values is `value_status_column`.
+    title: Resource Processing Level
+    examples:
+    - value: prepared
+      description: C-HER 2024 state-level TIGER resource (data level a01)
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://doi.org/10.2172/3451859
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
+    domain_of:
+    - DeliveredResource
+    range: ProcessingLevelEnum
+  resource_processing_level_code:
+    name: resource_processing_level_code
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: A producer's code can hold a finer rank than the class, and the same
+          code can mean different things in different datasets, so it is kept as written
+          and not mapped to a shared scale.
+      explanation:
+        tag: explanation
+        value: The provider's own label for how far the table has been processed,
+          copied as it is.
+    description: 'The producer''s own code for the processing level of the delivered
+      resource, verbatim: `mri:processingLevel` of ISO 19115-1. It can rank resources
+      inside a class of `resource_processing_level`. Compare codes only between resources
+      of one producer and dataset.'
+    title: Resource Processing Level Code
+    examples:
+    - value: a01
+      description: C-HER 2024 state-level TIGER resource
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://doi.org/10.2172/3451859
+    - https://wiki.esipfed.org/MD_DataIdentification
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
+    domain_of:
+    - DeliveredResource
+    range: string
   deposit_doi:
     name: deposit_doi
     annotations:
@@ -10231,8 +10366,11 @@ classes:
               of a data tile, so a rule is needed to pick or blend nearby tile values
               into one number for that spot — take the closest tile, average the four
               nearest ones, and so on. This field records which rule was used.
-        description: How the source values were reduced to one value per `target_geography_type`
-          unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.
+        description: 'How the source values were attached to `target_geography_type`
+          units: read off, blended or aggregated into one value per unit, or, with
+          `containing_unit_assignment`, only indexed to the unit that contains each
+          record, with no value changed. `not_extracted` when the values are delivered
+          at the source''s own unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.'
         title: Extraction Method
         examples:
         - value: inverse_distance_weighted_4_nearest_cells
@@ -10242,6 +10380,7 @@ classes:
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://degauss.org/
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
         owner: SpatialReference
         domain_of:
         - SpatialReference
@@ -15791,6 +15930,8 @@ classes:
     - resource_identifier_scheme
     - resource_version
     - resource_publisher
+    - resource_processing_level
+    - resource_processing_level_code
     attributes:
       resource_identifier:
         name: resource_identifier
@@ -15884,6 +16025,69 @@ classes:
         examples:
         - value: C-HER (ORNL)
         from_schema: https://w3id.org/linkml/microschemas/envar
+        owner: DeliveredResource
+        domain_of:
+        - DeliveredResource
+        range: string
+      resource_processing_level:
+        name: resource_processing_level
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A producer can deliver a raw copy, a cleaned table and a table
+              calculated from other tables of the same source, and the rest of the
+              record does not say which of them this is.
+          explanation:
+            tag: explanation
+            value: Whether the table is the provider's untouched copy of the original
+              data, a cleaned version, or something the provider calculated or modeled
+              from it.
+        description: How far the producer has processed the delivered resource from
+          its source, as a broad class. One value for the whole table; the status
+          of single values is `value_status_column`.
+        title: Resource Processing Level
+        examples:
+        - value: prepared
+          description: C-HER 2024 state-level TIGER resource (data level a01)
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://doi.org/10.2172/3451859
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
+        owner: DeliveredResource
+        domain_of:
+        - DeliveredResource
+        range: ProcessingLevelEnum
+      resource_processing_level_code:
+        name: resource_processing_level_code
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A producer's code can hold a finer rank than the class, and the
+              same code can mean different things in different datasets, so it is
+              kept as written and not mapped to a shared scale.
+          explanation:
+            tag: explanation
+            value: The provider's own label for how far the table has been processed,
+              copied as it is.
+        description: 'The producer''s own code for the processing level of the delivered
+          resource, verbatim: `mri:processingLevel` of ISO 19115-1. It can rank resources
+          inside a class of `resource_processing_level`. Compare codes only between
+          resources of one producer and dataset.'
+        title: Resource Processing Level Code
+        examples:
+        - value: a01
+          description: C-HER 2024 state-level TIGER resource
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://doi.org/10.2172/3451859
+        - https://wiki.esipfed.org/MD_DataIdentification
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/
         owner: DeliveredResource
         domain_of:
         - DeliveredResource

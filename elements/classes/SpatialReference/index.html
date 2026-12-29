@@ -475,6 +475,18 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explainers/processing-level/">
+<span class="md-ellipsis">
+    
+  
+    Processing level of the delivered table
+  
+
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -788,7 +800,7 @@
 <p>A target point, such as a home, almost never sits at the centre of a data tile, so a rule is needed to pick or blend nearby tile values into one number for that spot — take the closest tile, average the four nearest ones, and so on. This field records which rule was used.</p>
 </div>
 <div class="envar-desc">
-<p>How the source values were reduced to one value per <code>target_geography_type</code> unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.</p>
+<p>How the source values were attached to <code>target_geography_type</code> units: read off, blended or aggregated into one value per unit, or, with <code>containing_unit_assignment</code>, only indexed to the unit that contains each record, with no value changed. <code>not_extracted</code> when the values are delivered at the source's own unit. Default for DeGAUSS daymet / narr is <code>inverse_distance_weighted_4_nearest_cells</code>.</p>
 </div>
 <div class="envar-block">
 <p class="envar-blocklabel">Examples</p>
@@ -808,6 +820,8 @@
 <span class="envar-value" title="Area-weighted mean of cells overlapping a polygon."><code>area_weighted_polygon_mean</code> <span class="vdesc">Area-weighted mean of cells overlapping a polygon</span></span>
 <span class="envar-value" title="Population-weighted mean over a fixed target geography unit (e.g. tract), computed from the source with no patient involved. Weighting over an area that depends on a residence is the linkage strategy `population_weighted_area_to_residence`."><code>population_weighted_mean</code> <span class="vdesc">Population-weighted mean over a fixed target geography unit (e</span></span>
 <span class="envar-value" title="Direct lookup at a point station observation."><code>point_station_lookup</code> <span class="vdesc">Direct lookup at a point station observation</span></span>
+<span class="envar-value" title="Each source record gets the identifier of the target unit (grid cell or polygon) that contains it, e.g. an H3 index added to each row of a point table (H3 `latLngToCell`, H3-Pandas `geo_to_h3`). Values are unchanged and nothing is reduced, so a unit can hold several records or none. `target_geography_type` is then the kind of unit whose identifier was added (`h3_hex` for an H3 index), not one value per unit. If the records of a unit are then aggregated, the aggregation is the extraction method."><code>containing_unit_assignment</code> <span class="vdesc">Each source record gets the identifier of the target unit (grid cell or polyg...</span></span>
+<span class="envar-value" title="The values are delivered at the unit the source published them for, e.g. a table the source publishes per county, delivered as it is: nothing was read off, blended, aggregated or indexed. `target_geography_type` is then the source's own unit."><code>not_extracted</code> <span class="vdesc">The values are delivered at the unit the source published them for, e</span></span>
 <span class="envar-value" title="Value = fraction of the target cell covered by the source feature (source∩target area ÷ target area). CHEL areal-coverage operator (e.g. impaired waters)."><code>intersection_area_proportion</code> <span class="vdesc">Value = fraction of the target cell covered by the source feature (source∩tar...</span></span>
 <span class="envar-value" title="Sum of source raster cell values falling within each target zone. CHEL raster zonal-sum operator (e.g. population raster over a hex)."><code>raster_zonal_sum</code> <span class="vdesc">Sum of source raster cell values falling within each target zone</span></span>
 <span class="envar-value" title="Count (or line-length) of source features per unit target area. CHEL occurrence-intensity operator (e.g. facilities, roads)."><code>feature_density</code> <span class="vdesc">Count (or line-length) of source features per unit target area</span></span>
@@ -820,6 +834,12 @@
 <div class="envar-cov-row"><span class="k">quote</span> “convert exposure values from the native grid to the hex8 grid using a spatially weighted average.”</div>
 <div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://arxiv.org/pdf/2511.03750v1">Hanson et al., Centralized Health and Exposomic Resource (C-HER): Analytic and AI-Ready Data for External Exposomic Research (arXiv:2511.03750)</a>, §2.2</div>
 <div class="envar-cov-note">The paper describes how values are moved to hex8 (area-weighted average, and other methods in Supplement 1). Missing: in the paper; per resource only in free-text lineage notes such as "County values aggregated to H3 cells".</div>
+</div>
+<div class="envar-cov st-verified">
+<div class="envar-cov-head"><span class="envar-cov-std">C-HER</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
+<div class="envar-cov-row"><span class="k">quote</span> “a direct pull from the 2024 Census TIGER state data”</div>
+<div class="envar-cov-row envar-cov-where"><span class="k">where</span> <a href="https://www.osti.gov/servlets/purl/3451859">C-HER Metadata Overview (ORNL/TM-2026/4743)</a>, §2.2.1, worked example, p. 9</div>
+<div class="envar-cov-note">The state-level TIGER resource is the source's own table, with nothing extracted, which is `not_extracted`. Missing: this is said in the version notes, not in a field.</div>
 </div>
 <div class="envar-cov st-verified">
 <div class="envar-cov-head"><span class="envar-cov-std">amadeus</span><span class="envar-cov-status st-verified">verified</span><span class="envar-cov-extent">documentation, partial match</span></div>
@@ -862,7 +882,7 @@
 <p>This is the single biggest lever in turning a grid into a value for the target geography: different extraction methods yield different exposure values at the very same point. If the method is unknown, exposure values are not reproducible and cannot be compared across studies or tool runs.</p>
 </div>
 <div class="envar-whyblock">
-<p><strong>See also:</strong> <a href="https://degauss.org/">https://degauss.org/</a></p>
+<p><strong>See also:</strong> <a href="https://degauss.org/">https://degauss.org/</a>, <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/">https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/</a></p>
 </div>
 </details>
 </div>
@@ -1714,7 +1734,7 @@
 <td><code>extraction_method</code></td>
 <td>core</td>
 <td>1 <br/> <a href="../../enums/ExtractionMethodEnum/">ExtractionMethodEnum</a></td>
-<td>How the source values were reduced to one value per <code>target_geography_type</code> u...</td>
+<td>How the source values were attached to <code>target_geography_type</code> units: read of...</td>
 </tr>
 <tr>
 <td><strong>Extraction Buffer Radius (m)</strong></td>
@@ -2147,8 +2167,11 @@
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">a data tile, so a rule is needed to pick or blend nearby tile values into</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">one number for that spot — take the closest tile, average the four nearest</span>
 <span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">ones, and so on. This field records which rule was used.</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">How the source values were reduced to one value per `target_geography_type`</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unit. Default for DeGAUSS daymet / narr is `inverse_distance_weighted_4_nearest_cells`.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">attached</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">`target_geography_type`</span><span class="nv"> </span><span class="s">units:</span>
+<span class="w">      </span><span class="s">read</span><span class="nv"> </span><span class="s">off,</span><span class="nv"> </span><span class="s">blended</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">aggregated</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">unit,</span><span class="nv"> </span><span class="s">or,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">`containing_unit_assignment`,</span>
+<span class="w">      </span><span class="s">only</span><span class="nv"> </span><span class="s">indexed</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">contains</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">record,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">changed.</span><span class="nv"> </span><span class="s">`not_extracted`</span>
+<span class="w">      </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">delivered</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">unit.</span><span class="nv"> </span><span class="s">Default</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">DeGAUSS</span>
+<span class="w">      </span><span class="s">daymet</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">narr</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">`inverse_distance_weighted_4_nearest_cells`.'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extraction Method</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inverse_distance_weighted_4_nearest_cells</span>
@@ -2158,6 +2181,7 @@
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://degauss.org/</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>

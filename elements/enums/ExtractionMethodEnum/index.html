@@ -1028,6 +1028,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explainers/processing-level/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing level of the delivered table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1215,6 +1243,16 @@
 <td>Direct lookup at a point station observation</td>
 </tr>
 <tr>
+<td>containing_unit_assignment</td>
+<td>None</td>
+<td>Each source record gets the identifier of the target unit (grid cell or polyg...</td>
+</tr>
+<tr>
+<td>not_extracted</td>
+<td>None</td>
+<td>The values are delivered at the unit the source published them for, e</td>
+</tr>
+<tr>
 <td>intersection_area_proportion</td>
 <td>None</td>
 <td>Value = fraction of the target cell covered by the source feature (source∩tar...</td>
@@ -1242,7 +1280,7 @@
 <tbody>
 <tr>
 <td><a href="../../slots/extraction_method/">extraction_method</a></td>
-<td>How the source values were reduced to one value per <code>target_geography_type</code> u...</td>
+<td>How the source values were attached to <code>target_geography_type</code> units: read of...</td>
 </tr>
 </tbody>
 </table>
@@ -1280,6 +1318,26 @@
 <span class="w">  </span><span class="nt">point_station_lookup</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">point_station_lookup</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Direct lookup at a point station observation.</span>
+<span class="w">  </span><span class="nt">containing_unit_assignment</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containing_unit_assignment</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Each source record gets the identifier of the target unit (grid cell</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or polygon) that contains it, e.g. an H3 index added to each row of a point</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">table (H3 `latLngToCell`, H3-Pandas `geo_to_h3`). Values are unchanged and nothing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is reduced, so a unit can hold several records or none. `target_geography_type`</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is then the kind of unit whose identifier was added (`h3_hex` for an H3 index),</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not one value per unit. If the records of a unit are then aggregated, the aggregation</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is the extraction method.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://h3geo.org/docs/api/indexing/</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://h3-pandas.readthedocs.io/en/latest/h3pandas.html</span>
+<span class="w">  </span><span class="nt">not_extracted</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not_extracted</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;The</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">delivered</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">published</span><span class="nv"> </span><span class="s">them</span><span class="nv"> </span><span class="s">for,</span>
+<span class="w">      </span><span class="s">e.g.</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">table</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">publishes</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">county,</span><span class="nv"> </span><span class="s">delivered</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is:</span><span class="nv"> </span><span class="s">nothing</span><span class="nv"> </span><span class="s">was</span>
+<span class="w">      </span><span class="s">read</span><span class="nv"> </span><span class="s">off,</span><span class="nv"> </span><span class="s">blended,</span><span class="nv"> </span><span class="s">aggregated</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">indexed.</span><span class="nv"> </span><span class="s">`target_geography_type`</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">then</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">source</span><span class="se">&#39;&#39;</span><span class="s">s</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">unit.&#39;</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/processing-level/</span>
 <span class="w">  </span><span class="nt">intersection_area_proportion</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">intersection_area_proportion</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Value = fraction of the target cell covered by the source feature</span>

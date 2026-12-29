@@ -1119,6 +1119,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explainers/processing-level/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing level of the delivered table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1268,7 +1296,7 @@
 </div>
 <div class="envar-tiergroup">
 <div class="envar-grouphead"><span class="envar-groupname">Optional</span><span class="envar-groupnote">Include when available</span><span class="envar-groupcount">2 components</span></div>
-<div class="envar-tiles"><a class="envar-tile optional" href="classes/DeliveredResource/"><span class="envar-tilehead"><span class="envar-tilename">Delivered Resource</span><span class="envar-tileslot">DeliveredResource · via delivered_resource</span></span><span class="envar-tiledesc">Identity of the table or file a producer delivered and this record describes,...</span><span class="envar-tilefoot"><span class="envar-tierbadge optional">optional</span> · 4 fields</span></a><a class="envar-tile optional" href="classes/DepositMetadata/"><span class="envar-tilehead"><span class="envar-tilename">Deposit Metadata</span><span class="envar-tileslot">DepositMetadata · via deposit_metadata</span></span><span class="envar-tiledesc">Deposit-time slots required when the sidecar travels alongside a published FA...</span><span class="envar-tilefoot"><span class="envar-tierbadge optional">optional</span> · 9 fields</span></a></div>
+<div class="envar-tiles"><a class="envar-tile optional" href="classes/DeliveredResource/"><span class="envar-tilehead"><span class="envar-tilename">Delivered Resource</span><span class="envar-tileslot">DeliveredResource · via delivered_resource</span></span><span class="envar-tiledesc">Identity of the table or file a producer delivered and this record describes,...</span><span class="envar-tilefoot"><span class="envar-tierbadge optional">optional</span> · 6 fields</span></a><a class="envar-tile optional" href="classes/DepositMetadata/"><span class="envar-tilehead"><span class="envar-tilename">Deposit Metadata</span><span class="envar-tileslot">DepositMetadata · via deposit_metadata</span></span><span class="envar-tiledesc">Deposit-time slots required when the sidecar travels alongside a published FA...</span><span class="envar-tilefoot"><span class="envar-tierbadge optional">optional</span> · 9 fields</span></a></div>
 </div>
 <p class="envar-sectionlabel">Worked variants</p>
 <p class="envar-variantnote">Concrete record subclasses pre-wired for a specific variable — the shapes a workshop dataset actually instantiates.</p>
@@ -1565,6 +1593,10 @@
 <tr>
 <td><a href="enums/PrivacyTransformationEnum/">PrivacyTransformationEnum</a></td>
 <td>A privacy-protecting transformation applied to a linked location after the sp...</td>
+</tr>
+<tr>
+<td><a href="enums/ProcessingLevelEnum/">ProcessingLevelEnum</a></td>
+<td>How far a producer has processed a delivered resource from its source</td>
 </tr>
 <tr>
 <td><a href="enums/ProvenanceChainTerminusEnum/">ProvenanceChainTerminusEnum</a></td>
@@ -1982,7 +2014,7 @@
 </tr>
 <tr>
 <td><a href="slots/extraction_method/">extraction_method</a></td>
-<td>How the source values were reduced to one value per <code>target_geography_type</code> u...</td>
+<td>How the source values were attached to <code>target_geography_type</code> units: read of...</td>
 </tr>
 <tr>
 <td><a href="slots/extraction_window_end/">extraction_window_end</a></td>
@@ -2403,6 +2435,14 @@
 <tr>
 <td><a href="slots/resource_identifier_scheme/">resource_identifier_scheme</a></td>
 <td>URI of the naming scheme that decodes <code>resource_identifier</code></td>
+</tr>
+<tr>
+<td><a href="slots/resource_processing_level/">resource_processing_level</a></td>
+<td>How far the producer has processed the delivered resource from its source, as...</td>
+</tr>
+<tr>
+<td><a href="slots/resource_processing_level_code/">resource_processing_level_code</a></td>
+<td>The producer's own code for the processing level of the delivered resource, v...</td>
 </tr>
 <tr>
 <td><a href="slots/resource_publisher/">resource_publisher</a></td>
