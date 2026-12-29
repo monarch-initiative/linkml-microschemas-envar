@@ -4,6 +4,7 @@ Plain-language explainers of schema changes and decisions, each with a worked ex
 
 | Explainer | Slots | Issue | PR |
 |---|---|---|---|
+| [Slot evidence](slot-evidence.md) | all slots |  |  |
 | [Spatial extensivity](spatial-extensivity.md) | `spatial_extensivity` | [#73](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/73) | [#101](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/101) |
 | [Basis of spatial detail](spatial-detail-basis.md) | `exposure_model_spatial_detail_basis` | [#64](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/64) | [#103](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/103) |
 | [Vintage of the target geography](target-geography-vintage.md) | `target_geography_vintage` | [#46](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/46) | [#109](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/109) |
@@ -20,6 +21,8 @@ Plain-language explainers of schema changes and decisions, each with a worked ex
 | [Months covered](months-covered.md) | `months_covered` | [#28](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/28) | [#118](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/118) |
 | [Exposure concepts](concept-mappings.md) | `concept_mappings` | [#77](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/77) | [#119](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/119) |
 | [Grain and clock of the source product](source-clock.md) | `native_temporal_resolution`, `native_time_zone` | [#107](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/107) | [#120](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/120) |
+| [Parts of the day and new time grains](diurnal-partition-and-grains.md) | `temporal_resolution`, `diurnal_partition`, `diurnal_partition_basis`, `diurnal_partition_hours` | [#44](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/44) | [#123](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/123) |
+| [Processing level of the delivered table](processing-level.md) | `resource_processing_level`, `resource_processing_level_code`, `extraction_method` | [#48](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/48) | [#124](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/124) |
 | [Where the person was: location model and places](location-model.md) | `location_model`, `places`, `time_at_place_basis`, `place_role`, `place_clock_hours`, `place_days_of_week`, `place_hours_per_day`, `position_sampling_interval_seconds`, `position_accuracy_m`, `position_gap_rule`, `linkage_strategy` | [#9](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/9) | [#130](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/130) |
 
 The slots link back to their explainer in `see_also`.
