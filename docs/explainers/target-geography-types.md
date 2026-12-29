@@ -1,6 +1,6 @@
 # Target geography types: points, grids, states and other polygons
 
-Issue [#45](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/45).
+Explainer for [#131](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/131), which adds grids, states, lines and polygons to `target_geography_type`, a cell size for grid targets, and renames `point_residence` to `point` ([#45](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/45)).
 
 `target_geography_type` says what the values of a file are attached to. Until now it had a point at the residence, four census units, H3 hexagons and water system areas. A table on a 30 m grid, a 1/24 degree grid, a set of urban-area polygons or one value per state had no value. This change adds four values (`line`, `polygon`, `regular_grid`, `state`) and two slots for the cell size of a grid, and renames `point_residence` to `point`.
 
