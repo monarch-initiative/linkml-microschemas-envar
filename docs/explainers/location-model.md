@@ -75,7 +75,7 @@ The strategies apply to any location, so their names no longer say residence.
 | `population_weighted_area_to_residence` | `population_weighted_area_to_location` |
 | `nearest_station_with_max_distance` | unchanged |
 
-`target_geography_type: point_residence` is not renamed here ([#45](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/45)).
+`target_geography_type: point_residence` became `point` later, in [#45](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/45) ([explainer](target-geography-types.md)).
 
 ## Decisions
 

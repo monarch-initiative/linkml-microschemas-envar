@@ -170,18 +170,19 @@ native_spatial_resolution_m:
       match: full
       explanation: "The cell size of the source is stated: 1 km."
       status: verified
-  not_supported_by:
   - source: omop_gaia
-    reason: not_recorded
-    explanation: >-
-      No field for the cell size of a raster source. Closest: the geometry type of the dataset.
-    closest:
-    - type: schema
-      document: gaiadb-init-schema
-      locator: backbone.data_source
-      source_slot: data_source.geom_type
+    support:
+    - type: output
+      document: gaiacatalog-lst-dcat
+      field: dcat:spatialResolutionInMeters
+      value: "30.0"
+      match: partial
+      explanation: >-
+        The gaiaCatalog record of the Miami-Dade land surface temperature raster gives its 30 m
+        Landsat pixels in metres. Missing: of the catalogue dataset, which here keeps the source
+        pixels; the VIIRS record writes its size in degrees (0.00416666666666666) in the same
+        field.
       status: verified
-    status: unverified
 
 native_spatial_resolution_descriptor:
   supported_by:
@@ -232,19 +233,17 @@ native_spatial_resolution_descriptor:
       explanation: >-
         The README has a readable label for the resolution: a 1 km x 1 km gridded surface.
       status: verified
-  not_supported_by:
   - source: omop_gaia
-    reason: not_recorded
-    explanation: >-
-      No field for a readable resolution label. Closest: the geometry type of the dataset; in
-      the public example the unit (tracts) is only part of the dataset name.
-    closest:
-    - type: schema
-      document: gaiadb-init-schema
-      locator: backbone.data_source
-      source_slot: data_source.geom_type
+    support:
+    - type: documentation
+      document: gaiacatalog-viirs-dcat
+      locator: dct:description
+      snippet: Global 15 arc second Linear Lat Lon Grid
+      match: partial
+      explanation: >-
+        The gaiaCatalog record of VIIRS VNP46A4 names the grid in words. Missing: in the free-text
+        description; no field for a readable resolution label.
       status: verified
-    status: unverified
 
 crs:
   supported_by:
@@ -646,6 +645,31 @@ target_geography_type:
       explanation: 'Lists administrative units, statistical areas and postcodes as location systems.
         Missing: a property naming which one a value is attached to.'
       status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Identifier-based location
+      snippet: states, provinces, cities, local government areas
+      match: partial
+      explanation: "`state`: states are an administrative unit. Missing: a property naming the unit."
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Coordinate values
+      snippet: For points, lines, and polygons (including bounding-boxes) coordinate-based locations are used
+      match: partial
+      explanation: >-
+        `point`, `line` and `polygon` are the coordinate-based shapes. Missing: a property naming
+        which one a value is attached to.
+      status: verified
+    - type: documentation
+      document: cdif-univgeography
+      locator: Grids
+      snippet: it is often represented as sampled discretely at locations on a regular grid.
+      match: partial
+      explanation: >-
+        `regular_grid`: values on a regular grid are the common case. Missing: a property naming
+        the grid as the unit of the values.
+      status: verified
   - source: cher
     support:
     - type: documentation
@@ -656,6 +680,36 @@ target_geography_type:
       explanation: The resolution code names the unit a value is attached to (county, census tract,
         H3 resolution 8, points).
       status: verified
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, worked example, p. 9
+      snippet: State-level data.
+      match: full
+      explanation: "`state`: the resolution code `s00` of the 2024 TIGER state resource."
+      status: verified
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 7
+      snippet: Point locations
+      match: full
+      explanation: "`point`: the resolution code `pnt`, for any point, not only a residence."
+      status: verified
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 7
+      snippet: Spatial resolution m30
+      match: full
+      explanation: "`regular_grid`: the resolution code `m30`, a 30 m x 30 m grid."
+      status: verified
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: Methods, data types (ii)
+      snippet: "Vector Data: Geographic features such as boundaries, roads, and points of interest."
+      match: partial
+      explanation: >-
+        `line` and `polygon`: C-HER stores roads and boundaries as vector data. Missing: this
+        describes storage; the public resolution codes have no code for lines or polygons.
+      status: verified
   - source: amadeus
     support:
     - type: documentation
@@ -665,6 +719,15 @@ target_geography_type:
       match: partial
       explanation: 'Values are extracted at point locations, or over polygons when polygons are given.
         Missing: the kind of location is not recorded.'
+      status: verified
+    - type: documentation
+      document: amadeus-utils-calculate
+      locator: calc_worker(), @param locs_vector
+      snippet: Contains location point/polygon values.
+      match: partial
+      explanation: >-
+        `point` and `polygon`: the locations passed in are points or polygons. Missing: the kind of
+        location is not recorded in the output.
       status: verified
   - source: chel
     support:
@@ -677,6 +740,26 @@ target_geography_type:
       match: full
       explanation: Every value is attached to an H3 cell of resolution 3.
       status: verified
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.2.3"
+      snippet: >-
+        State geometries are included primarily for contextual classification and validation of
+        spatial joins.
+      match: partial
+      explanation: >-
+        `state`: CHEL keeps state polygons as a reference layer. Missing: no value is attached to
+        a state.
+      status: verified
+    - type: documentation
+      document: chel-documentation
+      locator: "§4.5.1"
+      snippet: Sliver population totals are non-negative and plausible relative to ZIP3 totals.
+      match: partial
+      explanation: >-
+        `polygon`: population totals are attached to ZIP3 x Hex3 intersection polygons. Missing:
+        a step of the privacy logic, not an exposure value.
+      status: verified
   - source: omop_gaia
     support:
     - type: schema
@@ -687,6 +770,25 @@ target_geography_type:
       explanation: >-
         Values are attached to a location, which the schema defines as a point. Missing: no
         field for the kind of target; it is always the location point.
+      status: verified
+    - type: schema
+      document: gaiacatalog-schema
+      locator: GeometryEnum
+      source_slot: GeometryEnum.linestring
+      match: partial
+      explanation: >-
+        `point`, `line` and `polygon`: the geometry of a vector dataset is one of point,
+        multipoint, linestring, multilinestring, polygon, multipolygon. Missing: the geometry of
+        the catalogue dataset, not a kind of unit; nothing for states or grids.
+      status: verified
+    - type: output
+      document: gaiacatalog-lst-dcat
+      field: adms:representationTechnique
+      value: raster
+      match: partial
+      explanation: >-
+        `regular_grid`: the land surface temperature dataset is delivered as a raster of 30 m
+        pixels. Missing: raster, not whether the cells are regular.
       status: verified
   - source: degauss
     support:
@@ -813,6 +915,78 @@ target_geography_vintage:
       snippet: county <- tigris::counties("NC", year = 2020, cb = TRUE, class = "sf")
       status: verified
     status: unverified
+
+target_grid_cell_size_m:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 7
+      snippet: Spatial resolution m30
+      match: full
+      explanation: >-
+        The resolution code of a resource gives the cell size of its grid in metres (m30 = 30 m
+        grid), for the grid the resource is organised on.
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: output
+      document: gaiacatalog-lst-dcat
+      field: dcat:spatialResolutionInMeters
+      value: "30.0"
+      match: full
+      explanation: >-
+        The gaiaCatalog record gives the cell size of the delivered raster in metres. The VIIRS
+        record of the same catalogue writes a size in degrees (0.00416666666666666) in this
+        field, the case the slot's rule for degree grids is for.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Shapes
+      snippet: dcat:spatialResolutionInMeters for the spatial precision or spacing of items within a
+      match: full
+      explanation: DCAT spacing of the items of a dataset in metres, which CDIF lists for spatial
+        information about a dataset.
+      status: verified
+
+target_grid_cell_size_descriptor:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 7
+      snippet: Spatial resolution m30 30 m × 30 m grid
+      match: full
+      explanation: "The resolution code `m30` has the cell size in words: 30 m x 30 m grid."
+      status: verified
+  - source: omop_gaia
+    support:
+    - type: documentation
+      document: gaiacatalog-viirs-dcat
+      locator: dct:description
+      snippet: Global 15 arc second Linear Lat Lon Grid
+      match: partial
+      explanation: >-
+        The VIIRS VNP46A4 record gives the cell size in arc-seconds. Missing: in the free-text
+        description; the field for the size has the value in degrees.
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Grids / Reference system
+      snippet: >-
+        The most common grid arrangement is specified in terms of an origin and axis directions
+        (with respect to a CRS), and cell spacing.
+      match: partial
+      explanation: >-
+        The cell spacing is part of a grid definition, in the unit of the CRS. Missing: no
+        property for it as text.
+      status: verified
 
 spatial_aggregation_preserves:
   supported_by:
