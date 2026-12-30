@@ -60,7 +60,7 @@ the map between the two — which column carries the values, which the subject, 
 - `extraction_method`: `nearest_cell` vs `inverse_distance_weighted_4_nearest_cells` vs
   `area_weighted_polygon_mean` vs `population_weighted_mean`. **The same point gets a different value
   under each rule.**
-- `target_geography_type`: `point_residence` vs `census_tract` vs `zcta` vs `county`. Mixing a point
+- `target_geography_type`: `point` vs `census_tract` vs `zcta` vs `county`. Mixing a point
   value and a tract value in the same column is a known, silent error.
 
 **Punchline:** "Resolution + extraction method is the single biggest lever turning a map into a person's exposure."

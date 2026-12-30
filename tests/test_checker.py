@@ -167,9 +167,34 @@ def test_census_target_geography_requires_its_vintage(checker, unit):
     assert "target_geography_vintage" in checker.check(census).blocking
     census["spatial_reference"]["target_geography_vintage"] = "2020"
     assert "target_geography_vintage" not in checker.check(census).blocking
-    for other in ("point_residence", "h3_hex"):
+    for other in ("point", "h3_hex", "state", "regular_grid", "polygon"):
         report = checker.check({"spatial_reference": {"target_geography_type": other}})
         assert "target_geography_vintage" not in report.blocking
+
+
+def _spatial(checker, **slots):
+    """Validation messages and blocking slots of tmax_core with the given spatial slots set."""
+    record = yaml.safe_load((VALID_DIR / "EnvironmentalExposureRecord-tmax_core.yaml").read_text())
+    record["spatial_reference"] |= slots
+    report = checker.check(record)
+    return report.validation_messages, report.blocking
+
+
+def test_regular_grid_target_requires_its_cell_size(checker):
+    """A grid target needs its cell size in metres (#45); the other target types do not."""
+    messages, blocking = _spatial(checker, target_geography_type="regular_grid")
+    assert "target_grid_cell_size_m" in blocking
+    assert any("'target_grid_cell_size_m' is a required property" in m for m in messages)
+    assert _spatial(checker, target_geography_type="regular_grid", target_grid_cell_size_m=1000) == ([], [])
+    for other in ("point", "line", "polygon", "state", "h3_hex"):
+        assert _spatial(checker, target_geography_type=other) == ([], [])
+
+
+def test_point_replaces_point_residence(checker):
+    """`point_residence` became `point` (#45): the role of the place is in location_model and place_role."""
+    assert _spatial(checker, target_geography_type="point") == ([], [])
+    messages, _ = _spatial(checker, target_geography_type="point_residence")
+    assert any("point_residence" in m for m in messages)
 
 
 def test_declared_native_units_require_conversion_formula(checker):

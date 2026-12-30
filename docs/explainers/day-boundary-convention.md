@@ -21,7 +21,7 @@ temporal_reference:
   temporal_aggregation_method: maximum
   day_boundary_convention: local_midnight     # the pipeline's days, not the UTC hours of ERA5
 spatial_reference:
-  target_geography_type: point_residence
+  target_geography_type: point
 ```
 
 ## What changed in the text
@@ -33,7 +33,7 @@ spatial_reference:
 |---|---|---|
 | Delivered values are daily maxima | `temporal_resolution`, `temporal_aggregation_method`, `temporal_aggregation_window_seconds` | yes |
 | Delivered day boundary | `day_boundary_convention: local_midnight` | yes |
-| Boundary differs between patients | `local_midnight` with `point_residence` | yes, now stated |
+| Boundary differs between patients | `local_midnight` with `point` | yes, now stated |
 | Clinical side | `clinical_date_assignment_convention` | yes |
 | Source was hourly | none, one resolution slot only | no ([#29](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/29), [#14](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/14)) |
 | One fixed time zone for all patients | only the offsets that are enum values | partly ([#12](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/12)) |
@@ -115,7 +115,7 @@ spatial_reference:
   crs: "EPSG:4326"
   spatial_extent_descriptor: "global"
   extraction_method: nearest_cell
-  target_geography_type: point_residence
+  target_geography_type: point
 
 temporal_reference:
   temporal_resolution: daily                        # delivered: one value per day
