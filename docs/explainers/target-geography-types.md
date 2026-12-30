@@ -1,6 +1,6 @@
 # Target geography types: points, grids, states and other polygons
 
-Explainer for [#131](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/131), which adds grids, states, lines and polygons to `target_geography_type`, a cell size for grid targets, and renames `point_residence` to `point` ([#45](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/45)). The H3 resolution of hexagon targets was added for [#51](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/51).
+Explainer for [#131](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/131), which adds grids, states, lines and polygons to `target_geography_type`, a cell size for grid targets, and renames `point_residence` to `point` ([#45](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/45)). The H3 resolution of hexagon targets was added in [#132](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/132) for [#51](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/51).
 
 `target_geography_type` says what the values of a file are attached to. Until now it had a point at the residence, four census units, H3 hexagons and water system areas. A table on a 30 m grid, a 1/24 degree grid, a set of urban-area polygons or one value per state had no value. This change adds four values (`line`, `polygon`, `regular_grid`, `state`) and two slots for the cell size of a grid, and renames `point_residence` to `point`.
 
@@ -45,6 +45,8 @@ Why a number in metres and not the degrees: the gaiaCatalog record of VIIRS VNP4
 The size is required by a class rule when `target_geography_type` is `regular_grid`, and only then. When the values are delivered on the source grid, it is the same number as `native_spatial_resolution_m`.
 
 ## H3 hexagons with a resolution
+
+Explainer for [#132](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/132), which adds `target_h3_resolution` ([#51](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/51)).
 
 `h3_hex` alone covers 16 cell sizes: a CHEL Hex3 cell is about 12,000 km2, a C-HER resolution 8 cell 0.74 km2. The resolution is an integer from 0 to 15, required by a class rule when `target_geography_type` is `h3_hex`:
 
