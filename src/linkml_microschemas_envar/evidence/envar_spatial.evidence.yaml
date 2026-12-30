@@ -988,6 +988,65 @@ target_grid_cell_size_descriptor:
         property for it as text.
       status: verified
 
+target_h3_resolution:
+  supported_by:
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: Methods, Conversion to Standardized Hexagonal Grid
+      snippet: All exposure datasets were converted to Uber H3 level-8 resolution, hex8
+      match: full
+      explanation: C-HER states the H3 resolution of the hexagons its values are attached to, 8.
+      status: verified
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.2.1, p. 7
+      snippet: Spatial resolution h08 H3 resolution 8
+      match: full
+      explanation: >-
+        The resolution code of a resource gives the H3 resolution of the hexagons the resource is
+        organised on, as part of its identity.
+      status: verified
+  - source: chel
+    support:
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.2.1"
+      snippet: >-
+        Hex3 is the spatial unit at which all environmental, social, health, and climate
+        indicators are ultimately expressed.
+      match: full
+      explanation: >-
+        Every value is attached to an H3 cell of resolution 3 (Hex3, §1.3: "CHEL adopts H3
+        Resolution 3").
+      status: verified
+  - source: amadeus
+    support:
+    - type: documentation
+      document: amadeus-narr-vignette
+      locator: Each workflow uses two small example surfaces
+      snippet: the packaged Durham County Uber H3 resolution-8 hexagons
+      match: partial
+      explanation: >-
+        The NARR vignette extracts values over H3 resolution 8 hexagons and names the resolution
+        in the text and the file name (`durham_h3_res8.rds`). Missing: only for the example input
+        of a vignette; amadeus has no field for it.
+      status: verified
+  not_supported_by:
+  - source: codata
+    reason: not_recorded
+    explanation: >-
+      CDIF names discrete global grids as a kind of grid, and has no property for the resolution
+      of one. Closest: the Grids section.
+    closest:
+    - type: documentation
+      document: cdif-univgeography
+      locator: Grids
+      snippet: Discrete Global Grids (DGG) are an emerging alternative to cartesian grids.
+      status: verified
+    status: unverified
+
 spatial_aggregation_preserves:
   supported_by:
   - source: cher

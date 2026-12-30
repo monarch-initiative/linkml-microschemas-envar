@@ -186,8 +186,22 @@ def test_regular_grid_target_requires_its_cell_size(checker):
     assert "target_grid_cell_size_m" in blocking
     assert any("'target_grid_cell_size_m' is a required property" in m for m in messages)
     assert _spatial(checker, target_geography_type="regular_grid", target_grid_cell_size_m=1000) == ([], [])
-    for other in ("point", "line", "polygon", "state", "h3_hex"):
+    for other in ("point", "line", "polygon", "state"):
         assert _spatial(checker, target_geography_type=other) == ([], [])
+
+
+def test_h3_target_requires_its_resolution(checker):
+    """A hexagon target needs its H3 resolution, 0 to 15 (#51); the other target types do not."""
+    assert _spatial(checker, target_geography_type="h3_hex", target_h3_resolution=8) == ([], [])
+    messages, blocking = _spatial(checker, target_geography_type="h3_hex")
+    assert "target_h3_resolution" in blocking
+    assert any("'target_h3_resolution' is a required property" in m for m in messages)
+    for out_of_range in (-1, 16):
+        messages, _ = _spatial(checker, target_geography_type="h3_hex", target_h3_resolution=out_of_range)
+        assert any(str(out_of_range) in m for m in messages)
+    for other in ("point", "regular_grid", "census_tract"):
+        _, blocking = _spatial(checker, target_geography_type=other)
+        assert "target_h3_resolution" not in blocking
 
 
 def test_point_replaces_point_residence(checker):
