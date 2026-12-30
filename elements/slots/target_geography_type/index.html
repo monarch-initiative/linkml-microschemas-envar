@@ -1112,6 +1112,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explainers/target-geography-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target geography types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1354,7 +1382,7 @@
 <h2 id="why-this-slot-matters">Why this slot matters</h2>
 <p>An exposure pinned to an exact residence and one averaged over a whole county are fundamentally different quantities with different privacy and misclassification profiles. Without the target geography, users cannot tell how localised the value is or link it correctly to health records held at a given geographic level.</p>
 <h2 id="in-plain-terms">In plain terms</h2>
-<p>This says what kind of place the value belongs to: one specific home address, a neighbourhood-sized census area, a ZIP-code area, a whole county, and so on. The bigger the unit, the more the number is a shared average rather than a personal measurement.</p>
+<p>This says what kind of place the value belongs to: one point such as a home, a neighbourhood-sized census area, a ZIP-code area, a whole county, a grid cell, and so on. The bigger the unit, the more the number is a shared average rather than a personal measurement.</p>
 <div>
 <p>URI: <a href="https://w3id.org/linkml/microschemas/envar/vocab/slot/target_geography_type">envar:slot/target_geography_type</a></p>
 <!-- no inheritance hierarchy -->
@@ -1419,7 +1447,7 @@
 </thead>
 <tbody>
 <tr>
-<td>point_residence</td>
+<td>point</td>
 </tr>
 <tr>
 <td>census_tract</td>
@@ -1429,6 +1457,7 @@
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html">https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html</a></li>
+<li><a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/">https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
@@ -1450,7 +1479,7 @@
 </tr>
 <tr>
 <td>explanation</td>
-<td>This says what kind of place the value belongs to: one specific home address, a neighbourhood-sized census area, a ZIP-code area, a whole county, and so on. The bigger the unit, the more the number is a shared average rather than a personal measurement.</td>
+<td>This says what kind of place the value belongs to: one point such as a home, a neighbourhood-sized census area, a ZIP-code area, a whole county, a grid cell, and so on. The bigger the unit, the more the number is a shared average rather than a personal measurement.</td>
 </tr>
 </tbody>
 </table>
@@ -1492,20 +1521,21 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">value is or link it correctly to health records held at a given geographic level.</span>
 <span class="w">  </span><span class="nt">explanation</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">explanation</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;This</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">place</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">belongs</span><span class="nv"> </span><span class="s">to:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">home</span><span class="nv"> </span><span class="s">address,</span>
-<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">neighbourhood-sized</span><span class="nv"> </span><span class="s">census</span><span class="nv"> </span><span class="s">area,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ZIP-code</span><span class="nv"> </span><span class="s">area,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">county,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">on.</span>
-<span class="w">      </span><span class="s">The</span><span class="nv"> </span><span class="s">bigger</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">shared</span><span class="nv"> </span><span class="s">average</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">personal</span>
-<span class="w">      </span><span class="s">measurement.&#39;</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;This</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">place</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">belongs</span><span class="nv"> </span><span class="s">to:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">point</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">home,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">neighbourhood-sized</span><span class="nv"> </span><span class="s">census</span><span class="nv"> </span><span class="s">area,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ZIP-code</span><span class="nv"> </span><span class="s">area,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">county,</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">grid</span><span class="nv"> </span><span class="s">cell,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">on.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">bigger</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">shared</span><span class="nv"> </span><span class="s">average</span>
+<span class="w">      </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">personal</span><span class="nv"> </span><span class="s">measurement.&#39;</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geographic unit the exposure value is attached to.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Target Geography Type</span>
 <span class="nt">examples</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">point_residence</span>
-<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">patient&#39;s exact residence coordinates (Daymet Tmax scenario)</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">point</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geocoded residence coordinates (Daymet Tmax scenario)</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">census_tract</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tract-level aggregate (ACAG PM2.5 scenario)</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/microschemas/envar</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SpatialReference</span>

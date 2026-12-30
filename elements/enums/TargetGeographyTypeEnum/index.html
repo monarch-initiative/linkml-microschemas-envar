@@ -1112,6 +1112,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../explainers/target-geography-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Target geography types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1280,9 +1308,29 @@
 </thead>
 <tbody>
 <tr>
-<td>point_residence</td>
+<td>point</td>
 <td>None</td>
-<td>Attached to the patient's exact lat / lon</td>
+<td>One location given by its coordinates: a residence, a work place, a school, a...</td>
+</tr>
+<tr>
+<td>line</td>
+<td>None</td>
+<td>Line features such as road segments or rivers, with no cell size</td>
+</tr>
+<tr>
+<td>polygon</td>
+<td>None</td>
+<td>Polygons of a set that has no value of its own here, with no cell size: study...</td>
+</tr>
+<tr>
+<td>regular_grid</td>
+<td>None</td>
+<td>Cell of an evenly spaced grid, projected or in degrees, including rasters in ...</td>
+</tr>
+<tr>
+<td>state</td>
+<td>None</td>
+<td>US State or state equivalent (FIPS)</td>
 </tr>
 <tr>
 <td>census_block_group</td>
@@ -1352,9 +1400,45 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://h3geo.org/</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">permissible_values</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">point_residence</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">point_residence</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attached to the patient&#39;s exact lat / lon.</span>
+<span class="w">  </span><span class="nt">point</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">point</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;One</span><span class="nv"> </span><span class="s">location</span><span class="nv"> </span><span class="s">given</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">coordinates:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">residence,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">work</span><span class="nv"> </span><span class="s">place,</span>
+<span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">school,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">monitoring</span><span class="nv"> </span><span class="s">station,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">facility.</span><span class="nv"> </span><span class="s">Which</span><span class="nv"> </span><span class="s">place</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">person</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">comes</span>
+<span class="w">      </span><span class="s">from</span><span class="nv"> </span><span class="s">`location_model`</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">`place_role`,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">value.</span><span class="nv"> </span><span class="s">C-HER</span><span class="nv"> </span><span class="s">resolution</span>
+<span class="w">      </span><span class="s">code</span><span class="nv"> </span><span class="s">`pnt`</span><span class="nv"> </span><span class="s">(point</span><span class="nv"> </span><span class="s">locations);</span><span class="nv"> </span><span class="s">DeGAUSS</span><span class="nv"> </span><span class="s">attaches</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">coordinates</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">input</span><span class="nv"> </span><span class="s">row.&#39;</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.osti.gov/servlets/purl/3451859</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://degauss.org/</span>
+<span class="w">  </span><span class="nt">line</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">line</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Line features such as road segments or rivers, with no cell size.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Vector data in C-HER (boundaries, roads, points of interest); `linestring` in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the gaiaCatalog vector geometries.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://arxiv.org/pdf/2511.03750v1</span>
+<span class="w">  </span><span class="nt">polygon</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">polygon</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Polygons</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">here,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">cell</span>
+<span class="w">      </span><span class="s">size:</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">areas,</span><span class="nv"> </span><span class="s">urban</span><span class="nv"> </span><span class="s">areas,</span><span class="nv"> </span><span class="s">buffers,</span><span class="nv"> </span><span class="s">intersections</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">unit</span><span class="nv"> </span><span class="s">sets.</span><span class="nv"> </span><span class="s">Urban-area</span>
+<span class="w">      </span><span class="s">polygons</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">SEDAC</span><span class="nv"> </span><span class="s">PM2.5</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">gaiaCatalog;</span><span class="nv"> </span><span class="s">amadeus</span><span class="nv"> </span><span class="s">extracts</span><span class="nv"> </span><span class="s">over</span>
+<span class="w">      </span><span class="s">polygons</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">user</span><span class="nv"> </span><span class="s">passes</span><span class="nv"> </span><span class="s">in.&#39;</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/global_pm25_concentration_1998_2016/meta_dcat_global_pm25_concentration_1998_2016.json</span>
+<span class="w">  </span><span class="nt">regular_grid</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regular_grid</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell of an evenly spaced grid, projected or in degrees, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rasters in arc-seconds. The cell size is in `target_grid_cell_size_m`. C-HER</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resolution code `m30` (30 m x 30 m grid).</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.osti.gov/servlets/purl/3451859</span>
+<span class="w">  </span><span class="nt">state</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">state</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">US State or state equivalent (FIPS). C-HER resolution code `s00`</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(state-level data), from the TIGER state boundaries.</span>
+<span class="w">    </span><span class="nt">see_also</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.osti.gov/servlets/purl/3451859</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html</span>
 <span class="w">  </span><span class="nt">census_block_group</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">census_block_group</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">US Census Block Group.</span>

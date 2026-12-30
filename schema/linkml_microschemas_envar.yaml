@@ -628,9 +628,45 @@ enums:
     - https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html
     - https://h3geo.org/
     permissible_values:
-      point_residence:
-        text: point_residence
-        description: Attached to the patient's exact lat / lon.
+      point:
+        text: point
+        description: 'One location given by its coordinates: a residence, a work place,
+          a school, a monitoring station, a facility. Which place of a person it is
+          comes from `location_model` and `place_role`, not from this value. C-HER
+          resolution code `pnt` (point locations); DeGAUSS attaches each value to
+          the coordinates of one input row.'
+        see_also:
+        - https://www.osti.gov/servlets/purl/3451859
+        - https://degauss.org/
+      line:
+        text: line
+        description: Line features such as road segments or rivers, with no cell size.
+          Vector data in C-HER (boundaries, roads, points of interest); `linestring`
+          in the gaiaCatalog vector geometries.
+        see_also:
+        - https://arxiv.org/pdf/2511.03750v1
+      polygon:
+        text: polygon
+        description: 'Polygons of a set that has no value of its own here, with no
+          cell size: study areas, urban areas, buffers, intersections of two unit
+          sets. Urban-area polygons of the SEDAC PM2.5 dataset in the gaiaCatalog;
+          amadeus extracts over polygons a user passes in.'
+        see_also:
+        - https://raw.githubusercontent.com/OHDSI/gaiaCatalog/6f51cd26f16bdb013b697efda818b940ec97c957/datastore/data/global_pm25_concentration_1998_2016/meta_dcat_global_pm25_concentration_1998_2016.json
+      regular_grid:
+        text: regular_grid
+        description: Cell of an evenly spaced grid, projected or in degrees, including
+          rasters in arc-seconds. The cell size is in `target_grid_cell_size_m`. C-HER
+          resolution code `m30` (30 m x 30 m grid).
+        see_also:
+        - https://www.osti.gov/servlets/purl/3451859
+      state:
+        text: state
+        description: US State or state equivalent (FIPS). C-HER resolution code `s00`
+          (state-level data), from the TIGER state boundaries.
+        see_also:
+        - https://www.osti.gov/servlets/purl/3451859
+        - https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html
       census_block_group:
         text: census_block_group
         description: US Census Block Group.
@@ -3642,20 +3678,21 @@ slots:
           a given geographic level.
       explanation:
         tag: explanation
-        value: 'This says what kind of place the value belongs to: one specific home
-          address, a neighbourhood-sized census area, a ZIP-code area, a whole county,
-          and so on. The bigger the unit, the more the number is a shared average
-          rather than a personal measurement.'
+        value: 'This says what kind of place the value belongs to: one point such
+          as a home, a neighbourhood-sized census area, a ZIP-code area, a whole county,
+          a grid cell, and so on. The bigger the unit, the more the number is a shared
+          average rather than a personal measurement.'
     description: Geographic unit the exposure value is attached to.
     title: Target Geography Type
     examples:
-    - value: point_residence
-      description: patient's exact residence coordinates (Daymet Tmax scenario)
+    - value: point
+      description: geocoded residence coordinates (Daymet Tmax scenario)
     - value: census_tract
       description: tract-level aggregate (ACAG PM2.5 scenario)
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
     - https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/
     domain_of:
     - SpatialReference
     range: TargetGeographyTypeEnum
@@ -3693,6 +3730,75 @@ slots:
     - https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html
     - https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2022/TGRSHP2022_TechDoc.pdf
     - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-vintage/
+    domain_of:
+    - SpatialReference
+    range: string
+  target_grid_cell_size_m:
+    name: target_grid_cell_size_m
+    annotations:
+      tier:
+        tag: tier
+        value: conditionally_core
+      justification:
+        tag: justification
+        value: '`regular_grid` alone does not say how coarse a value is: a 30 m and
+          a 32 km cell differ by six orders of magnitude in area. Without the size,
+          two grid tables cannot be compared or joined.'
+      explanation:
+        tag: explanation
+        value: When the values sit on square tiles, this says how wide each tile is
+          in metres.
+    description: 'Cell size in metres of the grid the values are attached to, when
+      `target_geography_type` is `regular_grid`, where it is mandatory. The same rule
+      as `native_spatial_resolution_m`: one number per grid. For a grid with different
+      x and y cell sizes it is the larger side. For a grid defined in degrees or arc-seconds
+      it is the nominal size the producer states in metres or kilometres (gridMET,
+      1/24 degree: about 4000); where the producer states none, the larger side converted
+      at the equator, where one degree is about 111 km (a 15 arc-second grid: about
+      463). The exact cell size goes in `target_grid_cell_size_descriptor`. Equal
+      to `native_spatial_resolution_m` when the values are delivered on the source
+      grid.'
+    title: Target Grid Cell Size (m)
+    examples:
+    - value: '30'
+      description: C-HER 30 m x 30 m grid (resolution code m30)
+    - value: '4000'
+      description: gridMET 1/24 degree grid, delivered as it is
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://www.osti.gov/servlets/purl/3451859
+    - https://www.climatologylab.org/gridmet.html
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/
+    domain_of:
+    - SpatialReference
+    range: float
+  target_grid_cell_size_descriptor:
+    name: target_grid_cell_size_descriptor
+    annotations:
+      tier:
+        tag: tier
+        value: optional
+      justification:
+        tag: justification
+        value: A cell of a grid in degrees gets narrower towards the poles, so its
+          size in metres is nominal. The size in the unit of the grid is the exact
+          one.
+      explanation:
+        tag: explanation
+        value: The tile size written the way the producer gives it, for example in
+          degrees.
+    description: Exact cell size of the grid the values are attached to, in the unit
+      the grid is defined in, e.g. "1/24 degree" or "15 arc-second". Only for `target_geography_type`
+      `regular_grid`.
+    title: Target Grid Cell Size Descriptor
+    examples:
+    - value: 30 m x 30 m
+      description: C-HER resolution code m30
+    - value: 15 arc-second
+      description: VIIRS VNP46A4 nighttime lights in the gaiaCatalog
+    from_schema: https://w3id.org/linkml/microschemas/envar
+    see_also:
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/
     domain_of:
     - SpatialReference
     range: string
@@ -8851,7 +8957,7 @@ slots:
           native_spatial_resolution_m: 1000
         crs: EPSG:4326
         extraction_method: inverse_distance_weighted_4_nearest_cells
-        target_geography_type: point_residence
+        target_geography_type: point
     from_schema: https://w3id.org/linkml/microschemas/envar
     see_also:
     - https://epsg.io/
@@ -10797,6 +10903,8 @@ classes:
     - population_weighting_source_missing_reason
     - target_geography_type
     - target_geography_vintage
+    - target_grid_cell_size_m
+    - target_grid_cell_size_descriptor
     - spatial_aggregation_preserves
     - vertical_level_type
     - vertical_level
@@ -11164,20 +11272,21 @@ classes:
               health records held at a given geographic level.
           explanation:
             tag: explanation
-            value: 'This says what kind of place the value belongs to: one specific
-              home address, a neighbourhood-sized census area, a ZIP-code area, a
-              whole county, and so on. The bigger the unit, the more the number is
-              a shared average rather than a personal measurement.'
+            value: 'This says what kind of place the value belongs to: one point such
+              as a home, a neighbourhood-sized census area, a ZIP-code area, a whole
+              county, a grid cell, and so on. The bigger the unit, the more the number
+              is a shared average rather than a personal measurement.'
         description: Geographic unit the exposure value is attached to.
         title: Target Geography Type
         examples:
-        - value: point_residence
-          description: patient's exact residence coordinates (Daymet Tmax scenario)
+        - value: point
+          description: geocoded residence coordinates (Daymet Tmax scenario)
         - value: census_tract
           description: tract-level aggregate (ACAG PM2.5 scenario)
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/
         owner: SpatialReference
         domain_of:
         - SpatialReference
@@ -11218,6 +11327,77 @@ classes:
         - https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html
         - https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2022/TGRSHP2022_TechDoc.pdf
         - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-vintage/
+        owner: SpatialReference
+        domain_of:
+        - SpatialReference
+        range: string
+      target_grid_cell_size_m:
+        name: target_grid_cell_size_m
+        annotations:
+          tier:
+            tag: tier
+            value: conditionally_core
+          justification:
+            tag: justification
+            value: '`regular_grid` alone does not say how coarse a value is: a 30
+              m and a 32 km cell differ by six orders of magnitude in area. Without
+              the size, two grid tables cannot be compared or joined.'
+          explanation:
+            tag: explanation
+            value: When the values sit on square tiles, this says how wide each tile
+              is in metres.
+        description: 'Cell size in metres of the grid the values are attached to,
+          when `target_geography_type` is `regular_grid`, where it is mandatory. The
+          same rule as `native_spatial_resolution_m`: one number per grid. For a grid
+          with different x and y cell sizes it is the larger side. For a grid defined
+          in degrees or arc-seconds it is the nominal size the producer states in
+          metres or kilometres (gridMET, 1/24 degree: about 4000); where the producer
+          states none, the larger side converted at the equator, where one degree
+          is about 111 km (a 15 arc-second grid: about 463). The exact cell size goes
+          in `target_grid_cell_size_descriptor`. Equal to `native_spatial_resolution_m`
+          when the values are delivered on the source grid.'
+        title: Target Grid Cell Size (m)
+        examples:
+        - value: '30'
+          description: C-HER 30 m x 30 m grid (resolution code m30)
+        - value: '4000'
+          description: gridMET 1/24 degree grid, delivered as it is
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://www.osti.gov/servlets/purl/3451859
+        - https://www.climatologylab.org/gridmet.html
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/
+        owner: SpatialReference
+        domain_of:
+        - SpatialReference
+        range: float
+      target_grid_cell_size_descriptor:
+        name: target_grid_cell_size_descriptor
+        annotations:
+          tier:
+            tag: tier
+            value: optional
+          justification:
+            tag: justification
+            value: A cell of a grid in degrees gets narrower towards the poles, so
+              its size in metres is nominal. The size in the unit of the grid is the
+              exact one.
+          explanation:
+            tag: explanation
+            value: The tile size written the way the producer gives it, for example
+              in degrees.
+        description: Exact cell size of the grid the values are attached to, in the
+          unit the grid is defined in, e.g. "1/24 degree" or "15 arc-second". Only
+          for `target_geography_type` `regular_grid`.
+        title: Target Grid Cell Size Descriptor
+        examples:
+        - value: 30 m x 30 m
+          description: C-HER resolution code m30
+        - value: 15 arc-second
+          description: VIIRS VNP46A4 nighttime lights in the gaiaCatalog
+        from_schema: https://w3id.org/linkml/microschemas/envar
+        see_also:
+        - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/
         owner: SpatialReference
         domain_of:
         - SpatialReference
@@ -11384,6 +11564,18 @@ classes:
             required: true
       description: Census units are redrawn, so their code alone does not say which
         polygon a value sits on (tier conditionally_core context "census target geography").
+    - preconditions:
+        slot_conditions:
+          target_geography_type:
+            name: target_geography_type
+            equals_string: regular_grid
+      postconditions:
+        slot_conditions:
+          target_grid_cell_size_m:
+            name: target_grid_cell_size_m
+            required: true
+      description: 'A grid cell needs its size: a 30 m and a 4 km grid are both `regular_grid`
+        (tier conditionally_core context "regular grid target geography").'
   Geometry:
     name: Geometry
     annotations:
@@ -17973,7 +18165,7 @@ classes:
               native_spatial_resolution_m: 1000
             crs: EPSG:4326
             extraction_method: inverse_distance_weighted_4_nearest_cells
-            target_geography_type: point_residence
+            target_geography_type: point
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://epsg.io/
@@ -19022,7 +19214,7 @@ classes:
               native_spatial_resolution_m: 1000
             crs: EPSG:4326
             extraction_method: inverse_distance_weighted_4_nearest_cells
-            target_geography_type: point_residence
+            target_geography_type: point
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://epsg.io/
@@ -19773,7 +19965,7 @@ classes:
               native_spatial_resolution_m: 1000
             crs: EPSG:4326
             extraction_method: inverse_distance_weighted_4_nearest_cells
-            target_geography_type: point_residence
+            target_geography_type: point
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://epsg.io/
@@ -20511,7 +20703,7 @@ classes:
               native_spatial_resolution_m: 1000
             crs: EPSG:4326
             extraction_method: inverse_distance_weighted_4_nearest_cells
-            target_geography_type: point_residence
+            target_geography_type: point
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://epsg.io/
@@ -21262,7 +21454,7 @@ classes:
               native_spatial_resolution_m: 1000
             crs: EPSG:4326
             extraction_method: inverse_distance_weighted_4_nearest_cells
-            target_geography_type: point_residence
+            target_geography_type: point
         from_schema: https://w3id.org/linkml/microschemas/envar
         see_also:
         - https://epsg.io/

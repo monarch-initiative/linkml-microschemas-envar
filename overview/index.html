@@ -999,9 +999,9 @@ name and value type in small print), then four columns:</p>
 </tr>
 <tr>
 <td><strong>Target Geography Type</strong><br><small><code>target_geography_type</code> · <a href="#target-geography-type">Target Geography Type</a> value</small></td>
-<td>Geographic unit the exposure value is attached to.<br>💡 <em>This says what kind of place the value belongs to: one specific home address, a neighbourhood-sized census area, a ZIP-code area, a whole county, and so on. The bigger the unit, the more the number is a shared average rather than a personal measurement.</em><br>↗ <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html">US Census Geographies</a></td>
+<td>Geographic unit the exposure value is attached to.<br>💡 <em>This says what kind of place the value belongs to: one point such as a home, a neighbourhood-sized census area, a ZIP-code area, a whole county, a grid cell, and so on. The bigger the unit, the more the number is a shared average rather than a personal measurement.</em><br>↗ <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas.html">US Census Geographies</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/">monarch-initiative.github.io</a></td>
 <td>An exposure pinned to an exact residence and one averaged over a whole county are fundamentally different quantities with different privacy and misclassification profiles. Without the target geography, users cannot tell how localised the value is or link it correctly to health records held at a given geographic level.</td>
-<td><code>point_residence</code> — patient's exact residence coordinates (Daymet Tmax scenario)<br><code>census_tract</code> — tract-level aggregate (ACAG PM2.5 scenario)</td>
+<td><code>point</code> — geocoded residence coordinates (Daymet Tmax scenario)<br><code>census_tract</code> — tract-level aggregate (ACAG PM2.5 scenario)</td>
 <td>🟥 Core<br><em>(required)</em></td>
 </tr>
 <tr>
@@ -1010,6 +1010,20 @@ name and value type in small print), then four columns:</p>
 <td>Census units are redrawn. A 2010 and a 2020 tract, block group or ZCTA can have the same code for different polygons, and county equivalents change between releases (Connecticut has nine since the 2022 TIGER/Line Shapefiles, eight before). Two tables both labelled <code>zcta</code> can sit on different polygons, and a join by code then mixes areas without an error.</td>
 <td><code>2010</code> — 2010 Census tracts, used for 2019 values (ACAG PM2.5 tract scenario)<br><code>TIGER/Line 2022</code> — counties as in the 2022 TIGER/Line Shapefiles</td>
 <td>🟧 Core (conditional)</td>
+</tr>
+<tr>
+<td><strong>Target Grid Cell Size (m)</strong><br><small><code>target_grid_cell_size_m</code> · number</small></td>
+<td>Cell size in metres of the grid the values are attached to, when <code>target_geography_type</code> is <code>regular_grid</code>, where it is mandatory. The same rule as <code>native_spatial_resolution_m</code>: one number per grid. For a grid with different x and y cell sizes it is the larger side. For a grid defined in degrees or arc-seconds it is the nominal size the producer states in metres or kilometres (gridMET, 1/24 degree: about 4000); where the producer states none, the larger side converted at the equator, where one degree is about 111 km (a 15 arc-second grid: about 463). The exact cell size goes in <code>target_grid_cell_size_descriptor</code>. Equal to <code>native_spatial_resolution_m</code> when the values are delivered on the source grid.<br>💡 <em>When the values sit on square tiles, this says how wide each tile is in metres.</em><br>↗ <a href="https://www.osti.gov/servlets/purl/3451859">osti.gov</a> · <a href="https://www.climatologylab.org/gridmet.html">gridMET</a> · <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/">monarch-initiative.github.io</a></td>
+<td><code>regular_grid</code> alone does not say how coarse a value is: a 30 m and a 32 km cell differ by six orders of magnitude in area. Without the size, two grid tables cannot be compared or joined.</td>
+<td><code>30</code> — C-HER 30 m x 30 m grid (resolution code m30)<br><code>4000</code> — gridMET 1/24 degree grid, delivered as it is</td>
+<td>🟧 Core (conditional)</td>
+</tr>
+<tr>
+<td><strong>Target Grid Cell Size Descriptor</strong><br><small><code>target_grid_cell_size_descriptor</code> · text</small></td>
+<td>Exact cell size of the grid the values are attached to, in the unit the grid is defined in, e.g. "1/24 degree" or "15 arc-second". Only for <code>target_geography_type</code> <code>regular_grid</code>.<br>💡 <em>The tile size written the way the producer gives it, for example in degrees.</em><br>↗ <a href="https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/">monarch-initiative.github.io</a></td>
+<td>A cell of a grid in degrees gets narrower towards the poles, so its size in metres is nominal. The size in the unit of the grid is the exact one.</td>
+<td><code>30 m x 30 m</code> — C-HER resolution code m30<br><code>15 arc-second</code> — VIIRS VNP46A4 nighttime lights in the gaiaCatalog</td>
+<td>⬜ Optional</td>
 </tr>
 <tr>
 <td><strong>Spatial Aggregation Preserved Quantity</strong><br><small><code>spatial_aggregation_preserves</code> · <a href="#spatial-aggregation-preserved-quantity">Spatial Aggregation Preserved Quantity</a> value</small></td>
@@ -1216,8 +1230,24 @@ name and value type in small print), then four columns:</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>point residence</strong></td>
-<td>Attached to the patient's exact lat / lon.</td>
+<td><strong>point</strong></td>
+<td>One location given by its coordinates: a residence, a work place, a school, a monitoring station, a facility. Which place of a person it is comes from <code>location_model</code> and <code>place_role</code>, not from this value. C-HER resolution code <code>pnt</code> (point locations); DeGAUSS attaches each value to the coordinates of one input row.</td>
+</tr>
+<tr>
+<td><strong>line</strong></td>
+<td>Line features such as road segments or rivers, with no cell size. Vector data in C-HER (boundaries, roads, points of interest); <code>linestring</code> in the gaiaCatalog vector geometries.</td>
+</tr>
+<tr>
+<td><strong>polygon</strong></td>
+<td>Polygons of a set that has no value of its own here, with no cell size: study areas, urban areas, buffers, intersections of two unit sets. Urban-area polygons of the SEDAC PM2.5 dataset in the gaiaCatalog; amadeus extracts over polygons a user passes in.</td>
+</tr>
+<tr>
+<td><strong>regular grid</strong></td>
+<td>Cell of an evenly spaced grid, projected or in degrees, including rasters in arc-seconds. The cell size is in <code>target_grid_cell_size_m</code>. C-HER resolution code <code>m30</code> (30 m x 30 m grid).</td>
+</tr>
+<tr>
+<td><strong>state</strong></td>
+<td>US State or state equivalent (FIPS). C-HER resolution code <code>s00</code> (state-level data), from the TIGER state boundaries.</td>
 </tr>
 <tr>
 <td><strong>census block group</strong></td>
