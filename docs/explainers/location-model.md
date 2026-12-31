@@ -86,6 +86,26 @@ The strategies apply to any location, so their names no longer say residence.
 | What does `person_anchored` cover? | GPS devices, phone location history and monitors worn on the body. |
 | Clock hours or hours per day? | Clock hours are preferred (Recommended). Hours per day is the fallback (Optional). |
 | Is there a slot for how the places are combined? | No. It follows from the windows of the entries and from `temporal_aggregation_method`. |
+| Can the location method differ by row? | Yes, but the record does not go per row ([#8](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/8)). It lists every geocode level, and a data column holds the level of each row. |
+
+## Several geocode levels in one dataset
+
+Raised at the ESIP Geodata 4 Health breakout ([#8](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/8)): in one dataset most persons are placed by a precise geocode and the rest only by the centroid of their ZIP code. A record stays one per dataset. `geocoding_precision_propagated` lists every level that occurs, and `DataLayout.geocoding_precision_column` names the column with the level of each row. The DeGAUSS geocoder writes that column as `precision`.
+
+```yaml
+data_layout:
+  table_orientation: wide
+  value_column: tmax
+  geocoding_precision_column: precision
+linkage_method:
+  linkage_strategy: point_extraction_at_location
+  location_model: residence_only
+  geocoding_precision_propagated: [range, zip]
+```
+
+By default DeGAUSS returns no coordinates for `zip`, `intersection` and `city` geocodes. A file with `zip` rows that have values comes from a geocoder run with the `score_threshold` argument `all`, which the geocoding step in `provenance_chain` records in `run_arguments`. DeGAUSS has no rooftop level; its finest level is `range`, a point interpolated along the address range of the street segment.
+
+`geocoding_precision_propagated` was a single value before and is now a list: records write `[range]` where they wrote `range`.
 
 ## What is not known
 

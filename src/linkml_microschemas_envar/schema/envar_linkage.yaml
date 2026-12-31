@@ -422,9 +422,13 @@ slots:
   geocoding_precision_propagated:
     title: Propagated Geocoding Precision
     range: GeocodingPrecisionEnum
+    multivalued: true
     description: >-
       Quality category propagated from the upstream geocoder (DeGAUSS
-      `precision` column): the level the geocoder ended at. It does not say
+      `precision` column): the level the geocoder ended at. Lists every
+      level in the dataset: `[range, zip]` when most addresses matched an
+      address range and the rest only a ZIP code. The level of each row is
+      in the column named by `DataLayout.geocoding_precision_column`. It does not say
       whether the address was only given to that level or whether a finer
       match failed and the geocoder fell back to it; the DeGAUSS output has
       no column that tells the two apart. What was done with coarse
@@ -436,9 +440,12 @@ slots:
     examples:
     - value: range
       description: street-centerline point interpolated within an address-range segment
+    - value: zip
+      description: next to `range`, for the addresses that only matched a ZIP code
     see_also:
     - https://degauss.org/
     - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/geocoding-fallback/
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
 
     annotations:
       tier: recommended

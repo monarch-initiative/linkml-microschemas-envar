@@ -712,3 +712,97 @@ vertical_level_column:
       snippet: air temperature at 2m
       status: verified
     status: unverified
+
+geocoding_precision_column:
+  supported_by:
+  - source: degauss
+    support:
+    - type: schema
+      document: degauss-geocoder-readme
+      locator: Using
+      source_slot: precision
+      source_label: The method/precision of the geocode
+      match: full
+      explanation: >-
+        The geocoder adds the column `precision` to the address file, with the level of the
+        geocode of each row (range, street, intersection, zip, city).
+      status: verified
+    - type: output
+      document: degauss-daymet-output
+      field: precision
+      value: range
+      match: full
+      explanation: >-
+        The daymet container keeps the column in its output, one level per row next to the
+        value.
+      status: verified
+  - source: cher
+    support:
+    - type: documentation
+      document: cher-arxiv-paper
+      locator: §3.4
+      snippet: enables exposure measures at different spatial resolutions to be assigned based on the
+        geocode level
+      match: partial
+      explanation: 'In the SEER linkage some addresses are geocoded to the point and others to the
+        ZIP code, and each address gets the exposure of its geocode level. Missing: no column that holds
+        the level is named.'
+      status: verified
+    - type: documentation
+      document: cher-metadata-overview
+      locator: §2.3.2, p. 12
+      snippet: Information that qualifies or describes a value field.
+      match: partial
+      explanation: 'A column that qualifies a value gets the Meta Value tag. Missing: no tag or field
+        says that a column holds the geocode level of a row.'
+      status: verified
+  - source: codata
+    support:
+    - type: documentation
+      document: cdif-ddidescriptiondatastructure
+      locator: Wide Data Structures
+      snippet: Attribute Components contain additional information about the measurements/observations
+        which are applicable to each case.
+      match: partial
+      explanation: 'A column with the geocode level of each row is an attribute component. Missing:
+        nothing says that the attribute is the precision of a location.'
+      status: verified
+  not_supported_by:
+  - source: amadeus
+    reason: not_recorded
+    explanation: >-
+      amadeus keeps only the `locs_id` column of the input locations (and the geometry with
+      `geom`), so a precision column of geocoded input does not reach the output. Closest:
+      `calc_prepare_locs`.
+    closest:
+    - type: documentation
+      document: amadeus-utils-calculate
+      locator: calc_prepare_locs
+      snippet: and creating a `data.frame` containing `locs_id` for retaining extracted
+      status: verified
+    status: unverified
+  - source: omop_gaia
+    reason: not_recorded
+    explanation: >-
+      `external_exposure` rows reach their location through `location_id`, and
+      `working.location` has latitude and longitude and no column for the precision of the
+      geocode.
+    closest:
+    - type: schema
+      document: gaiadb-init-schema
+      locator: working.location
+      source_slot: location.latitude
+      status: verified
+    status: unverified
+  - source: chel
+    reason: not_recorded
+    explanation: >-
+      CHEL takes participant geocodes as an input and names no column for their precision.
+      Closest: the Geocodes row of the input lineage table.
+    closest:
+    - type: documentation
+      document: chel-documentation
+      locator: "§2.7, Input Lineage Table"
+      snippet: Participant coordinate inputs for spatial linkage
+      status: verified
+    status: unverified
