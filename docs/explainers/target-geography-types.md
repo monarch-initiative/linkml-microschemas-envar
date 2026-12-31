@@ -42,13 +42,13 @@ spatial_reference:
 
 Why a number in metres and not the degrees: the gaiaCatalog record of VIIRS VNP46A4 writes `dcat:spatialResolutionInMeters: 0.00416666666666666`, which is the 15 arc-second cell in degrees, in a field for metres. A reader who takes the field at its word gets a 4 mm grid. The rule says which number to write.
 
-The size is required by a class rule when `target_geography_type` is `regular_grid`, and only then. When the values are delivered on the source grid, it is the same number as `native_spatial_resolution_m`.
+The size is required by a class rule when `target_geography_type` is `regular_grid`, and a second rule rejects it with any other type. When the values are delivered on the source grid, it is the same number as `native_spatial_resolution_m`.
 
 ## H3 hexagons with a resolution
 
 Explainer for [#132](https://github.com/monarch-initiative/linkml-microschemas-envar/pull/132), which adds `target_h3_resolution` ([#51](https://github.com/monarch-initiative/linkml-microschemas-envar/issues/51)).
 
-`h3_hex` alone covers 16 cell sizes: a CHEL Hex3 cell is about 12,000 km2, a C-HER resolution 8 cell 0.74 km2. The resolution is an integer from 0 to 15, required by a class rule when `target_geography_type` is `h3_hex`:
+`h3_hex` alone covers 16 cell sizes: a CHEL Hex3 cell is about 12,000 km2, a C-HER resolution 8 cell 0.74 km2. The resolution is an integer from 0 to 15, required by a class rule when `target_geography_type` is `h3_hex` and rejected with any other type:
 
 ```yaml
 spatial_reference:
@@ -91,7 +91,6 @@ The source side of the same problem, `native_spatial_resolution_m` being require
 
 These validate and nothing blocks:
 
-- a cell size with a target type other than `regular_grid`, or an H3 resolution with a target type other than `h3_hex`;
 - a `target_h3_resolution` that differs from `h3_resolution` of an `H3Grid` source while `extraction_method` is `not_extracted`;
 - a cell size that differs from `native_spatial_resolution_m` while `extraction_method` is `not_extracted`;
 - a degree size in `target_grid_cell_size_m`, as in the VIIRS record above. A rule cannot tell 0.004 m from 0.004 degree;

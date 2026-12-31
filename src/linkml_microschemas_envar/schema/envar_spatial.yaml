@@ -131,6 +131,24 @@ classes:
         slot_conditions:
           target_h3_resolution:
             required: true
+    - description: "`target_grid_cell_size_m` is only for `target_geography_type` `regular_grid`."
+      preconditions:
+        slot_conditions:
+          target_grid_cell_size_m:
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          target_geography_type:
+            equals_string: regular_grid
+    - description: "`target_h3_resolution` is only for `target_geography_type` `h3_hex`."
+      preconditions:
+        slot_conditions:
+          target_h3_resolution:
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          target_geography_type:
+            equals_string: h3_hex
 
   Geometry:
     title: Source Geometry

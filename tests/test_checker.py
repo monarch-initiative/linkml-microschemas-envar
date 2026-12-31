@@ -204,6 +204,16 @@ def test_h3_target_requires_its_resolution(checker):
         assert "target_h3_resolution" not in blocking
 
 
+@pytest.mark.parametrize(
+    ("size_slot", "value", "target"),
+    [("target_h3_resolution", 8, "h3_hex"), ("target_grid_cell_size_m", 1000, "regular_grid")],
+)
+def test_size_slot_only_with_its_target_type(checker, size_slot, value, target):
+    """A resolution or cell size given means its target type (#51): a point with either fails."""
+    messages, _ = _spatial(checker, target_geography_type="point", **{size_slot: value})
+    assert any(target in m for m in messages), messages
+
+
 def test_point_replaces_point_residence(checker):
     """`point_residence` became `point` (#45): the role of the place is in location_model and place_role."""
     assert _spatial(checker, target_geography_type="point") == ([], [])
