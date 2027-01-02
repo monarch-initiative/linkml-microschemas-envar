@@ -226,6 +226,20 @@ def test_vertical_level_column_requires_the_level_type(checker):
     assert "vertical_level_type" not in checker.check(typed).blocking
 
 
+def test_dataset_lists_every_geocoding_precision(checker):
+    """A dataset with mixed geocode levels lists them all and names the per-row column (#8)."""
+    linkage = {"linkage_strategy": "point_extraction_at_location", "location_model": "residence_only"}
+    mixed = {
+        "linkage_method": {**linkage, "geocoding_precision_propagated": ["range", "zip"]},
+        "data_layout": {"geocoding_precision_column": "precision"},
+    }
+    report = checker.check(mixed)
+    assert not any("geocoding_precision" in m for m in report.validation_messages)
+    assert "geocoding_precision_column" not in report.missing["optional"]
+    scalar = checker.check({"linkage_method": {**linkage, "geocoding_precision_propagated": "range"}})
+    assert any("geocoding_precision_propagated" in m for m in scalar.validation_messages)
+
+
 def test_cf_cell_methods_core_only_for_cf_products(checker):
     """A CF:-prefixed standard_name makes cf_cell_methods Core; ENVAR does not."""
     cf_product = {"variable_identity": {"standard_name": "CF:air_temperature"}}

@@ -52,6 +52,7 @@ classes:
     - null_semantics_column_missing_reason
     - value_status_column
     - vertical_level_column
+    - geocoding_precision_column
     slot_usage:
       table_orientation:
         required: true
@@ -462,6 +463,31 @@ slots:
       explanation: >-
         Some files give the same measurement at several heights, one row per
         height. This names the column that says which height each row is for.
+  geocoding_precision_column:
+    title: Geocoding Precision Column
+    range: string
+    description: >-
+      Name of the column that holds the geocoding precision of each row, for
+      files in which persons were located at different levels, e.g. the
+      DeGAUSS `precision` column (`range` for most rows, `zip` for the rest).
+      `LinkageMethod.geocoding_precision_propagated` lists the levels that
+      occur in it.
+    examples:
+    - value: precision
+      description: column added by the DeGAUSS geocoder and kept by the containers after it
+    see_also:
+    - https://github.com/degauss-org/geocoder
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/location-model/
+    annotations:
+      tier: optional
+      justification: >-
+        A value at the residence and a value at a ZIP centroid are not the
+        same exposure. Without the column, a consumer cannot tell which rows
+        are which, and cannot drop or down-weight the coarse ones.
+      explanation: >-
+        Some people's addresses are found exactly, others only to their ZIP
+        code. This names the column that says, for each row, how exactly the
+        person was placed.
 
 #────────────────────────────────────────────────────────────────
 # ENUMS

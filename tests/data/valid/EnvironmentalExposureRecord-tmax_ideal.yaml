@@ -27,6 +27,7 @@ data_layout:
   value_uncertainty_column: tmax_stderr
   quality_flag_column:
   quality_flag_column_missing_reason: not_provided_by_source
+  geocoding_precision_column: precision    # per-row DeGAUSS geocoder level
 
 spatial_reference:
   native_geometry:
@@ -101,7 +102,7 @@ uncertainty:
 linkage_method:
   linkage_strategy: point_extraction_at_location
   location_model: residence_only
-  geocoding_precision_propagated: range
+  geocoding_precision_propagated: [range, zip]    # 2 addresses at range, 1 only at its ZIP centroid
   geocoding_score_propagated: 0.95
   geocoding_database_version: "TIGER/Line Street Range Address files 2021"
   address_period_alignment: address_history_from_emr
@@ -135,6 +136,7 @@ provenance_chain:
   provenance_chain_steps:
   - tool_name: geocoder
     tool_version: "3.3.0"
+    run_arguments: '{"score_threshold": "all"}'    # keeps the coordinates of zip-level geocodes
     run_timestamp_utc: "2026-05-23T14:02:11Z"
     output_file_sha256: "5b6c7d8e9f0a..."
 
