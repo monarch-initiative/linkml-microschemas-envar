@@ -55,6 +55,7 @@ classes:
     - target_geography_vintage
     - target_grid_cell_size_m
     - target_grid_cell_size_descriptor
+    - target_h3_resolution
     - spatial_aggregation_preserves
     - vertical_level_type
     - vertical_level
@@ -119,6 +120,35 @@ classes:
         slot_conditions:
           target_grid_cell_size_m:
             required: true
+    - description: >-
+        A hexagon needs its resolution: H3 resolution 3 and 8 cells are both
+        `h3_hex` (tier conditionally_core context "H3 target geography").
+      preconditions:
+        slot_conditions:
+          target_geography_type:
+            equals_string: h3_hex
+      postconditions:
+        slot_conditions:
+          target_h3_resolution:
+            required: true
+    - description: "`target_grid_cell_size_m` is only for `target_geography_type` `regular_grid`."
+      preconditions:
+        slot_conditions:
+          target_grid_cell_size_m:
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          target_geography_type:
+            equals_string: regular_grid
+    - description: "`target_h3_resolution` is only for `target_geography_type` `h3_hex`."
+      preconditions:
+        slot_conditions:
+          target_h3_resolution:
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          target_geography_type:
+            equals_string: h3_hex
 
   Geometry:
     title: Source Geometry
@@ -641,6 +671,36 @@ slots:
       explanation: >-
         The tile size written the way the producer gives it, for example in
         degrees.
+  target_h3_resolution:
+    title: Target H3 Resolution
+    range: integer
+    minimum_value: 0
+    maximum_value: 15
+    description: >-
+      H3 resolution of the hexagons the values are attached to, 0 (coarsest)
+      to 15 (finest), when `target_geography_type` is `h3_hex`, where it is
+      mandatory. Cell area and edge length follow from it through H3's own
+      tables and are not stored. Equal to `h3_resolution` of
+      `native_geometry` when the values are delivered on the source's H3
+      grid.
+    examples:
+    - value: "8"
+      description: C-HER, all exposure data converted to H3 resolution 8 (code h08)
+    - value: "3"
+      description: CHEL 2024 Hex3 table
+    see_also:
+    - https://h3geo.org/docs/core-library/restable/
+    - https://arxiv.org/pdf/2511.03750v1
+    - https://monarch-initiative.github.io/linkml-microschemas-envar/explainers/target-geography-types/
+    annotations:
+      tier: conditionally_core
+      justification: >-
+        `h3_hex` alone does not say how coarse a value is: an H3 resolution 3
+        cell is about 12,000 km2, a resolution 8 cell under 1 km2. Without the
+        resolution, two hexagon tables cannot be compared or joined.
+      explanation: >-
+        When the values sit on honeycomb cells, this says which of the 16
+        standard H3 cell sizes they use.
   spatial_aggregation_preserves:
     title: Spatial Aggregation Preserved Quantity
     range: SpatialAggregationPreservationEnum
@@ -915,7 +975,12 @@ enums:
       county:
         description: US County (FIPS).
       h3_hex:
-        description: H3 hexagon at some resolution. Resolution captured separately.
+        description: >-
+          H3 hexagon. The resolution is in `target_h3_resolution`. C-HER
+          resolution code `h08` (H3 resolution 8); CHEL Hex3 (resolution 3).
+        see_also:
+        - https://h3geo.org/docs/core-library/restable/
+        - https://www.osti.gov/servlets/purl/3451859
       public_water_system:
         description: Public water system service area polygon.
 
